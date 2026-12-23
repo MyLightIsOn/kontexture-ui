@@ -30,7 +30,7 @@ CI runs the install, typecheck, lint, format check and tests on every pull reque
 
 ## Packages
 
-Type checking is the only thing each package runs for now. Apart from the token files, they are empty shells.
+`packages/tokens` holds the token files and their checks. The other packages are empty shells. The tests run from the root with `pnpm test`.
 
 | Path                  | Will hold                                  | Run                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------- |
