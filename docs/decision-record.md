@@ -207,7 +207,7 @@ Every variable has explicit scopes (none left on all scopes) and web code syntax
 
 ## Stack decisions
 
-The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below. The rest are recommendations that were presented and not objected to, and they stay marked Proposed until confirmed.
+The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below, and confirmed pnpm on Dec 23, 2026 when the monorepo was set up. The rest are recommendations that were presented and not objected to, and they stay marked Proposed until confirmed.
 
 | Area | Choice | Main alternatives | Status |
 | --- | --- | --- | --- |
@@ -218,7 +218,7 @@ The components are web components with Shadow DOM, written in Lit, with behavior
 | Token pipeline | Terrazzo, with custom checks on top | Style Dictionary; a custom build | Proposed |
 | Styling | Plain CSS through Lit’s css tag, reading --kx- tokens | Utility frameworks | Proposed |
 | Docs | Storybook as workbench; separate site for writing | A fully custom docs site | Proposed |
-| Monorepo | pnpm workspaces | Turborepo, Nx | Proposed |
+| Monorepo | pnpm workspaces | Turborepo, Nx | Decided |
 | Testing | Playwright, axe, Vitest, strict TypeScript | None considered seriously | Proposed |
 
 ### Component technology
@@ -248,8 +248,8 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 - **Pipeline.** Terrazzo’s parser claims full DTCG 2025.10 support including resolvers, plus Figma import. Style Dictionary v5 appears to support the 2025.10 spec, but its handling of modes was not checked. Custom code is kept for the checks only: contrast pairs, mode parity and alias validation.
 - **Shadow roots need a different selector.** A `:root` rule does not match inside the extension’s shadow root. The pipeline emits `:root, :host`, with the mode applied through an attribute on the host.
 - **Styling.** Lit’s css tag uses constructable stylesheets. Utility frameworks do not fit well inside shadow roots.
-- **Docs.** Storybook supports web components, though some features work best with React. Its accessibility addon is built on axe-core, which catches up to 57% of WCAG issues, and it integrates with Vitest. The blog, whitepaper and retrospective that Proto-UI inspired belong on a separate site, which can be the author’s portfolio.
-- **Monorepo.** Start with plain pnpm workspaces and add Turborepo only when builds get slow. Planned packages: tokens, components, docs workbench and an extension spike fixture.
+- **Docs.** Storybook supports web components, though some features work best with React. Its accessibility addon is built on axe-core, which catches up to 57% of WCAG issues, and it integrates with Vitest. The blog, whitepaper and retrospective that Proto-UI inspired belong on a separate site, which can be the author’s portfolio. A public site for the product, its front door, lives in this repo as `apps/site` (Dec 23, 2026), so it can use the tokens and components from the workspace and one pull request can change a component and its page together. It does not hold the case study or blog. A separate repo would suit a site that consumes only published releases. Its framework is not chosen.
+- **Monorepo.** Start with plain pnpm workspaces and add Turborepo only when builds get slow. Packages: tokens, components, docs workbench, public site and an extension spike fixture. Set up on Dec 23, 2026 with Node 24 LTS, pnpm 12, strict TypeScript 6.0 (typescript-eslint does not yet support 7), ESLint and Prettier. ESLint was picked over Biome for its Lit and web component rules, which will be added with the first components.
 
 **Sources checked** (search results, not full pages): [InfoQ on Base UI 1](https://www.infoq.com/news/2026/02/baseui-v1-accessible), [Base UI v1.0.0 notes](https://app.unpkg.com/@base-ui/react@1.6.0/files/docs/react/overview/releases/v1-0-0.md), [Brad Frost on React 19 custom elements](https://bradfrost.com/blog/post/web-component-continued-progress/), [Extension.js on shadow DOM](https://extension.js.org/docs/implementation-guide/shadow-dom.md), [Lit docs](https://lit.dev/docs/), [Terrazzo parser changelog](https://app.unpkg.com/@terrazzo/parser@2.4.0/files/CHANGELOG.md), [Storybook accessibility tests](https://storybook.js.org/docs/writing-tests/accessibility-testing), [monorepo tool comparison](https://dev.to/arenasbob2024cell/monorepo-in-2026-turborepo-vs-nx-vs-pnpm-workspaces-44l2).
 
@@ -259,7 +259,7 @@ Ten questions are open, and one spike is expected to close most of the technical
 
 **Open questions.**
 
-- Confirm the Proposed stack rows: Terrazzo, controllers, plain CSS, Storybook, pnpm, testing tools.
+- Confirm the Proposed stack rows: Terrazzo, controllers, plain CSS, Storybook, testing tools. Strict TypeScript is already in place; Playwright, axe and Vitest are not yet confirmed.
 - Ink versus Cobalt for the accent, after real use in an app.
 - Whether to shorten primitive code syntax by dropping the `primitive` segment.
 - Whether to lower slate’s chroma so dark mode reads more neutral.
@@ -285,7 +285,7 @@ Ten questions are open, and one spike is expected to close most of the technical
 
 ## Decision index
 
-The index lists 25 decisions, 17 Decided, 2 Provisional and 6 Proposed, each with the section that holds its reasoning. It is the list to turn into board cards.
+The index lists 25 decisions, 18 Decided, 2 Provisional and 5 Proposed, each with the section that holds its reasoning. It is the list to turn into board cards.
 
 | ID | Decision | Status | Section |
 | --- | --- | --- | --- |
@@ -312,5 +312,5 @@ The index lists 25 decisions, 17 Decided, 2 Provisional and 6 Proposed, each wit
 | D21 | Terrazzo for the token pipeline | Proposed | Stack decisions |
 | D22 | Plain CSS through Lit, no utility framework | Proposed | Stack decisions |
 | D23 | Storybook workbench, separate site for writing | Proposed | Stack decisions |
-| D24 | pnpm workspaces | Proposed | Stack decisions |
+| D24 | pnpm workspaces | Decided | Stack decisions |
 | D25 | Playwright, axe, Vitest, strict TypeScript | Proposed | Stack decisions |
