@@ -1,6 +1,6 @@
-docs/
-kontexture-tokens/
-scripts/board/
+/docs/
+/kontexture-tokens/
+/scripts/board/
 pnpm-lock.yaml
 dist/
 storybook-static/
