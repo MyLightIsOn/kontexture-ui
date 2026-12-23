@@ -1,1 +1,39 @@
-# kontexture-ui
+# Kontexture UI
+
+An open source design system and component library: web components built with Lit, themed by design
+tokens. Work in progress. See the [decision record](docs/decision-record.md).
+
+## Setup
+
+You need Node 24 LTS. The pnpm version is pinned in `package.json`.
+
+```sh
+nvm use
+pnpm install
+```
+
+## Commands
+
+Run these from the root.
+
+| Command             | What it does                             |
+| ------------------- | ---------------------------------------- |
+| `pnpm typecheck`    | Type checks every package                |
+| `pnpm lint`         | Lints the repo with ESLint               |
+| `pnpm format`       | Formats files with Prettier              |
+| `pnpm format:check` | Checks formatting without changing files |
+
+## Packages
+
+Every package is an empty shell for now, so type checking is the only thing each one runs.
+
+| Path                  | Will hold                     | Run                                                     |
+| --------------------- | ----------------------------- | ------------------------------------------------------- |
+| `packages/tokens`     | Design tokens and their build | `pnpm --filter @kontexture/tokens typecheck`            |
+| `packages/components` | Web components                | `pnpm --filter @kontexture/components typecheck`        |
+| `apps/docs`           | Storybook workbench           | `pnpm --filter @kontexture/docs typecheck`              |
+| `apps/site`           | Public site                   | `pnpm --filter @kontexture/site typecheck`              |
+| `fixtures/extension`  | Extension spike fixture       | `pnpm --filter @kontexture/fixture-extension typecheck` |
+
+The draft v0.1 tokens are in [`kontexture-tokens/`](kontexture-tokens/README.md) until they move into
+`packages/tokens`.
