@@ -26,6 +26,7 @@ Kontexture UI is an independent, open source design system that doubles as the a
 - **One identity, room for more (Decided).** v0.1 ships a single visual identity. The architecture must allow more later.
 - **Inspiration (Decided).** Proto-UI for its web components, its style switching, and its habit of publishing a blog, a whitepaper and a retrospective alongside the code.
 - **Scope (Decided).** The component inventory in the original blueprint is acceptable. Its 12-week timeline, its name, its teal visual direction and its employer-data material are dropped.
+- **License (Decided, Dec 23, 2026).** MIT, for the code and tokens. It is short, familiar and puts little in the way of using the components. Apache 2.0 adds a patent grant, which a component library has little need for, and MPL 2.0 would ask users to share their changes, which the author does not need. The Inter and JetBrains Mono fonts keep their own licenses.
 
 ## Semantic inventory
 
@@ -284,7 +285,7 @@ Nine questions are open, and one spike is expected to close most of the technica
 
 ## Decision index
 
-The index lists 25 decisions, 23 Decided and 2 Provisional, each with the section that holds its reasoning. It is the list to turn into board cards.
+The index lists 26 decisions, 24 Decided and 2 Provisional, each with the section that holds its reasoning. It is the list to turn into board cards.
 
 | ID | Decision | Status | Section |
 | --- | --- | --- | --- |
@@ -313,3 +314,4 @@ The index lists 25 decisions, 23 Decided and 2 Provisional, each with the sectio
 | D23 | Storybook workbench, separate site for writing | Decided | Stack decisions |
 | D24 | pnpm workspaces | Decided | Stack decisions |
 | D25 | Playwright, axe, Vitest, strict TypeScript | Decided | Stack decisions |
+| D26 | MIT license | Decided | Positioning and scope |

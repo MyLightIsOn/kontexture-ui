@@ -5,6 +5,23 @@
 An open source design system and component library: web components built with Lit, themed by design
 tokens. Work in progress. See the [decision record](docs/decision-record.md).
 
+## What v0.1 is and is not
+
+v0.1 is still being built. Today the repo holds the design tokens and the checks that run on them.
+There are no components yet and nothing is published to npm.
+
+v0.1 is meant to be:
+
+- Web components, written in Lit, for React web apps and browser extensions.
+- One visual identity, with light and dark designed together.
+
+v0.1 is not:
+
+- A finished or stable library. Names and APIs can change.
+- An accessibility design system. Accessibility matters in every part of it, but using it does not
+  make your app accessible or compliant.
+- A home for severity, status or AI tokens. Those come later.
+
 ## Setup
 
 You need Node 24 LTS. The pnpm version is pinned in `package.json`.
@@ -39,3 +56,16 @@ CI runs the install, typecheck, lint, format check and tests on every pull reque
 | `apps/docs`           | Storybook workbench                        | `pnpm --filter @kontexture/docs typecheck`              |
 | `apps/site`           | Public site                                | `pnpm --filter @kontexture/site typecheck`              |
 | `fixtures/extension`  | Extension spike fixture                    | `pnpm --filter @kontexture/fixture-extension typecheck` |
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE). You can use, change and sell this code if you keep the copyright notice. MIT was picked
+because it is short, familiar and puts little in the way of using the components. Apache 2.0 adds a
+patent grant, which a component library has little need for.
+
+The license does not cover the Inter and JetBrains Mono fonts. They keep their own (SIL Open Font
+License).
