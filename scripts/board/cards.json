@@ -1,0 +1,579 @@
+[
+ {
+  "key": "repo",
+  "title": "Set up the monorepo skeleton",
+  "area": "Tooling",
+  "type": "Build",
+  "decisions": "D24, D25",
+  "after": [],
+  "context": "Create the pnpm workspace that every other card builds on. Planned packages: tokens, components, a docs workbench and an extension spike fixture.",
+  "done": [
+   "pnpm install works from a clean clone",
+   "Workspace packages exist for tokens, components, docs and fixtures",
+   "TypeScript is strict in every package",
+   "Lint and format commands run from the root",
+   "README explains how to run each package"
+  ]
+ },
+ {
+  "key": "ci",
+  "title": "Add a baseline CI workflow",
+  "area": "Tooling",
+  "type": "Build",
+  "decisions": "D24, D25",
+  "after": [
+   "repo"
+  ],
+  "context": "A GitHub Actions workflow that keeps the repo honest from the first commit.",
+  "done": [
+   "Workflow runs install, typecheck, lint and tests on every pull request",
+   "Failing checks block merging",
+   "Status badge appears in the README"
+  ]
+ },
+ {
+  "key": "confirm",
+  "title": "Confirm the six Proposed stack decisions",
+  "area": "Tooling",
+  "type": "Decision",
+  "decisions": "D20, D21, D22, D23, D24, D25",
+  "after": [],
+  "context": "The stack was presented in conversation. Controllers, Terrazzo, plain CSS, Storybook, pnpm and the testing tools are still marked Proposed in the decision record.",
+  "done": [
+   "Each of D20 to D25 is marked Decided, or replaced with its alternative",
+   "docs/decision-record.md and its decision index are updated to match"
+  ]
+ },
+ {
+  "key": "license",
+  "title": "Choose a license and write the contributor docs",
+  "area": "Tooling",
+  "type": "Decision",
+  "decisions": "",
+  "after": [],
+  "context": "The project is open source, but no license is chosen yet. Fonts keep their own licenses (Inter and JetBrains Mono are OFL).",
+  "done": [
+   "LICENSE file is added and its choice is explained in the README",
+   "CONTRIBUTING covers setup, commit style and how decisions are recorded",
+   "README states what v0.1 is and is not"
+  ]
+ },
+ {
+  "key": "tokens-pkg",
+  "title": "Move the token files into the tokens package",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D13, D14",
+  "after": [
+   "repo"
+  ],
+  "context": "The v0.1 DTCG files (primitive color, primitive scale, semantic base, light, dark and the contrast manifest) become the source of truth in the repo.",
+  "done": [
+   "Files live in packages/tokens with their original structure",
+   "Package README explains the files and how they combine",
+   "Light and dark files still define identical paths"
+  ]
+ },
+ {
+  "key": "tokens-checks",
+  "title": "Write the token validation checks",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D13, D14",
+  "after": [
+   "tokens-pkg",
+   "ci"
+  ],
+  "context": "The checks that passed in the generator environment need to run in the repo, in TypeScript, on every pull request.",
+  "done": [
+   "Detects alias cycles, missing targets and type mismatches",
+   "Detects CSS-name collisions after flattening",
+   "Fails when light and dark paths differ",
+   "Output is verified deterministic",
+   "Each check is covered by a test with a deliberately broken fixture"
+  ]
+ },
+ {
+  "key": "tokens-contrast",
+  "title": "Check the contrast manifest in CI",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D5, D7",
+  "after": [
+   "tokens-pkg",
+   "ci"
+  ],
+  "context": "contrast-pairs.json lists 50 required pairs per mode (4.5:1 for text, 3:1 for graphics) plus 4 informational ones. The tightest margin today is 0.21.",
+  "done": [
+   "Every required pair is computed in both modes and fails CI below its minimum",
+   "A report lists every ratio, like the v0.1 validation report",
+   "Informational pairs are reported and never fail the build"
+  ]
+ },
+ {
+  "key": "pipeline-spike",
+  "title": "Compare Terrazzo and Style Dictionary on the real tokens",
+  "area": "Tokens",
+  "type": "Spike",
+  "decisions": "D21, D15",
+  "after": [
+   "tokens-pkg"
+  ],
+  "context": "Terrazzo is the leaning choice because it supports resolvers. Style Dictionary v5 appears to support DTCG 2025.10, but its handling of modes was not checked.",
+  "done": [
+   "Both tools build the real files into CSS custom properties",
+   "Output uses the --kx- prefix and converts px to rem",
+   "Light and dark modes are produced from the per-mode files",
+   "A short write-up records the winner and why",
+   "D21 is updated in the decision record"
+  ]
+ },
+ {
+  "key": "tokens-build",
+  "title": "Wire the token build",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D21, D22",
+  "after": [
+   "pipeline-spike",
+   "tokens-checks"
+  ],
+  "context": "A shadow root does not match :root, so the CSS has to work in the web app and in an injected overlay.",
+  "done": [
+   "Build emits CSS under :root, :host",
+   "Dark mode is applied by an attribute on the host, and the attribute name is recorded",
+   "Build runs from the root and is deterministic",
+   "Checks run before the build in CI"
+  ]
+ },
+ {
+  "key": "tokens-resolver",
+  "title": "Move per-mode files to a resolver file",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D15",
+  "after": [
+   "tokens-build"
+  ],
+  "context": "Modes currently use two override files shaped to map onto the DTCG Resolver Module later.",
+  "done": [
+   "A resolver file produces both modes",
+   "Output is identical to the per-mode build",
+   "D15 moves from Provisional to Decided"
+  ]
+ },
+ {
+  "key": "slate",
+  "title": "Decide whether to lower slate's chroma",
+  "area": "Tokens",
+  "type": "Decision",
+  "decisions": "",
+  "after": [
+   "tokens-pkg"
+  ],
+  "context": "Slate has a faint blue tint. Lowering its chroma would make dark mode read more neutral.",
+  "done": [
+   "Both versions are compared side by side in dark mode",
+   "Decision is recorded in the decision record",
+   "If lowered, ramps are regenerated and all contrast pairs pass again"
+  ]
+ },
+ {
+  "key": "figma-syntax",
+  "title": "Decide on Figma code syntax for primitives",
+  "area": "Figma",
+  "type": "Decision",
+  "decisions": "",
+  "after": [],
+  "context": "Primitive variables carry the primitive segment, as in --kx-primitive-color-sand-100, because the path rule was followed literally.",
+  "done": [
+   "Keep or shorten is decided and recorded",
+   "If shortened, code syntax is updated on all 121 primitives"
+  ]
+ },
+ {
+  "key": "figma-tabular",
+  "title": "Check Inter's tabular numbers in Figma",
+  "area": "Figma",
+  "type": "Spike",
+  "decisions": "D9",
+  "after": [],
+  "context": "An early forum post suggested only Inter 3.0 supported tabular numbers in Figma. This was never verified.",
+  "done": [
+   "Result is recorded for the installed Inter version",
+   "If unsupported, the workaround or limitation is documented"
+  ]
+ },
+ {
+  "key": "figma-sync",
+  "title": "Define the repo to Figma sync process",
+  "area": "Figma",
+  "type": "Decision",
+  "decisions": "D16",
+  "after": [
+   "tokens-build"
+  ],
+  "context": "Figma variables currently mirror the repo by hand. Terrazzo advertises native Figma import, which is one option.",
+  "done": [
+   "Chosen approach is documented step by step",
+   "Changing one token in the repo and updating Figma is demonstrated end to end",
+   "D16 is updated in the decision record"
+  ]
+ },
+ {
+  "key": "fixture",
+  "title": "Build the hostile host page and extension fixture",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D17, D18",
+  "after": [
+   "repo"
+  ],
+  "context": "The spike needs a realistic place to test: a page with aggressive global CSS and a minimal extension content script that mounts a shadow root.",
+  "done": [
+   "Host page overrides common selectors, inherited fonts and box-sizing",
+   "Content script mounts a shadow root and injects a stylesheet into it",
+   "Fixture runs locally with one command"
+  ]
+ },
+ {
+  "key": "spike",
+  "title": "Run the shadow-root spike",
+  "area": "Components",
+  "type": "Spike",
+  "decisions": "D17, D18",
+  "after": [
+   "fixture",
+   "pipeline-spike"
+  ],
+  "context": "Render a Panel and a Menu in a shadow root on the hostile page and record what happens. This closes most open technical questions before component work begins.",
+  "done": [
+   "Page CSS and component CSS do not leak in either direction",
+   "Tokens resolve through :root, :host and dark mode switches by attribute",
+   "Menu and popover surfaces keep their styles when they open",
+   "Focus ring, focus order and focus return behave across the boundary",
+   "axe reports through open shadow roots",
+   "A native label can target a form-associated custom element",
+   "A Field keeps its ARIA references valid inside one root",
+   "Results are written into the decision record, and D17 and D18 are confirmed or revised"
+  ]
+ },
+ {
+  "key": "react-seams",
+  "title": "Test the React 19 seams",
+  "area": "Components",
+  "type": "Spike",
+  "decisions": "D17",
+  "after": [
+   "spike"
+  ],
+  "context": "Consuming apps are in React, so custom elements need to work well when consumed from React 19.",
+  "done": [
+   "Properties pass correctly from React to the elements",
+   "Custom events are received in React",
+   "Form participation works with React-controlled forms",
+   "Findings and any wrapper need are recorded"
+  ]
+ },
+ {
+  "key": "controllers",
+  "title": "Create the controllers package",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D20",
+  "after": [
+   "repo"
+  ],
+  "context": "Behavior is written as plain TypeScript controllers that do not depend on any element: roving focus, typeahead, focus trap and dismiss.",
+  "done": [
+   "Package exists with a test setup that runs without a browser where possible",
+   "Roving focus controller with tests",
+   "Dismiss controller (outside click and Escape) with tests",
+   "Focus trap and typeahead controllers are listed as follow-ups when a component needs them"
+  ]
+ },
+ {
+  "key": "button-vanilla",
+  "title": "Build Button as a vanilla custom element",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D19",
+  "after": [
+   "tokens-build",
+   "spike"
+  ],
+  "context": "First half of the Lit comparison exercise. It uses no framework, so every lifecycle detail is visible.",
+  "done": [
+   "Primary, secondary and danger variants with default, hover, pressed and disabled states",
+   "Heights of 28, 32 and 40px, with a 24px minimum target",
+   "Keyboard activation with Enter and Space, visible focus ring",
+   "Uses semantic tokens only",
+   "axe passes in light and dark",
+   "Notes on what was hard are kept for the write-up"
+  ]
+ },
+ {
+  "key": "button-lit",
+  "title": "Rebuild Button in Lit",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D19",
+  "after": [
+   "button-vanilla"
+  ],
+  "context": "Second half of the exercise. Same behavior and same tests, new authoring model.",
+  "done": [
+   "The same test suite passes against both versions",
+   "Lines of code, update model and pitfalls are compared in notes",
+   "The vanilla version stays in the repo as a reference or is archived, with the choice recorded"
+  ]
+ },
+ {
+  "key": "pattern",
+  "title": "Record the component authoring pattern",
+  "area": "Components",
+  "type": "Decision",
+  "decisions": "D19",
+  "after": [
+   "button-lit"
+  ],
+  "context": "Button sets the pattern for every later component, so it should be written down once.",
+  "done": [
+   "File layout, naming, props, events and form association are documented",
+   "A component template exists",
+   "Decision record updated with the chosen pattern"
+  ]
+ },
+ {
+  "key": "storybook",
+  "title": "Set up Storybook for web components",
+  "area": "Docs",
+  "type": "Build",
+  "decisions": "D23",
+  "after": [
+   "tokens-build",
+   "pattern"
+  ],
+  "context": "Storybook is the workbench. Its accessibility addon uses axe-core, which catches only part of WCAG, so manual checks stay on the list.",
+  "done": [
+   "Storybook runs with the web components framework",
+   "A toolbar switch toggles light and dark through the host attribute",
+   "Accessibility addon is enabled and wired to Vitest",
+   "Button has stories for every variant and state"
+  ]
+ },
+ {
+  "key": "a11y-tests",
+  "title": "Add the accessibility test harness",
+  "area": "Tooling",
+  "type": "Build",
+  "decisions": "D25",
+  "after": [
+   "spike",
+   "ci"
+  ],
+  "context": "Playwright and axe, with a pattern that works through shadow roots.",
+  "done": [
+   "One shared helper runs axe against a component in light and dark",
+   "Helper reaches into open shadow roots",
+   "Runs in CI and fails on violations",
+   "Button is covered as the first example"
+  ]
+ },
+ {
+  "key": "inventory",
+  "title": "Define the v0.1 component inventory",
+  "area": "Components",
+  "type": "Decision",
+  "decisions": "",
+  "after": [
+   "pattern"
+  ],
+  "context": "The original blueprint's list was judged acceptable, but it was never written into this repo. The first components already implied are Panel, Button, Field with Input, and Menu.",
+  "done": [
+   "The v0.1 list is written down with a one-line purpose for each",
+   "Each component becomes a card on this board",
+   "Anything cut from the blueprint list is noted with the reason"
+  ]
+ },
+ {
+  "key": "panel",
+  "title": "Build Panel",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D5",
+  "after": [
+   "pattern",
+   "storybook",
+   "a11y-tests"
+  ],
+  "context": "Panels are the main container. Every panel requires a heading.",
+  "done": [
+   "Heading is required and a missing heading raises a clear error in development",
+   "Heading level and visual size are separate props",
+   "Optional region landmark",
+   "Border, radius and surface come from semantic tokens",
+   "axe passes in light and dark",
+   "Stories and tests exist"
+  ]
+ },
+ {
+  "key": "field",
+  "title": "Build Field and Input",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D18",
+  "after": [
+   "pattern",
+   "a11y-tests"
+  ],
+  "context": "Field owns its label, description, control and error message inside one shadow root, so every ARIA reference stays valid.",
+  "done": [
+   "Label, description and error are connected through valid references within one root",
+   "The control is form-associated and a native label can target it",
+   "Error state is announced and not shown by color alone",
+   "axe passes in light and dark",
+   "Stories and tests exist"
+  ]
+ },
+ {
+  "key": "menu",
+  "title": "Build Menu",
+  "area": "Components",
+  "type": "Build",
+  "decisions": "D18, D20",
+  "after": [
+   "spike",
+   "controllers",
+   "pattern",
+   "a11y-tests"
+  ],
+  "context": "The hardest early component: focus management, typeahead and popover surfaces inside a shadow root.",
+  "done": [
+   "Opens and closes with pointer and keyboard, and returns focus to the trigger",
+   "Arrow keys, Home, End and typeahead work",
+   "Escape and outside click dismiss it",
+   "Popover surface keeps its styles inside a shadow root",
+   "axe passes in light and dark",
+   "Stories and tests exist"
+  ]
+ },
+ {
+  "key": "tokens-docs",
+  "title": "Document the tokens in Storybook",
+  "area": "Docs",
+  "type": "Build",
+  "decisions": "D13",
+  "after": [
+   "storybook",
+   "tokens-build"
+  ],
+  "context": "A tokens page that shows what the Figma specimen shows, generated from the real files.",
+  "done": [
+   "Semantic colors in light and dark",
+   "Primitive ramps",
+   "Type roles",
+   "Spacing, radius, border and motion",
+   "Page is generated from the token files, not hand-copied"
+  ]
+ },
+ {
+  "key": "writing-home",
+  "title": "Decide where the writing lives",
+  "area": "Writing",
+  "type": "Decision",
+  "decisions": "D23",
+  "after": [],
+  "context": "Proto-UI publishes a blog, a whitepaper and a retrospective. Kontexture UI needs a home for the same kind of writing.",
+  "done": [
+   "Options compared: the portfolio, a docs site, or the repo",
+   "Choice is recorded and linked from the README"
+  ]
+ },
+ {
+  "key": "case-study",
+  "title": "Update the case study with decisions to date",
+  "area": "Writing",
+  "type": "Write-up",
+  "decisions": "D9, D17, D18, D19",
+  "after": [
+   "confirm"
+  ],
+  "context": "The case study page is published as a work in progress. It still needs the revised typeface paragraph and the stack decisions.",
+  "done": [
+   "Revised typeface paragraph is in",
+   "Stack decisions and their reasoning are in, once confirmed",
+   "The sentence about the AI-drafted first plan is confirmed or cut",
+   "Repo status line is correct"
+  ]
+ },
+ {
+  "key": "writeup-lit",
+  "title": "Write up the vanilla versus Lit comparison",
+  "area": "Writing",
+  "type": "Write-up",
+  "decisions": "D19",
+  "after": [
+   "button-lit"
+  ],
+  "context": "The comparison from the Button exercise is case-study material.",
+  "done": [
+   "Draft covers what each approach made easy and hard, with real numbers",
+   "Published where the writing lives",
+   "Linked from the case study"
+  ]
+ },
+ {
+  "key": "domain-tokens",
+  "title": "Fold severity, status and AI tokens into the system",
+  "area": "Tokens",
+  "type": "Build",
+  "decisions": "D8",
+  "after": [
+   "tokens-build",
+   "pattern"
+  ],
+  "context": "Consuming apps define these locally first. Absorbing them is planned as a worked contribution and a case-study section.",
+  "done": [
+   "Proposal written",
+   "Core versus extension decision recorded",
+   "New purple and orange primitives added",
+   "Contrast pairs added for both modes",
+   "Figma updated",
+   "Release notes written"
+  ]
+ },
+ {
+  "key": "release",
+  "title": "Choose the versioning and release flow",
+  "area": "Tooling",
+  "type": "Decision",
+  "decisions": "",
+  "after": [
+   "license"
+  ],
+  "context": "Nothing is decided yet about version numbers, changelogs or publishing to npm.",
+  "done": [
+   "Versioning scheme and changelog tool are chosen",
+   "Publish process is documented",
+   "First release criteria are written down"
+  ]
+ },
+ {
+  "key": "accent",
+  "title": "Review Ink against Cobalt",
+  "area": "Tokens",
+  "type": "Decision",
+  "decisions": "D7",
+  "after": [
+   "panel",
+   "field"
+  ],
+  "context": "Ink was chosen with the option to revisit if it felt too monochrome in use.",
+  "done": [
+   "Components are reviewed in a real app in both accents",
+   "Decision is recorded",
+   "D7 moves from Provisional to Decided, or the accent changes and contrast pairs are re-run"
+  ]
+ }
+]
