@@ -3,6 +3,8 @@
 export interface Source {
   file: string;
   data: unknown;
+  /** Paths written twice in the file. Parsed JSON keeps only the last, so the loader finds them. */
+  duplicates?: string[];
 }
 
 export type Code =
@@ -72,17 +74,42 @@ const measure = (value: unknown, units: string[]) =>
 const plainString = (value: unknown) =>
   typeof value === "string" && value.length > 0 && !/[{}]/.test(value);
 
+// The colour spaces of DTCG 2025.10.
+const colorSpaces = new Set(
+  "srgb srgb-linear hsl hwb lab lch oklab oklch display-p3 a98-rgb prophoto-rgb rec2020 xyz-d65 xyz-d50".split(
+    " ",
+  ),
+);
+
+/** sRGB components run from 0 to 1, and a hex beside them must be the same colour. */
+function srgbAgrees(components: unknown[], hex: unknown): boolean {
+  const channels = components.map((c) => (c === "none" ? 0 : (c as number)));
+  if (channels.some((c) => c < 0 || c > 1)) return false;
+  if (hex === undefined) return true;
+  return channels.every((c, i) => {
+    const written = parseInt(String(hex).slice(1 + i * 2, 3 + i * 2), 16);
+    return Math.abs(written - c * 255) <= 0.5 + 1e-9;
+  });
+}
+
+/** JSON with sorted keys, so a message does not depend on the order in the file. */
+const stable = (value: unknown) =>
+  JSON.stringify(value, (_key, v: unknown) =>
+    isObject(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => byText(a, b))) : v,
+  );
+
 /** Whether a written (non-alias) value has the right shape. Shadows are handled apart. */
 const shapes: Record<string, (value: unknown) => boolean> = {
   color: (v) =>
     isObject(v) &&
     hasOnly(v, ["colorSpace", "components", "alpha", "hex"]) &&
-    plainString(v.colorSpace) &&
+    colorSpaces.has(v.colorSpace as string) &&
     Array.isArray(v.components) &&
     v.components.length === 3 &&
     v.components.every((c) => c === "none" || isNumber(c)) &&
     (v.alpha === undefined || (isNumber(v.alpha) && v.alpha >= 0 && v.alpha <= 1)) &&
-    (v.hex === undefined || /^#[0-9a-f]{6}$/i.test(String(v.hex))),
+    (v.hex === undefined || /^#[0-9a-f]{6}$/i.test(String(v.hex))) &&
+    (v.colorSpace !== "srgb" || srgbAgrees(v.components, v.hex)),
   dimension: (v) => measure(v, ["px", "rem"]),
   duration: (v) => measure(v, ["ms", "s"]),
   fontWeight: (v) => isNumber(v) && v >= 1 && v <= 1000,
@@ -112,7 +139,7 @@ function shadowRefs(value: unknown): Ref[] | undefined {
 }
 
 /** Collects the tokens of one file, reporting anything that is not a group or a token. */
-function readFile({ file, data }: Source, report: Report): Token[] {
+function readFile({ file, data, duplicates = [] }: Source, report: Report): Token[] {
   const tokens: Token[] = [];
   const unknown = (path: string, what: string) => report("unknown-input", path, `${file}: ${what}`);
 
@@ -120,6 +147,7 @@ function readFile({ file, data }: Source, report: Report): Token[] {
     const isToken = "$value" in node;
     const type = typeof node.$type === "string" ? node.$type : inherited;
     const allowed = isToken ? tokenKeys : groupKeys;
+    if ("$type" in node && typeof node.$type !== "string") unknown(path, "$type is not a string");
     for (const key of Object.keys(node).sort(byText)) {
       if (key.startsWith("$")) {
         if (!allowed.has(key)) unknown(path, `${key} is not supported`);
@@ -135,6 +163,7 @@ function readFile({ file, data }: Source, report: Report): Token[] {
     if (isToken) tokens.push({ path, file, type, value: node.$value });
   }
 
+  for (const path of duplicates) report("duplicate-path", path, `${file}: written twice`);
   if (isObject(data)) visit(data, "", undefined);
   else unknown(file, "the file is not a JSON object");
   return tokens;
@@ -177,13 +206,13 @@ function checkSet(files: Token[][], report: Report): Map<string, Token> {
 
     if (token.type === undefined && whole === undefined) {
       report("unknown-input", path, "has no $type");
-    } else if (type !== undefined && type !== "shadow" && !(type in shapes)) {
+    } else if (type !== undefined && type !== "shadow" && !Object.hasOwn(shapes, type)) {
       report("unknown-input", path, `has the unknown type "${type}"`);
     } else if (whole === undefined) {
       const inner = type === "shadow" ? shadowRefs(token.value) : undefined;
       if (inner) refs = inner;
       else if (type === "shadow" || !shapes[type!](token.value)) {
-        report("bad-value", path, `is not a valid ${type}: ${JSON.stringify(token.value)}`);
+        report("bad-value", path, `is not a valid ${type}: ${stable(token.value)}`);
       }
     }
 

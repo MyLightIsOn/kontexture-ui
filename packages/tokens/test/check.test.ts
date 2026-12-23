@@ -170,6 +170,9 @@ describe("check", () => {
       z: { $value: "{y}" },
       y: { $value: "{z}" },
       m: { $value: "{gone}" },
+      n: { $type: "dimension", $value: { value: 4, unit: "em" } },
+      u: { $ref: "#/a" },
+      t: { $type: "nope", $value: 1 },
       primitive: { space: { $type: "dimension", $value: px(8) } },
       a: { "b-c": { $value: "{primitive.space}" } },
       "a-b": { c: { $value: "{primitive.space}" } },
@@ -182,5 +185,41 @@ describe("check", () => {
     );
     expect(forwards.findings.length).toBeGreaterThan(3);
     expect(JSON.stringify(backwards)).toBe(JSON.stringify(forwards));
+  });
+});
+
+describe("check, edge cases", () => {
+  it.each([
+    ["an unknown colour space", { ...red, colorSpace: "sRGB" }],
+    ["sRGB components out of range", { colorSpace: "srgb", components: [255, 0, 0] }],
+    ["a hex that disagrees with the components", { ...red, hex: "#00ff00" }],
+  ])("reports %s", (_label, $value) => {
+    expect(broken(base, { a: { $type: "color", $value } })).toEqual(["bad-value a"]);
+  });
+
+  it("accepts a hex that is the rounded components", () => {
+    const $value = { colorSpace: "srgb", components: [0.5, "none", 1], hex: "#8000FF" };
+    expect(broken(base, { a: { $type: "color", $value } })).toEqual([]);
+  });
+
+  it.each(["toString", "constructor", "__proto__"])("reports %s as an unknown type", ($type) => {
+    expect(broken(base, { a: { $type, $value: 1 } })).toEqual(["unknown-input a"]);
+  });
+
+  it("reports a $type that is not a string, even inside a typed group", () => {
+    const found = broken(base, { g: { $type: "dimension", a: { $type: 5, $value: px(1) } } });
+    expect(found).toEqual(["unknown-input g.a"]);
+  });
+
+  it("gives the same message whatever the order of keys inside a value", () => {
+    const messages = [
+      { value: 4, unit: "em" },
+      { unit: "em", value: 4 },
+    ].map((value) => {
+      const files = valid();
+      files[base] = { a: { $type: "dimension", $value: value } };
+      return check(sources(files)).findings.map((f) => f.message);
+    });
+    expect(messages[0]).toEqual(messages[1]);
   });
 });
