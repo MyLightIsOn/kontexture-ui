@@ -207,17 +207,17 @@ Every variable has explicit scopes (none left on all scopes) and web code syntax
 
 ## Stack decisions
 
-The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below, and confirmed pnpm and the testing tools on Dec 23, 2026. The rest are recommendations that were presented and not objected to, and they stay marked Proposed until confirmed.
+The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below. The rest were recommendations, confirmed on Dec 23, 2026.
 
 | Area | Choice | Main alternatives | Status |
 | --- | --- | --- | --- |
 | Component technology | Web components | React-first with a headless library; framework-neutral core with adapters | Decided |
 | Encapsulation | Shadow DOM per component, with a composition rule | Light DOM components inside the extension’s single shadow root | Decided |
 | Authoring | Lit, after building the first component in vanilla | Vanilla only; Lit’s reactive-element layer without templates | Decided |
-| Behavior | Plain TypeScript controllers, independent of any element | A headless behavior library | Proposed |
-| Token pipeline | Terrazzo, with custom checks on top | Style Dictionary; a custom build | Proposed |
-| Styling | Plain CSS through Lit’s css tag, reading --kx- tokens | Utility frameworks | Proposed |
-| Docs | Storybook as workbench; separate site for writing | A fully custom docs site | Proposed |
+| Behavior | Plain TypeScript controllers, independent of any element | A headless behavior library | Decided |
+| Token pipeline | Terrazzo, with custom checks on top | Style Dictionary; a custom build | Decided |
+| Styling | Plain CSS through Lit’s css tag, reading --kx- tokens | Utility frameworks | Decided |
+| Docs | Storybook as workbench; separate site for writing | A fully custom docs site | Decided |
 | Monorepo | pnpm workspaces | Turborepo, Nx | Decided |
 | Testing | Playwright, axe, Vitest, strict TypeScript | None considered seriously | Decided |
 
@@ -255,11 +255,10 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 
 ## Open questions and spike checklist
 
-Ten questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
+Nine questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
 
 **Open questions.**
 
-- Confirm the Proposed stack rows: Terrazzo, controllers, plain CSS, Storybook.
 - Ink versus Cobalt for the accent, after real use in an app.
 - Whether to shorten primitive code syntax by dropping the `primitive` segment.
 - Whether to lower slate’s chroma so dark mode reads more neutral.
@@ -285,7 +284,7 @@ Ten questions are open, and one spike is expected to close most of the technical
 
 ## Decision index
 
-The index lists 25 decisions, 19 Decided, 2 Provisional and 4 Proposed, each with the section that holds its reasoning. It is the list to turn into board cards.
+The index lists 25 decisions, 23 Decided and 2 Provisional, each with the section that holds its reasoning. It is the list to turn into board cards.
 
 | ID | Decision | Status | Section |
 | --- | --- | --- | --- |
@@ -308,9 +307,9 @@ The index lists 25 decisions, 19 Decided, 2 Provisional and 4 Proposed, each wit
 | D17 | Web components as the component technology | Decided | Stack decisions |
 | D18 | Shadow DOM with the composition rule | Decided | Stack decisions |
 | D19 | Lit, with Button built in vanilla first | Decided | Stack decisions |
-| D20 | Behavior as plain TypeScript controllers | Proposed | Stack decisions |
-| D21 | Terrazzo for the token pipeline | Proposed | Stack decisions |
-| D22 | Plain CSS through Lit, no utility framework | Proposed | Stack decisions |
-| D23 | Storybook workbench, separate site for writing | Proposed | Stack decisions |
+| D20 | Behavior as plain TypeScript controllers | Decided | Stack decisions |
+| D21 | Terrazzo for the token pipeline | Decided | Stack decisions |
+| D22 | Plain CSS through Lit, no utility framework | Decided | Stack decisions |
+| D23 | Storybook workbench, separate site for writing | Decided | Stack decisions |
 | D24 | pnpm workspaces | Decided | Stack decisions |
 | D25 | Playwright, axe, Vitest, strict TypeScript | Decided | Stack decisions |
