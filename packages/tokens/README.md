@@ -1,6 +1,6 @@
 # @kontexture/tokens: v0.1 tokens (draft)
 
-Source tokens for Kontexture UI, written in the Design Tokens Community Group format (2025.10, a Final Community Group Report, not a W3C Standard). Nothing here is built into CSS yet. The build tool is still an open decision.
+Source tokens for Kontexture UI, written in the Design Tokens Community Group format (2025.10, a Final Community Group Report, not a W3C Standard). Nothing here is built into CSS yet. The build tool will be Terrazzo (D21), wired up in #9.
 
 ## Files
 
