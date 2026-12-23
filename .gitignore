@@ -1,1 +1,15 @@
 scripts/board/.state.json
+
+# Dependencies and build output
+node_modules/
+dist/
+storybook-static/
+coverage/
+
+# Internal docs, kept local
+docs/brief.md
+docs/decisions/
+
+# Local tooling and OS files
+.superpowers/
+.DS_Store

@@ -1,0 +1,249 @@
+{
+  "$description": "Semantic color and shadow tokens, light mode. Defines the same paths as the dark file. Load one mode at a time.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": {
+        "$value": "{primitive.color.sand.100}"
+      },
+      "panel": {
+        "$value": "{primitive.color.white}"
+      },
+      "raised": {
+        "$value": "{primitive.color.white}"
+      },
+      "sunken": {
+        "$value": "{primitive.color.sand.50}"
+      },
+      "scrim": {
+        "$value": "{primitive.color.black-a40}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{primitive.color.sand.950}"
+      },
+      "secondary": {
+        "$value": "{primitive.color.sand.700}"
+      },
+      "disabled": {
+        "$value": "{primitive.color.sand.500}"
+      },
+      "link": {
+        "default": {
+          "$value": "{primitive.color.blue.700}"
+        },
+        "hover": {
+          "$value": "{primitive.color.blue.800}"
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{primitive.color.sand.200}"
+      },
+      "control": {
+        "$value": "{primitive.color.sand.500}"
+      },
+      "strong": {
+        "$value": "{primitive.color.sand.600}"
+      },
+      "focus": {
+        "$value": "{primitive.color.blue.600}"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.sand.950}"
+          },
+          "hover": {
+            "$value": "{primitive.color.sand.900}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.sand.800}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.200}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.white}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.500}"
+          }
+        }
+      },
+      "secondary": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.white}"
+          },
+          "hover": {
+            "$value": "{primitive.color.sand.100}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.sand.200}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.50}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.sand.950}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.500}"
+          }
+        },
+        "border": {
+          "default": {
+            "$value": "{primitive.color.sand.500}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.300}"
+          }
+        }
+      },
+      "danger": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.red.700}"
+          },
+          "hover": {
+            "$value": "{primitive.color.red.800}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.red.900}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.200}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.white}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.sand.500}"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "error": {
+        "background": {
+          "$value": "{primitive.color.red.50}"
+        },
+        "border": {
+          "$value": "{primitive.color.red.300}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.red.800}"
+        },
+        "icon": {
+          "$value": "{primitive.color.red.600}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{primitive.color.amber.50}"
+        },
+        "border": {
+          "$value": "{primitive.color.amber.300}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.amber.800}"
+        },
+        "icon": {
+          "$value": "{primitive.color.amber.700}"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{primitive.color.green.50}"
+        },
+        "border": {
+          "$value": "{primitive.color.green.300}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.green.800}"
+        },
+        "icon": {
+          "$value": "{primitive.color.green.600}"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{primitive.color.blue.50}"
+        },
+        "border": {
+          "$value": "{primitive.color.blue.300}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.blue.800}"
+        },
+        "icon": {
+          "$value": "{primitive.color.blue.600}"
+        }
+      }
+    },
+    "interaction": {
+      "hover": {
+        "$value": "{primitive.color.sand.100}"
+      },
+      "selected": {
+        "$value": "{primitive.color.sand.200}"
+      }
+    }
+  },
+  "shadow": {
+    "floating": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{primitive.color.black-a12}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{primitive.color.black-a08}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,311 @@
+{
+  "$description": "Mode-independent semantic tokens. Components read these, never the primitives.",
+  "space": {
+    "$type": "dimension",
+    "control": {
+      "inset-inline": {
+        "$value": "{primitive.space.3}"
+      },
+      "gap": {
+        "$value": "{primitive.space.2}"
+      }
+    },
+    "panel": {
+      "inset": {
+        "$value": "{primitive.space.4}"
+      },
+      "gap": {
+        "$value": "{primitive.space.4}"
+      }
+    },
+    "stack": {
+      "tight": {
+        "$value": "{primitive.space.2}"
+      },
+      "default": {
+        "$value": "{primitive.space.4}"
+      },
+      "loose": {
+        "$value": "{primitive.space.6}"
+      }
+    },
+    "inline": {
+      "tight": {
+        "$value": "{primitive.space.2}"
+      },
+      "default": {
+        "$value": "{primitive.space.3}"
+      }
+    },
+    "page": {
+      "inset": {
+        "$value": "{primitive.space.6}"
+      }
+    }
+  },
+  "size": {
+    "$type": "dimension",
+    "control": {
+      "height": {
+        "sm": {
+          "$value": "{primitive.size.28}"
+        },
+        "md": {
+          "$value": "{primitive.size.32}"
+        },
+        "lg": {
+          "$value": "{primitive.size.40}"
+        }
+      }
+    },
+    "target": {
+      "min": {
+        "$value": "{primitive.size.24}"
+      },
+      "touch": {
+        "$value": "{primitive.size.44}"
+      }
+    },
+    "icon": {
+      "sm": {
+        "$value": "{primitive.size.16}"
+      },
+      "md": {
+        "$value": "{primitive.size.20}"
+      }
+    }
+  },
+  "radius": {
+    "$type": "dimension",
+    "control": {
+      "$value": "{primitive.radius.2}"
+    },
+    "panel": {
+      "$value": "{primitive.radius.4}"
+    },
+    "full": {
+      "$value": "{primitive.radius.full}"
+    }
+  },
+  "border": {
+    "$type": "dimension",
+    "width": {
+      "default": {
+        "$value": "{primitive.border-width.1}"
+      },
+      "strong": {
+        "$value": "{primitive.border-width.2}"
+      }
+    }
+  },
+  "focus": {
+    "$type": "dimension",
+    "ring": {
+      "width": {
+        "$value": "{primitive.border-width.2}"
+      },
+      "offset": {
+        "$value": "{primitive.size.2}"
+      }
+    }
+  },
+  "typography": {
+    "title": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.24}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.600}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.32}"
+      }
+    },
+    "heading": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.18}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.600}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.24}"
+      }
+    },
+    "subheading": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.14}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.600}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.20}"
+      }
+    },
+    "body-lg": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.16}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.24}"
+      }
+    },
+    "body": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.14}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.20}"
+      }
+    },
+    "label": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.14}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.500}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.20}"
+      }
+    },
+    "small": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.13}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.20}"
+      }
+    },
+    "caption": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.sans}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.12}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.500}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.16}"
+      }
+    },
+    "code": {
+      "font-family": {
+        "$type": "fontFamily",
+        "$value": "{primitive.font.family.mono}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{primitive.font.size.13}"
+      },
+      "font-weight": {
+        "$type": "fontWeight",
+        "$value": "{primitive.font.weight.400}"
+      },
+      "line-height": {
+        "$type": "dimension",
+        "$value": "{primitive.font.line-height.20}"
+      }
+    }
+  },
+  "motion": {
+    "feedback": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.100}"
+      }
+    },
+    "transition": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.150}"
+      }
+    },
+    "overlay": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.200}"
+      }
+    },
+    "layout": {
+      "duration": {
+        "$type": "duration",
+        "$value": "{primitive.duration.300}"
+      }
+    },
+    "easing": {
+      "$type": "cubicBezier",
+      "enter": {
+        "$value": "{primitive.easing.enter}"
+      },
+      "exit": {
+        "$value": "{primitive.easing.exit}"
+      }
+    }
+  }
+}

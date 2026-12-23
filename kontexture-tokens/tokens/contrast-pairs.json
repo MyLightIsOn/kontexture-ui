@@ -1,0 +1,431 @@
+{
+  "$description": "Foreground and background semantic token pairs with the minimum contrast ratio each must meet in every mode. A build should fail if any pair misses.",
+  "pairs": [
+    {
+      "id": "color.text.primary__on__color.surface.canvas",
+      "foreground": "color.text.primary",
+      "background": "color.surface.canvas",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.surface.canvas",
+      "foreground": "color.text.secondary",
+      "background": "color.surface.canvas",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.primary__on__color.surface.panel",
+      "foreground": "color.text.primary",
+      "background": "color.surface.panel",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.surface.panel",
+      "foreground": "color.text.secondary",
+      "background": "color.surface.panel",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.primary__on__color.surface.raised",
+      "foreground": "color.text.primary",
+      "background": "color.surface.raised",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.surface.raised",
+      "foreground": "color.text.secondary",
+      "background": "color.surface.raised",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.primary__on__color.surface.sunken",
+      "foreground": "color.text.primary",
+      "background": "color.surface.sunken",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.surface.sunken",
+      "foreground": "color.text.secondary",
+      "background": "color.surface.sunken",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.default__on__color.surface.canvas",
+      "foreground": "color.text.link.default",
+      "background": "color.surface.canvas",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.hover__on__color.surface.canvas",
+      "foreground": "color.text.link.hover",
+      "background": "color.surface.canvas",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.default__on__color.surface.panel",
+      "foreground": "color.text.link.default",
+      "background": "color.surface.panel",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.hover__on__color.surface.panel",
+      "foreground": "color.text.link.hover",
+      "background": "color.surface.panel",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.default__on__color.surface.sunken",
+      "foreground": "color.text.link.default",
+      "background": "color.surface.sunken",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.link.hover__on__color.surface.sunken",
+      "foreground": "color.text.link.hover",
+      "background": "color.surface.sunken",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.border.control__on__color.surface.canvas",
+      "foreground": "color.border.control",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.focus__on__color.surface.canvas",
+      "foreground": "color.border.focus",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.control__on__color.surface.panel",
+      "foreground": "color.border.control",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.focus__on__color.surface.panel",
+      "foreground": "color.border.focus",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.control__on__color.surface.raised",
+      "foreground": "color.border.control",
+      "background": "color.surface.raised",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.focus__on__color.surface.raised",
+      "foreground": "color.border.focus",
+      "background": "color.surface.raised",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.control__on__color.surface.sunken",
+      "foreground": "color.border.control",
+      "background": "color.surface.sunken",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.focus__on__color.surface.sunken",
+      "foreground": "color.border.focus",
+      "background": "color.surface.sunken",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.border.strong__on__color.surface.panel",
+      "foreground": "color.border.strong",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.primary.foreground.default__on__color.action.primary.background.default",
+      "foreground": "color.action.primary.foreground.default",
+      "background": "color.action.primary.background.default",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.danger.foreground.default__on__color.action.danger.background.default",
+      "foreground": "color.action.danger.foreground.default",
+      "background": "color.action.danger.background.default",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.primary.foreground.default__on__color.action.primary.background.hover",
+      "foreground": "color.action.primary.foreground.default",
+      "background": "color.action.primary.background.hover",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.danger.foreground.default__on__color.action.danger.background.hover",
+      "foreground": "color.action.danger.foreground.default",
+      "background": "color.action.danger.background.hover",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.primary.foreground.default__on__color.action.primary.background.pressed",
+      "foreground": "color.action.primary.foreground.default",
+      "background": "color.action.primary.background.pressed",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.danger.foreground.default__on__color.action.danger.background.pressed",
+      "foreground": "color.action.danger.foreground.default",
+      "background": "color.action.danger.background.pressed",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.primary.background.default__on__color.surface.panel",
+      "foreground": "color.action.primary.background.default",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.danger.background.default__on__color.surface.panel",
+      "foreground": "color.action.danger.background.default",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.secondary.border.default__on__color.surface.panel",
+      "foreground": "color.action.secondary.border.default",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.primary.background.default__on__color.surface.canvas",
+      "foreground": "color.action.primary.background.default",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.danger.background.default__on__color.surface.canvas",
+      "foreground": "color.action.danger.background.default",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.secondary.border.default__on__color.surface.canvas",
+      "foreground": "color.action.secondary.border.default",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.action.secondary.foreground.default__on__color.action.secondary.background.default",
+      "foreground": "color.action.secondary.foreground.default",
+      "background": "color.action.secondary.background.default",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.secondary.foreground.default__on__color.action.secondary.background.hover",
+      "foreground": "color.action.secondary.foreground.default",
+      "background": "color.action.secondary.background.hover",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.action.secondary.foreground.default__on__color.action.secondary.background.pressed",
+      "foreground": "color.action.secondary.foreground.default",
+      "background": "color.action.secondary.background.pressed",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.foreground__on__color.feedback.error.background",
+      "foreground": "color.feedback.error.foreground",
+      "background": "color.feedback.error.background",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.icon__on__color.feedback.error.background",
+      "foreground": "color.feedback.error.icon",
+      "background": "color.feedback.error.background",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.warning.foreground__on__color.feedback.warning.background",
+      "foreground": "color.feedback.warning.foreground",
+      "background": "color.feedback.warning.background",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.warning.icon__on__color.feedback.warning.background",
+      "foreground": "color.feedback.warning.icon",
+      "background": "color.feedback.warning.background",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.success.foreground__on__color.feedback.success.background",
+      "foreground": "color.feedback.success.foreground",
+      "background": "color.feedback.success.background",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.success.icon__on__color.feedback.success.background",
+      "foreground": "color.feedback.success.icon",
+      "background": "color.feedback.success.background",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.info.foreground__on__color.feedback.info.background",
+      "foreground": "color.feedback.info.foreground",
+      "background": "color.feedback.info.background",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.info.icon__on__color.feedback.info.background",
+      "foreground": "color.feedback.info.icon",
+      "background": "color.feedback.info.background",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.text.primary__on__color.interaction.hover",
+      "foreground": "color.text.primary",
+      "background": "color.interaction.hover",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.interaction.hover",
+      "foreground": "color.text.secondary",
+      "background": "color.interaction.hover",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.primary__on__color.interaction.selected",
+      "foreground": "color.text.primary",
+      "background": "color.interaction.selected",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.text.secondary__on__color.interaction.selected",
+      "foreground": "color.text.secondary",
+      "background": "color.interaction.selected",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    }
+  ],
+  "informational": [
+    {
+      "id": "color.text.disabled__on__color.surface.panel",
+      "foreground": "color.text.disabled",
+      "background": "color.surface.panel",
+      "note": "Inactive components are exempt from WCAG 1.4.3. Reported for information."
+    },
+    {
+      "id": "color.action.primary.foreground.disabled__on__color.action.primary.background.disabled",
+      "foreground": "color.action.primary.foreground.disabled",
+      "background": "color.action.primary.background.disabled",
+      "note": "Inactive components are exempt from WCAG 1.4.3. Reported for information."
+    },
+    {
+      "id": "color.action.secondary.foreground.disabled__on__color.action.secondary.background.disabled",
+      "foreground": "color.action.secondary.foreground.disabled",
+      "background": "color.action.secondary.background.disabled",
+      "note": "Inactive components are exempt from WCAG 1.4.3. Reported for information."
+    },
+    {
+      "id": "color.action.danger.foreground.disabled__on__color.action.danger.background.disabled",
+      "foreground": "color.action.danger.foreground.disabled",
+      "background": "color.action.danger.background.disabled",
+      "note": "Inactive components are exempt from WCAG 1.4.3. Reported for information."
+    }
+  ]
+}

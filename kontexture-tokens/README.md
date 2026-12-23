@@ -1,0 +1,56 @@
+# Kontexture UI tokens, v0.1 (draft)
+
+Source tokens for Kontexture UI, written in the Design Tokens Community Group format (2025.10, a Final Community Group Report, not a W3C Standard). Nothing here is built into CSS yet. The build tool is still an open decision.
+
+## Files
+
+| File | What it holds |
+|---|---|
+| `tokens/primitive.color.tokens.json` | Color ramps with no meaning attached: `sand` and `slate` (13 steps), `blue`, `red`, `amber`, `green` (11 steps), plus `white`, `black` and four black alpha values. |
+| `tokens/primitive.scale.tokens.json` | Space, size, radius, border width, duration, easing, font family, weight, size and line height. |
+| `tokens/semantic.base.tokens.json` | Semantic tokens that do not change by mode: spacing roles, control sizes, radius, focus ring, typography roles, motion. |
+| `tokens/semantic.light.tokens.json` | Semantic color and shadow tokens for light mode. |
+| `tokens/semantic.dark.tokens.json` | The same paths for dark mode. |
+| `tokens/contrast-pairs.json` | Foreground and background pairs with the minimum ratio each must meet in every mode. |
+| `reports/validation-report.md` | Output of the last validation run, with every ratio. |
+
+## How the files combine
+
+A build loads the two primitive files, the base file, and one mode file. The light and dark files define the same paths on purpose, so load only one at a time. Components read semantic tokens. They never read primitives.
+
+## Rules
+
+- Paths are lowercase and dot-separated: `color.action.primary.background.hover`. Segments may use hyphens.
+- Semantic names describe a role. They never contain a hue or a mode.
+- CSS names come from the path with a `--kx-` prefix: `--kx-color-action-primary-background-hover`.
+- Figma names use the same path with slashes.
+- Sizes are written in px. The build converts them to rem for CSS. Figma's DTCG import accepts px only.
+- Colors use the spec's object form with a hex field so the files stay readable.
+
+## Checks that must pass
+
+1. Every alias resolves. No cycles. No type mismatches.
+2. Light and dark define identical paths.
+3. No two paths flatten to the same CSS name.
+4. Every pair in `contrast-pairs.json` meets its minimum ratio in both modes.
+
+The last run passed all four. Fifty pairs were checked per mode, and the tightest margin was 0.21 on control borders against the light canvas. The validation script is not included because the build language is not decided.
+
+## Not captured as tokens
+
+These are CSS rules, not token values.
+
+- Turn on tabular numbers for tables and statistics (`font-variant-numeric: tabular-nums`).
+- Turn off ligatures in the mono font (`font-variant-ligatures: none`).
+- Mono text is set one pixel smaller than sans text at the same role.
+- Reduced motion: remove movement and keep a fade of 100ms or less. Looping animations need a static alternative with text.
+
+## Deliberately left out
+
+Severity levels and AI colors are not in v0.1. Consuming apps will define them locally first. Bringing them into the system is planned as a worked contribution: proposal, core or extension decision, new primitives (purple, orange), contrast pairs, Figma update, release notes.
+
+## Provisional
+
+- Primitive ramp values were generated from lightness targets and have not been reviewed by eye in context.
+- The shadow token uses literal sizes that are not on the spacing scale.
+- Hover and pressed states for primary actions are untested in real components.

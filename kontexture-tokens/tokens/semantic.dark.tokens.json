@@ -1,0 +1,249 @@
+{
+  "$description": "Semantic color and shadow tokens, dark mode. Defines the same paths as the light file. Load one mode at a time.",
+  "color": {
+    "$type": "color",
+    "surface": {
+      "canvas": {
+        "$value": "{primitive.color.slate.950}"
+      },
+      "panel": {
+        "$value": "{primitive.color.slate.900}"
+      },
+      "raised": {
+        "$value": "{primitive.color.slate.850}"
+      },
+      "sunken": {
+        "$value": "{primitive.color.slate.950}"
+      },
+      "scrim": {
+        "$value": "{primitive.color.black-a60}"
+      }
+    },
+    "text": {
+      "primary": {
+        "$value": "{primitive.color.slate.100}"
+      },
+      "secondary": {
+        "$value": "{primitive.color.slate.400}"
+      },
+      "disabled": {
+        "$value": "{primitive.color.slate.600}"
+      },
+      "link": {
+        "default": {
+          "$value": "{primitive.color.blue.300}"
+        },
+        "hover": {
+          "$value": "{primitive.color.blue.200}"
+        }
+      }
+    },
+    "border": {
+      "subtle": {
+        "$value": "{primitive.color.slate.800}"
+      },
+      "control": {
+        "$value": "{primitive.color.slate.500}"
+      },
+      "strong": {
+        "$value": "{primitive.color.slate.400}"
+      },
+      "focus": {
+        "$value": "{primitive.color.blue.400}"
+      }
+    },
+    "action": {
+      "primary": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.slate.100}"
+          },
+          "hover": {
+            "$value": "{primitive.color.slate.200}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.slate.300}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.800}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.slate.950}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.600}"
+          }
+        }
+      },
+      "secondary": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.slate.900}"
+          },
+          "hover": {
+            "$value": "{primitive.color.slate.850}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.slate.800}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.950}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.slate.100}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.600}"
+          }
+        },
+        "border": {
+          "default": {
+            "$value": "{primitive.color.slate.500}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.700}"
+          }
+        }
+      },
+      "danger": {
+        "background": {
+          "default": {
+            "$value": "{primitive.color.red.400}"
+          },
+          "hover": {
+            "$value": "{primitive.color.red.300}"
+          },
+          "pressed": {
+            "$value": "{primitive.color.red.200}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.800}"
+          }
+        },
+        "foreground": {
+          "default": {
+            "$value": "{primitive.color.red.950}"
+          },
+          "disabled": {
+            "$value": "{primitive.color.slate.600}"
+          }
+        }
+      }
+    },
+    "feedback": {
+      "error": {
+        "background": {
+          "$value": "{primitive.color.red.950}"
+        },
+        "border": {
+          "$value": "{primitive.color.red.700}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.red.200}"
+        },
+        "icon": {
+          "$value": "{primitive.color.red.400}"
+        }
+      },
+      "warning": {
+        "background": {
+          "$value": "{primitive.color.amber.950}"
+        },
+        "border": {
+          "$value": "{primitive.color.amber.700}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.amber.200}"
+        },
+        "icon": {
+          "$value": "{primitive.color.amber.400}"
+        }
+      },
+      "success": {
+        "background": {
+          "$value": "{primitive.color.green.950}"
+        },
+        "border": {
+          "$value": "{primitive.color.green.700}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.green.200}"
+        },
+        "icon": {
+          "$value": "{primitive.color.green.400}"
+        }
+      },
+      "info": {
+        "background": {
+          "$value": "{primitive.color.blue.950}"
+        },
+        "border": {
+          "$value": "{primitive.color.blue.700}"
+        },
+        "foreground": {
+          "$value": "{primitive.color.blue.200}"
+        },
+        "icon": {
+          "$value": "{primitive.color.blue.400}"
+        }
+      }
+    },
+    "interaction": {
+      "hover": {
+        "$value": "{primitive.color.slate.850}"
+      },
+      "selected": {
+        "$value": "{primitive.color.slate.800}"
+      }
+    }
+  },
+  "shadow": {
+    "floating": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "color": "{primitive.color.black-a60}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 8,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 24,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        },
+        {
+          "color": "{primitive.color.black-a40}",
+          "offsetX": {
+            "value": 0,
+            "unit": "px"
+          },
+          "offsetY": {
+            "value": 2,
+            "unit": "px"
+          },
+          "blur": {
+            "value": 6,
+            "unit": "px"
+          },
+          "spread": {
+            "value": 0,
+            "unit": "px"
+          }
+        }
+      ]
+    }
+  }
+}
