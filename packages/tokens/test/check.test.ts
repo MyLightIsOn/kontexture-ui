@@ -206,6 +206,19 @@ describe("check, edge cases", () => {
     expect(broken(base, { a: { $type, $value: 1 } })).toEqual(["unknown-input a"]);
   });
 
+  it.each(["a b", "Foo", "fooBar", "a_b", "-a", "a-", "a--b", ""])(
+    "reports the name %j",
+    (name) => {
+      const found = broken(base, { g: { [name]: { $value: "{primitive.space}" } } });
+      expect(found).toEqual([`unknown-input g.${name}`]);
+    },
+  );
+
+  it("accepts lowercase names with digits and hyphens", () => {
+    const found = broken(base, { "black-a40": { "2xl": { $value: "{primitive.space}" } } });
+    expect(found).toEqual([]);
+  });
+
   it("reports a $type that is not a string, even inside a typed group", () => {
     const found = broken(base, { g: { $type: "dimension", a: { $type: 5, $value: px(1) } } });
     expect(found).toEqual(["unknown-input g.a"]);

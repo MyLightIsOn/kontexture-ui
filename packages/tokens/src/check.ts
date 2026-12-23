@@ -45,6 +45,7 @@ interface Ref {
 }
 
 const modeFile = (mode: Mode) => `semantic.${mode}.tokens.json`;
+const namePattern = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const groupKeys = new Set(["$type", "$description", "$deprecated", "$extensions"]);
 const tokenKeys = new Set([...groupKeys, "$value"]);
 const shadowFields: Record<string, string> = {
@@ -156,7 +157,8 @@ function readFile({ file, data, duplicates = [] }: Source, report: Report): Toke
       const child = path ? `${path}.${key}` : key;
       const value = node[key];
       if (isToken) unknown(path, `a token cannot have the child "${key}"`);
-      else if (/[.{}]/.test(key)) unknown(child, "a name cannot contain . { or }");
+      else if (!namePattern.test(key))
+        unknown(child, "a name is lowercase letters and digits, joined by single hyphens");
       else if (!isObject(value)) unknown(child, "expected a group or a token");
       else visit(value, child, type);
     }

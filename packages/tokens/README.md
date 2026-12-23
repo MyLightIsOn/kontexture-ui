@@ -34,7 +34,7 @@ A build loads the two primitive files, the base file, and one mode file. The lig
 3. No two paths flatten to the same CSS name.
 4. Every pair in `contrast-pairs.json` meets its minimum ratio in both modes.
 
-`pnpm test` runs checks 1 to 3 on every pull request (`src/check.ts`). It also fails if a path is defined twice, in one file or in two that load together, if a colour's hex disagrees with its components, or if a file holds something it does not understand, such as `$ref` or an unknown `$type`.
+`pnpm test` runs checks 1 to 3 on every pull request (`src/check.ts`). It also fails if a path is defined twice, in one file or in two that load together, if a colour's hex disagrees with its components, if a name is not lowercase letters and digits joined by hyphens, or if a file holds something it does not understand, such as `$ref` or an unknown `$type`.
 
 Check 4 is not automated in this repo yet (#7). Its last run, when the tokens were generated, passed: fifty pairs per mode, and the tightest margin was 0.21 on control borders against the light canvas.
 
