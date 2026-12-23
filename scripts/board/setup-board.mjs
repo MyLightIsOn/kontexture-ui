@@ -90,15 +90,20 @@ if (!state.project) {
   gh(["project", "edit", String(p.number), "--owner", OWNER, "--visibility", "PUBLIC",
       "--description", "Task board for Kontexture UI. No dates. Cards are ordered by dependency."]);
   try { gh(["project", "link", String(p.number), "--owner", OWNER, "--repo", REPO]); } catch {}
-  gh(["project", "field-create", String(p.number), "--owner", OWNER, "--name", "Area",
-      "--data-type", "SINGLE_SELECT", "--single-select-options", Object.keys(AREAS).join(",")]);
-  gh(["project", "field-create", String(p.number), "--owner", OWNER, "--name", "Type",
-      "--data-type", "SINGLE_SELECT", "--single-select-options", Object.keys(TYPES).join(",")]);
-  gh(["project", "field-create", String(p.number), "--owner", OWNER, "--name", "Decision ID", "--data-type", "TEXT"]);
   console.log(`Project created: ${p.url}`);
 }
 const pn = String(state.project.number);
 const fields = () => JSON.parse(gh(["project", "field-list", pn, "--owner", OWNER, "--format", "json"])).fields;
+
+// Custom fields, created separately so a re-run fills in any that are missing.
+// GitHub reserves the field name "Type", hence "Work type".
+const have = new Set(fields().map((f) => f.name));
+const addField = (name, ...extra) => {
+  if (!have.has(name)) gh(["project", "field-create", pn, "--owner", OWNER, "--name", name, ...extra]);
+};
+addField("Area", "--data-type", "SINGLE_SELECT", "--single-select-options", Object.keys(AREAS).join(","));
+addField("Work type", "--data-type", "SINGLE_SELECT", "--single-select-options", Object.keys(TYPES).join(","));
+addField("Decision ID", "--data-type", "TEXT");
 
 // 5. Rename Status options to Backlog / Ready / In progress / Done
 let statusField = fields().find((f) => f.name === "Status");
@@ -129,7 +134,7 @@ for (const c of cards) {
     gh(["project", "item-edit", "--id", item, "--project-id", state.project.id, "--field-id", field.id, ...extra]);
   edit(F.Status, ["--single-select-option-id", opt(F.Status, c.after.length ? "Backlog" : "Ready")]);
   edit(F.Area, ["--single-select-option-id", opt(F.Area, c.area)]);
-  edit(F.Type, ["--single-select-option-id", opt(F.Type, c.type)]);
+  edit(F["Work type"], ["--single-select-option-id", opt(F["Work type"], c.type)]);
   if (c.decisions) edit(F["Decision ID"], ["--text", c.decisions]);
   console.log(`Board: ${c.title}`);
 }
