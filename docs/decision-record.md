@@ -207,7 +207,7 @@ Every variable has explicit scopes (none left on all scopes) and web code syntax
 
 ## Stack decisions
 
-The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below, and confirmed pnpm on Dec 23, 2026 when the monorepo was set up. The rest are recommendations that were presented and not objected to, and they stay marked Proposed until confirmed.
+The components are web components with Shadow DOM, written in Lit, with behavior built from plain TypeScript. The author chose the first three rows below, and confirmed pnpm and the testing tools on Dec 23, 2026. The rest are recommendations that were presented and not objected to, and they stay marked Proposed until confirmed.
 
 | Area | Choice | Main alternatives | Status |
 | --- | --- | --- | --- |
@@ -219,7 +219,7 @@ The components are web components with Shadow DOM, written in Lit, with behavior
 | Styling | Plain CSS through Lit’s css tag, reading --kx- tokens | Utility frameworks | Proposed |
 | Docs | Storybook as workbench; separate site for writing | A fully custom docs site | Proposed |
 | Monorepo | pnpm workspaces | Turborepo, Nx | Decided |
-| Testing | Playwright, axe, Vitest, strict TypeScript | None considered seriously | Proposed |
+| Testing | Playwright, axe, Vitest, strict TypeScript | None considered seriously | Decided |
 
 ### Component technology
 
@@ -259,7 +259,7 @@ Ten questions are open, and one spike is expected to close most of the technical
 
 **Open questions.**
 
-- Confirm the Proposed stack rows: Terrazzo, controllers, plain CSS, Storybook, testing tools. Strict TypeScript is already in place; Playwright, axe and Vitest are not yet confirmed.
+- Confirm the Proposed stack rows: Terrazzo, controllers, plain CSS, Storybook.
 - Ink versus Cobalt for the accent, after real use in an app.
 - Whether to shorten primitive code syntax by dropping the `primitive` segment.
 - Whether to lower slate’s chroma so dark mode reads more neutral.
@@ -285,7 +285,7 @@ Ten questions are open, and one spike is expected to close most of the technical
 
 ## Decision index
 
-The index lists 25 decisions, 18 Decided, 2 Provisional and 5 Proposed, each with the section that holds its reasoning. It is the list to turn into board cards.
+The index lists 25 decisions, 19 Decided, 2 Provisional and 4 Proposed, each with the section that holds its reasoning. It is the list to turn into board cards.
 
 | ID | Decision | Status | Section |
 | --- | --- | --- | --- |
@@ -313,4 +313,4 @@ The index lists 25 decisions, 18 Decided, 2 Provisional and 5 Proposed, each wit
 | D22 | Plain CSS through Lit, no utility framework | Proposed | Stack decisions |
 | D23 | Storybook workbench, separate site for writing | Proposed | Stack decisions |
 | D24 | pnpm workspaces | Decided | Stack decisions |
-| D25 | Playwright, axe, Vitest, strict TypeScript | Proposed | Stack decisions |
+| D25 | Playwright, axe, Vitest, strict TypeScript | Decided | Stack decisions |
