@@ -30,15 +30,12 @@ CI runs the install, typecheck, lint, format check and tests on every pull reque
 
 ## Packages
 
-Every package is an empty shell for now, so type checking is the only thing each one runs.
+Type checking is the only thing each package runs for now. Apart from the token files, they are empty shells.
 
-| Path                  | Will hold                     | Run                                                     |
-| --------------------- | ----------------------------- | ------------------------------------------------------- |
-| `packages/tokens`     | Design tokens and their build | `pnpm --filter @kontexture/tokens typecheck`            |
-| `packages/components` | Web components                | `pnpm --filter @kontexture/components typecheck`        |
-| `apps/docs`           | Storybook workbench           | `pnpm --filter @kontexture/docs typecheck`              |
-| `apps/site`           | Public site                   | `pnpm --filter @kontexture/site typecheck`              |
-| `fixtures/extension`  | Extension spike fixture       | `pnpm --filter @kontexture/fixture-extension typecheck` |
-
-The draft v0.1 tokens are in [`kontexture-tokens/`](kontexture-tokens/README.md) until they move into
-`packages/tokens`.
+| Path                  | Will hold                                  | Run                                                     |
+| --------------------- | ------------------------------------------ | ------------------------------------------------------- |
+| `packages/tokens`     | [Design tokens](packages/tokens/README.md) | `pnpm --filter @kontexture/tokens typecheck`            |
+| `packages/components` | Web components                             | `pnpm --filter @kontexture/components typecheck`        |
+| `apps/docs`           | Storybook workbench                        | `pnpm --filter @kontexture/docs typecheck`              |
+| `apps/site`           | Public site                                | `pnpm --filter @kontexture/site typecheck`              |
+| `fixtures/extension`  | Extension spike fixture                    | `pnpm --filter @kontexture/fixture-extension typecheck` |

@@ -1,5 +1,6 @@
 /docs/
-/kontexture-tokens/
+/packages/tokens/tokens/
+/packages/tokens/reports/
 /scripts/board/
 pnpm-lock.yaml
 dist/
