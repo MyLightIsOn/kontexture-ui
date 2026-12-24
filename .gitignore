@@ -13,3 +13,6 @@ docs/decisions/
 # Local tooling and OS files
 .superpowers/
 .DS_Store
+
+# Temporary folders from the token build test
+.build-test-*/

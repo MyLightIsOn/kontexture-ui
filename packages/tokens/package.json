@@ -4,7 +4,16 @@
   "private": true,
   "license": "MIT",
   "type": "module",
+  "exports": {
+    "./tokens.css": "./dist/tokens.css"
+  },
   "scripts": {
+    "build": "tz build",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@terrazzo/cli": "2.11.0",
+    "@terrazzo/plugin-css": "2.11.0",
+    "@terrazzo/token-tools": "2.11.0"
   }
 }
