@@ -153,7 +153,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 - Colors use the spec’s object form with colorSpace, components, alpha and a hex field, so files stay readable.
 - Ramps are generated in OKLCH and clipped to sRGB. The neutrals sand and slate have 13 steps; blue, red, amber and green have 11.
 
-**Modes (Provisional).** The format itself has no theming. The spec’s separate Resolver Module handles modes and was still evolving when this was decided. v0.1 uses plain per-mode override files (semantic.light and semantic.dark define identical paths; a build loads one at a time), shaped so they can move to a resolver file later. Terrazzo now supports resolvers, so this is the migration to schedule once the pipeline is chosen.
+**Modes (Decided).** The format itself has no theming. The spec’s separate Resolver Module handles modes and was still evolving when this was first decided, so v0.1 began with plain per-mode override files (semantic.light and semantic.dark define identical paths). Once Terrazzo was picked, a resolver file was added that says which files make up each mode (#10). The per-mode files are unchanged, and the output matches a build made from them one mode at a time.
 
 | File | Contents |
 | --- | --- |
@@ -247,7 +247,7 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 ### Token pipeline, styling, docs, monorepo
 
 - **Pipeline.** Terrazzo’s parser claims full DTCG 2025.10 support including resolvers, plus Figma import. Style Dictionary v5 appears to support the 2025.10 spec, but its handling of modes was not checked. Custom code is kept for the checks only: contrast pairs, mode parity and alias validation. Compared on the real tokens on Dec 23, 2026 (#8): both produced the same CSS, and Terrazzo built both modes from a resolver file, which Style Dictionary could not. See the [comparison](spikes/2026-12-23-terrazzo-vs-style-dictionary.md).
-- **Shadow roots need a different selector.** A `:root` rule does not match inside the extension’s shadow root. The pipeline emits `:root, :host`, with the mode applied through an attribute on the host.
+- **Shadow roots need a different selector.** A `:root` rule does not match inside the extension’s shadow root. The pipeline emits `:root, :host`, with the mode applied through an attribute on the host. The attribute is `data-kx-theme="dark"`, prefixed so it stays apart from an app’s own `data-theme`. Without it the result is light; the operating system setting is not read (#9).
 - **Styling.** Lit’s css tag uses constructable stylesheets. Utility frameworks do not fit well inside shadow roots.
 - **Docs.** Storybook supports web components, though some features work best with React. Its accessibility addon is built on axe-core, which catches up to 57% of WCAG issues, and it integrates with Vitest. The blog, whitepaper and retrospective that Proto-UI inspired belong on a separate site, which can be the author’s portfolio. A public site for the product, its front door, lives in this repo as `apps/site` (Dec 23, 2026), so it can use the tokens and components from the workspace and one pull request can change a component and its page together. It does not hold the case study or blog. A separate repo would suit a site that consumes only published releases. Its framework is not chosen.
 - **Monorepo.** Start with plain pnpm workspaces and add Turborepo only when builds get slow. Packages: tokens, components, docs workbench, public site and an extension spike fixture. Set up on Dec 23, 2026 with Node 24 LTS, pnpm 12, strict TypeScript 6.0 (typescript-eslint does not yet support 7), ESLint and Prettier. ESLint was picked over Biome for its Lit and web component rules, which will be added with the first components.
@@ -256,14 +256,13 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 
 ## Open questions and spike checklist
 
-Nine questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
+Eight questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
 
 **Open questions.**
 
 - Ink versus Cobalt for the accent, after real use in an app.
 - Whether to shorten primitive code syntax by dropping the `primitive` segment.
 - Whether to lower slate’s chroma so dark mode reads more neutral.
-- When to move per-mode token files to a resolver file.
 - How token changes propagate to Figma after v0.1.
 - When a second density becomes necessary.
 - When and how to absorb severity, status and AI tokens from consuming apps.
@@ -274,6 +273,7 @@ Nine questions are open, and one spike is expected to close most of the technica
 
 - [ ] Styles injected into the shadow root hold, and neither page CSS nor component CSS leaks across.
 - [ ] Tokens resolve through a `:root, :host` selector, with dark mode set by an attribute on the host.
+- [ ] Sizes in rem hold up on a host page that changes its root font size.
 - [ ] Menu and popover surfaces keep their styles when they open.
 - [ ] Focus ring, focus order and focus return behave correctly across the boundary.
 - [ ] axe reports through open shadow roots.
@@ -303,7 +303,7 @@ The index lists 26 decisions, 24 Decided and 2 Provisional, each with the sectio
 | D12 | Four durations, two easing curves, reduced-motion rules | Decided | Spacing, sizing and motion |
 | D13 | Two token tiers, role-first names, --kx- prefix | Decided | Token architecture |
 | D14 | DTCG 2025.10 source, px converted to rem | Decided | Token architecture |
-| D15 | Per-mode token files now, resolver file later | Provisional | Token architecture |
+| D15 | Per-mode token files, combined by a resolver file | Decided | Token architecture |
 | D16 | Hybrid Figma workflow, repo as source of truth | Decided | Figma foundations |
 | D17 | Web components as the component technology | Decided | Stack decisions |
 | D18 | Shadow DOM with the composition rule | Decided | Stack decisions |

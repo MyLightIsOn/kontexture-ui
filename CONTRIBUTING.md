@@ -16,6 +16,7 @@ pnpm typecheck
 pnpm lint
 pnpm format:check
 pnpm test
+pnpm build
 ```
 
 ## Branches and pull requests

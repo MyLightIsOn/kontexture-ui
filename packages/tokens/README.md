@@ -1,6 +1,6 @@
 # @kontexture/tokens: v0.1 tokens (draft)
 
-Source tokens for Kontexture UI, written in the Design Tokens Community Group format (2025.10, a Final Community Group Report, not a W3C Standard). Nothing here is built into CSS yet. The build tool will be Terrazzo (D21), wired up in #9.
+Source tokens for Kontexture UI, written in the Design Tokens Community Group format (2025.10, a Final Community Group Report, not a W3C Standard). Terrazzo (D21) builds them into CSS.
 
 ## Files
 
@@ -11,12 +11,25 @@ Source tokens for Kontexture UI, written in the Design Tokens Community Group fo
 | `tokens/semantic.base.tokens.json`   | Semantic tokens that do not change by mode: spacing roles, control sizes, radius, focus ring, typography roles, motion.                                             |
 | `tokens/semantic.light.tokens.json`  | Semantic color and shadow tokens for light mode.                                                                                                                    |
 | `tokens/semantic.dark.tokens.json`   | The same paths for dark mode.                                                                                                                                       |
+| `tokens/kx.resolver.json`            | Which files make up each mode, in the DTCG resolver format. A new token file has to be listed here.                                                                 |
 | `tokens/contrast-pairs.json`         | Foreground and background pairs with the minimum ratio each must meet in every mode.                                                                                |
 | `reports/validation-report.md`       | Output of the last validation run, with every ratio.                                                                                                                |
 
 ## How the files combine
 
-A build loads the two primitive files, the base file, and one mode file. The light and dark files define the same paths on purpose, so load only one at a time. Components read semantic tokens. They never read primitives.
+Each mode is the two primitive files, the base file, and one mode file, as listed in `tokens/kx.resolver.json`. The light and dark files define the same paths on purpose, so they never load together. Components read semantic tokens. They never read primitives.
+
+## Build
+
+Run `pnpm test` first, then `pnpm build` from the root. The output is `dist/tokens.css`, exported as `@kontexture/tokens/tokens.css`. The build on its own lets some broken input through, so the tests are what catch it. CI runs them in that order.
+
+## Using the CSS
+
+- Light values apply to `:root` and `:host`.
+- For dark mode, set `data-kx-theme="dark"` on `<html>` in a page, or on the shadow host in an overlay. It has no effect on an element further in.
+- Without the attribute you get light, even if the operating system is set to dark.
+- Load the file into the page or the overlay's outer shadow root only. A component that loads it into its own shadow root resets itself to light inside a dark app.
+- In an overlay, rem follows the host page's root font size, so a page that changes that size also resizes the overlay. This is not tested yet (#15).
 
 ## Rules
 
