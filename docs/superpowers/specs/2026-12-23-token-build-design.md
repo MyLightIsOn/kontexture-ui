@@ -12,7 +12,8 @@ another page. Decisions D15, D21 and D22.
 - Light is under `:root, :host`. Dark applies when the host has `data-kx-theme="dark"`. The `kx`
   prefix keeps it apart from an app's own `data-theme`.
 - Without the attribute the result is light, whatever the operating system is set to.
-- CI builds after `pnpm test`, so the checks run first.
+- CI builds after `pnpm test`. The build script also runs the token checks, so a local build stops
+  on broken input.
 
 ## Tests
 

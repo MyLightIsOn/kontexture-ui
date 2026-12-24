@@ -21,7 +21,7 @@ Each mode is the two primitive files, the base file, and one mode file, as liste
 
 ## Build
 
-Run `pnpm test` first, then `pnpm build` from the root. The output is `dist/tokens.css`, exported as `@kontexture/tokens/tokens.css`. The build on its own lets some broken input through, so the tests are what catch it. CI runs them in that order.
+Run `pnpm build` from the root. It checks the token files first and stops if they fail, because Terrazzo on its own accepts some broken input. The output is `dist/tokens.css`, exported as `@kontexture/tokens/tokens.css`.
 
 ## Using the CSS
 

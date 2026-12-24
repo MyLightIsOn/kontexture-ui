@@ -8,7 +8,8 @@ const block = (mode, selector) => ({
 
 export default defineConfig({
   tokens: ["./tokens/kx.resolver.json"],
-  outDir: "./dist/",
+  // The tests set KX_OUT_DIR so that running them leaves dist/ alone.
+  outDir: process.env.KX_OUT_DIR ?? "./dist/",
   plugins: [
     kxCss({
       // Dark comes second and is more specific. A shadow root does not match :root, hence :host.

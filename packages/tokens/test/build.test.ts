@@ -1,6 +1,14 @@
-import { execFileSync } from "node:child_process";
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { join, resolve } from "node:path";
+import { execFileSync, spawnSync } from "node:child_process";
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from "node:fs";
+import { join, relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { check } from "../src/check";
@@ -33,50 +41,76 @@ function blocks(css: string): Block[] {
   }));
 }
 
-function build(...args: string[]) {
-  execFileSync("pnpm", ["exec", "tz", "build", ...args], { cwd: pkg, stdio: "pipe" });
+function build(args: string[] = [], env: Record<string, string> = {}) {
+  execFileSync("pnpm", ["exec", "tz", "build", ...args], {
+    cwd: pkg,
+    stdio: "pipe",
+    env: { ...process.env, ...env },
+  });
 }
+
+const dist = join(pkg, "dist", "tokens.css");
+const modified = () => (existsSync(dist) ? statSync(dist).mtimeMs : undefined);
 
 let temp: string;
 let first: string;
 let second: string;
 const perMode = {} as Record<Mode, Block[]>;
 
-/** Builds the given files with the package's CSS plugin, in a folder under `temp`. */
-function buildWithoutResolver(name: string, files: string[]): Block[] {
+/**
+ * Builds the given files as one flat set, with no mode switching, using the package's CSS plugin.
+ * Terrazzo writes nothing for `permutations` without a resolver file, so this makes a small one.
+ */
+function buildFlat(name: string, files: string[]): Block[] {
   const plugin = pathToFileURL(join(pkg, "build", "css.js")).href;
+  const resolver = join(temp, `${name}.resolver.json`);
+  writeFileSync(
+    resolver,
+    JSON.stringify({
+      version: "2025.10",
+      sets: { all: { sources: files.map((file) => ({ $ref: relative(temp, file) })) } },
+      resolutionOrder: [{ $ref: "#/sets/all" }],
+    }),
+  );
   const config = join(temp, `${name}.config.js`);
   writeFileSync(
     config,
     `import { defineConfig } from "@terrazzo/cli";
 import { kxCss } from ${JSON.stringify(plugin)};
 
+const prepare = (css) => ":root {\\n  " + css + "\\n}";
+
 export default defineConfig({
-  tokens: ${JSON.stringify(files)},
+  tokens: [${JSON.stringify(resolver)}],
   outDir: ${JSON.stringify(`${join(temp, name)}/`)},
-  plugins: [kxCss({ baseSelector: ":root, :host" })],
+  plugins: [kxCss({ permutations: [{ input: {}, prepare }] })],
 });
 `,
   );
-  build("--config", config);
+  build(["--config", config]);
   return blocks(readFileSync(join(temp, name, "tokens.css"), "utf8"));
 }
 
-beforeAll(() => {
-  const output = join(pkg, "dist", "tokens.css");
-  rmSync(output, { force: true });
-  build();
-  first = readFileSync(output, "utf8");
-  build();
-  second = readFileSync(output, "utf8");
+let distBefore: number | undefined;
 
-  // The same tokens built one mode at a time, without the resolver file.
+beforeAll(() => {
   temp = mkdtempSync(join(pkg, ".build-test-"));
+  distBefore = modified();
+  // The real config, writing to the temporary folder instead of dist/.
+  const out = join(temp, "resolver");
+  const buildReal = () => {
+    build([], { KX_OUT_DIR: `${out}/` });
+    return readFileSync(join(out, "tokens.css"), "utf8");
+  };
+  first = buildReal();
+  second = buildReal();
+
+  // The same tokens built one mode at a time, from a plain list of files.
   for (const mode of modes) {
     const files = ["primitive.color", "primitive.scale", "semantic.base", `semantic.${mode}`].map(
       (name) => join(pkg, "tokens", `${name}.tokens.json`),
     );
-    perMode[mode] = buildWithoutResolver(mode, files);
+    perMode[mode] = buildFlat(mode, files);
   }
 }, 60_000);
 
@@ -125,10 +159,14 @@ describe("the CSS build", () => {
     const file = join(temp, "units.tokens.json");
     writeFileSync(file, JSON.stringify(tokens));
 
-    const [{ declarations }] = buildWithoutResolver("units", [file]);
+    const [{ declarations }] = buildFlat("units", [file]);
     expect(declarations["--kx-px"]).toBe("1rem");
     expect(declarations["--kx-rem"]).toBe("1rem");
     expect(declarations["--kx-shadow"]).toMatch(/^0(rem)? 1rem 2rem 2rem /);
+  });
+
+  it("leaves dist/ alone when run by the tests", () => {
+    expect(modified()).toBe(distBefore);
   });
 
   it("is byte-identical on a second run", () => {
@@ -139,5 +177,25 @@ describe("the CSS build", () => {
     const resolver = readFileSync(join(pkg, "tokens", "kx.resolver.json"), "utf8");
     const refs = [...resolver.matchAll(/"\$ref":\s*"([^"]+\.tokens\.json)"/g)].map((m) => m[1]);
     expect(refs.sort()).toEqual(sources.map((source) => source.file));
+  });
+});
+
+describe("the check before the build", () => {
+  const run = (dir: string) =>
+    spawnSync(process.execPath, [join(pkg, "build", "check.js"), dir], { encoding: "utf8" });
+
+  it("passes on the real tokens without printing anything", () => {
+    const result = run(join(pkg, "tokens"));
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+  });
+
+  it("fails on a token the build would silently leave out", () => {
+    const dir = join(temp, "broken");
+    cpSync(join(pkg, "tokens"), dir, { recursive: true });
+    writeFileSync(join(dir, "extra.tokens.json"), '{ "odd": { "$type": "nope", "$value": 1 } }');
+    const result = run(dir);
+    expect(result.status).toBe(1);
+    expect(result.stderr).toContain('odd has the unknown type "nope"');
   });
 });

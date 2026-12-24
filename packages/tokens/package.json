@@ -8,7 +8,7 @@
     "./tokens.css": "./dist/tokens.css"
   },
   "scripts": {
-    "build": "tz build",
+    "build": "node build/check.js && tz build",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {
