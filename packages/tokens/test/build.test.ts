@@ -42,6 +42,26 @@ let first: string;
 let second: string;
 const perMode = {} as Record<Mode, Block[]>;
 
+/** Builds the given files with the package's CSS plugin, in a folder under `temp`. */
+function buildWithoutResolver(name: string, files: string[]): Block[] {
+  const plugin = pathToFileURL(join(pkg, "build", "css.js")).href;
+  const config = join(temp, `${name}.config.js`);
+  writeFileSync(
+    config,
+    `import { defineConfig } from "@terrazzo/cli";
+import { kxCss } from ${JSON.stringify(plugin)};
+
+export default defineConfig({
+  tokens: ${JSON.stringify(files)},
+  outDir: ${JSON.stringify(`${join(temp, name)}/`)},
+  plugins: [kxCss({ baseSelector: ":root, :host" })],
+});
+`,
+  );
+  build("--config", config);
+  return blocks(readFileSync(join(temp, name, "tokens.css"), "utf8"));
+}
+
 beforeAll(() => {
   const output = join(pkg, "dist", "tokens.css");
   rmSync(output, { force: true });
@@ -52,26 +72,11 @@ beforeAll(() => {
 
   // The same tokens built one mode at a time, without the resolver file.
   temp = mkdtempSync(join(pkg, ".build-test-"));
-  const plugin = pathToFileURL(join(pkg, "build", "css.js")).href;
   for (const mode of modes) {
     const files = ["primitive.color", "primitive.scale", "semantic.base", `semantic.${mode}`].map(
       (name) => join(pkg, "tokens", `${name}.tokens.json`),
     );
-    const config = join(temp, `${mode}.config.js`);
-    writeFileSync(
-      config,
-      `import { defineConfig } from "@terrazzo/cli";
-import { kxCss } from ${JSON.stringify(plugin)};
-
-export default defineConfig({
-  tokens: ${JSON.stringify(files)},
-  outDir: ${JSON.stringify(`${join(temp, mode)}/`)},
-  plugins: [kxCss({ baseSelector: ":root, :host" })],
-});
-`,
-    );
-    build("--config", config);
-    perMode[mode] = blocks(readFileSync(join(temp, mode, "tokens.css"), "utf8"));
+    perMode[mode] = buildWithoutResolver(mode, files);
   }
 }, 60_000);
 
@@ -99,6 +104,31 @@ describe("the CSS build", () => {
 
   it("writes sizes in rem", () => {
     expect(first).not.toMatch(/\dpx\b/);
+  });
+
+  it("converts px to rem and leaves rem alone", () => {
+    const size = (value: number, unit: string) => ({ value, unit });
+    const tokens = {
+      px: { $type: "dimension", $value: size(16, "px") },
+      rem: { $type: "dimension", $value: size(1, "rem") },
+      shadow: {
+        $type: "shadow",
+        $value: {
+          color: { colorSpace: "srgb", components: [0, 0, 0] },
+          offsetX: size(0, "px"),
+          offsetY: size(1, "rem"),
+          blur: size(32, "px"),
+          spread: size(2, "rem"),
+        },
+      },
+    };
+    const file = join(temp, "units.tokens.json");
+    writeFileSync(file, JSON.stringify(tokens));
+
+    const [{ declarations }] = buildWithoutResolver("units", [file]);
+    expect(declarations["--kx-px"]).toBe("1rem");
+    expect(declarations["--kx-rem"]).toBe("1rem");
+    expect(declarations["--kx-shadow"]).toMatch(/^0(rem)? 1rem 2rem 2rem /);
   });
 
   it("is byte-identical on a second run", () => {

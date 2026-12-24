@@ -2,7 +2,7 @@ import css from "@terrazzo/plugin-css";
 import { transformCSSValue } from "@terrazzo/token-tools/css";
 
 // Token files are written in px. CSS gets rem, so text and spacing follow the reader's font size.
-const rem = (d) => ({ value: d.value / 16, unit: "rem" });
+const rem = (d) => (d.unit === "rem" ? d : { value: d.value / 16, unit: "rem" });
 
 function transform(token, options) {
   // Aliases stay as var() references.

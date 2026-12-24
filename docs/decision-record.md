@@ -285,7 +285,7 @@ Eight questions are open, and one spike is expected to close most of the technic
 
 ## Decision index
 
-The index lists 26 decisions, 24 Decided and 2 Provisional, each with the section that holds its reasoning. It is the list to turn into board cards.
+The index lists 26 decisions, 25 Decided and 1 Provisional, each with the section that holds its reasoning. It is the list to turn into board cards.
 
 | ID | Decision | Status | Section |
 | --- | --- | --- | --- |
