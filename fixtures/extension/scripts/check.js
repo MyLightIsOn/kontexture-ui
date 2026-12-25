@@ -35,8 +35,14 @@ try {
     document.querySelector("#probe").style.boxSizing = "border-box";
     return {
       rootFontSize: style("html").fontSize,
+      rootColor: style("html").color,
+      rootBackground: style("html").backgroundColor,
+      rootLineHeight: style("html").lineHeight,
+      rootLetterSpacing: style("html").letterSpacing,
+      rootFontFamily: style("html").fontFamily,
       boxSizing: style("#probe").boxSizing,
-      fontFamily: style("#probe").fontFamily,
+      // Buttons do not inherit a font, so only the page's * rule reaches this one.
+      buttonFontFamily: style("body > section button").fontFamily,
       textTransform: style("#probe").textTransform,
       paragraphMargin: style("#probe").marginTop,
       sectionMargin: style("body > section").marginTop,
@@ -47,10 +53,16 @@ try {
       overlayZIndex: style(".overlay").zIndex,
     };
   });
-  const { fontFamily, ...exact } = styles;
-  assert.match(fontFamily, /Comic Sans MS/, "the host page no longer sets an odd font");
+  const { rootFontFamily, buttonFontFamily, ...exact } = styles;
+  for (const fontFamily of [rootFontFamily, buttonFontFamily]) {
+    assert.match(fontFamily, /Comic Sans MS/, "the host page no longer sets an odd font");
+  }
   for (const [name, expected] of Object.entries({
     rootFontSize: "10px",
+    rootColor: "rgb(192, 0, 122)",
+    rootBackground: "rgb(232, 255, 176)",
+    rootLineHeight: "24px",
+    rootLetterSpacing: "1.5px",
     boxSizing: "content-box",
     textTransform: "uppercase",
     paragraphMargin: "40px",

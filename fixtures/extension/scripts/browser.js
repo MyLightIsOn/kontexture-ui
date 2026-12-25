@@ -20,8 +20,14 @@ export async function launch({ headless }) {
       response.writeHead(404).end();
       return;
     }
-    response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
-    response.end(await readFile(hostPage));
+    try {
+      const body = await readFile(hostPage);
+      response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      response.end(body);
+    } catch (error) {
+      console.error(error.message);
+      response.writeHead(500).end();
+    }
   });
   await new Promise((resolve) => server.listen(0, "127.0.0.1", resolve));
   let profile;
@@ -31,11 +37,14 @@ export async function launch({ headless }) {
   const close = () =>
     (closing ??= (async () => {
       const context = await starting?.catch(() => undefined);
-      await context?.close();
-      server.close();
-      server.closeAllConnections();
-      const directory = await profile;
-      if (directory) await rm(directory, { recursive: true, force: true });
+      try {
+        await context?.close();
+      } finally {
+        server.close();
+        server.closeAllConnections();
+        const directory = await profile;
+        if (directory) await rm(directory, { recursive: true, force: true });
+      }
     })());
   // Playwright's own handlers skip the cleanup, so they are turned off below.
   for (const [signal, code] of [
@@ -43,7 +52,7 @@ export async function launch({ headless }) {
     ["SIGTERM", 143],
     ["SIGHUP", 129],
   ]) {
-    process.once(signal, () => close().finally(() => process.exit(code)));
+    process.on(signal, () => close().finally(() => process.exit(code)));
   }
 
   try {
