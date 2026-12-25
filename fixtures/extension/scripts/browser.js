@@ -33,6 +33,8 @@ export async function launch({ headless }) {
       // The full Chromium build. The default headless shell cannot load extensions.
       channel: "chromium",
       headless,
+      // Headed, start.js handles Ctrl-C itself so that the profile still gets removed.
+      handleSIGINT: headless,
       args: [`--disable-extensions-except=${extension}`, `--load-extension=${extension}`],
     });
     const page = context.pages()[0] ?? (await context.newPage());
