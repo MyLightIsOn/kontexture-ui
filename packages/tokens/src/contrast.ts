@@ -86,8 +86,14 @@ function measure(tokens: Map<string, unknown>, pair: Pair, required: boolean): P
       .sort((a, b) => a - b);
     const ratio = (high + 0.05) / (low + 0.05);
     if (!required) return { ...pair, ratio, passes: true };
-    if (typeof pair.minRatio !== "number") {
-      return { ...pair, ratio, error: `${pair.id}: minRatio is not a number`, passes: false };
+    // Every ratio is at least 1, so a minimum that low (a typo for 4.5, say) would check nothing.
+    if (typeof pair.minRatio !== "number" || !(pair.minRatio > 1)) {
+      return {
+        ...pair,
+        ratio,
+        error: `${pair.id}: minRatio is not a number above 1`,
+        passes: false,
+      };
     }
     return { ...pair, ratio, passes: ratio >= pair.minRatio };
   } catch (error) {

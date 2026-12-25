@@ -94,6 +94,14 @@ describe("checkContrast", () => {
     }
   });
 
+  it("fails a required pair whose minRatio every colour would meet", () => {
+    for (const minRatio of [0, 0.45, 1, -4.5]) {
+      const result = one(pair("white", "white", minRatio));
+      expect(result.passes).toBe(false);
+      expect(result.error).toContain("minRatio");
+    }
+  });
+
   it("fails a required pair without a numeric minRatio", () => {
     for (const minRatio of [null, "4.5"]) {
       const result = one({ ...pair("black", "white"), minRatio: minRatio as unknown as number });
