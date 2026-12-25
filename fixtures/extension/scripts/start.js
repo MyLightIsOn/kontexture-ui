@@ -11,7 +11,6 @@ const closed = new Promise((resolve) => {
   context.pages().forEach(watch);
   context.on("page", watch);
   context.on("close", resolve);
-  process.once("SIGINT", resolve);
 });
 
 try {
