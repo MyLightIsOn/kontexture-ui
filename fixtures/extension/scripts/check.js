@@ -26,18 +26,43 @@ try {
 
   // The page has to stay hostile, or the fixture tests nothing.
   const styles = await page.evaluate(() => {
-    const probe = getComputedStyle(document.querySelector("#probe"));
+    const style = (selector) => {
+      const element = document.querySelector(selector);
+      if (!element) throw new Error(`the host page is no longer hostile: ${selector} is gone`);
+      return getComputedStyle(element);
+    };
+    // An inline style loses to the page's !important rule, if the rule is still there.
+    document.querySelector("#probe").style.boxSizing = "border-box";
     return {
-      rootFontSize: getComputedStyle(document.documentElement).fontSize,
-      boxSizing: probe.boxSizing,
-      fontFamily: probe.fontFamily,
-      textTransform: probe.textTransform,
+      rootFontSize: style("html").fontSize,
+      boxSizing: style("#probe").boxSizing,
+      fontFamily: style("#probe").fontFamily,
+      textTransform: style("#probe").textTransform,
+      paragraphMargin: style("#probe").marginTop,
+      sectionMargin: style("body > section").marginTop,
+      sectionBorder: style("body > section").borderTopStyle,
+      headingColor: style("body > section h2").color,
+      buttonHeight: style("body > section button").height,
+      overlayPosition: style(".overlay").position,
+      overlayZIndex: style(".overlay").zIndex,
     };
   });
-  assert.equal(styles.rootFontSize, "10px");
-  assert.equal(styles.boxSizing, "content-box");
-  assert.match(styles.fontFamily, /Comic Sans MS/);
-  assert.equal(styles.textTransform, "uppercase");
+  const { fontFamily, ...exact } = styles;
+  assert.match(fontFamily, /Comic Sans MS/, "the host page no longer sets an odd font");
+  for (const [name, expected] of Object.entries({
+    rootFontSize: "10px",
+    boxSizing: "content-box",
+    textTransform: "uppercase",
+    paragraphMargin: "40px",
+    sectionMargin: "24px",
+    sectionBorder: "dashed",
+    headingColor: "rgb(0, 122, 31)",
+    buttonHeight: "64px",
+    overlayPosition: "fixed",
+    overlayZIndex: "2147483647",
+  })) {
+    assert.equal(exact[name], expected, `the host page is no longer hostile: ${name}`);
+  }
 
   console.log(`window.customElements in the content script: ${exists ? "present" : "missing"}`);
   console.log(`Fixture check passed (Chromium ${page.context().browser()?.version()}).`);
