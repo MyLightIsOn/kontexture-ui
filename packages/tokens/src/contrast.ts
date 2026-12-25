@@ -1,0 +1,111 @@
+/** WCAG contrast for the pairs in contrast-pairs.json, in each mode. */
+
+// Types only: Node runs this file directly, and cannot resolve an extensionless import.
+import type { Source } from "./check";
+
+export interface Pair {
+  id: string;
+  foreground: string;
+  background: string;
+  /** Left out on informational pairs. */
+  minRatio?: number;
+  wcag?: string;
+}
+
+export interface Manifest {
+  pairs: Pair[];
+  informational: Pair[];
+}
+
+export interface PairResult extends Pair {
+  ratio?: number;
+  error?: string;
+  passes: boolean;
+}
+
+export interface ModeResult {
+  required: PairResult[];
+  informational: PairResult[];
+}
+
+type Mode = "light" | "dark";
+
+interface Color {
+  colorSpace?: unknown;
+  components?: unknown;
+  alpha?: unknown;
+}
+
+const isObject = (value: unknown): value is Record<string, unknown> =>
+  typeof value === "object" && value !== null && !Array.isArray(value);
+
+/** Every token value in the files, by path. */
+function values(sources: Source[]): Map<string, unknown> {
+  const found = new Map<string, unknown>();
+  const visit = (node: unknown, path: string) => {
+    if (!isObject(node)) return;
+    if ("$value" in node) found.set(path, node.$value);
+    for (const [key, child] of Object.entries(node)) {
+      if (!key.startsWith("$")) visit(child, path ? `${path}.${key}` : key);
+    }
+  };
+  for (const source of sources) visit(source.data, "");
+  return found;
+}
+
+/** Relative luminance of the colour a path leads to. Throws if a ratio would be meaningless. */
+function luminance(tokens: Map<string, unknown>, path: string): number {
+  const seen = new Set<string>();
+  let current = path;
+  let value = tokens.get(current);
+  while (typeof value === "string") {
+    if (seen.has(current)) throw new Error(`${path}: its aliases loop`);
+    seen.add(current);
+    current = value.slice(1, -1);
+    value = tokens.get(current);
+  }
+  if (value === undefined) throw new Error(`${path}: ${current} is missing`);
+
+  const { colorSpace, components, alpha = 1 } = value as Color;
+  if (colorSpace !== "srgb" || !Array.isArray(components)) {
+    throw new Error(`${path}: ${current} is not an sRGB colour`);
+  }
+  if (alpha !== 1) throw new Error(`${path}: ${current} is transparent`);
+
+  const [r, g, b] = components.map((component) => {
+    const c = component === "none" ? 0 : (component as number);
+    return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+  });
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+
+function measure(tokens: Map<string, unknown>, pair: Pair, required: boolean): PairResult {
+  try {
+    const [low, high] = [pair.foreground, pair.background]
+      .map((path) => luminance(tokens, path))
+      .sort((a, b) => a - b);
+    const ratio = (high + 0.05) / (low + 0.05);
+    if (!required) return { ...pair, ratio, passes: true };
+    if (typeof pair.minRatio !== "number") {
+      return { ...pair, ratio, error: `${pair.id}: minRatio is not a number`, passes: false };
+    }
+    return { ...pair, ratio, passes: ratio >= pair.minRatio };
+  } catch (error) {
+    return { ...pair, error: (error as Error).message, passes: false };
+  }
+}
+
+export function checkContrast(
+  sources: Source[],
+  manifest: Manifest,
+): { light: ModeResult; dark: ModeResult } {
+  const load = (mode: Mode): ModeResult => {
+    const other = `semantic.${mode === "light" ? "dark" : "light"}.tokens.json`;
+    const tokens = values(sources.filter((source) => source.file !== other));
+    return {
+      required: manifest.pairs.map((pair) => measure(tokens, pair, true)),
+      informational: manifest.informational.map((pair) => measure(tokens, pair, false)),
+    };
+  };
+  return { light: load("light"), dark: load("dark") };
+}
