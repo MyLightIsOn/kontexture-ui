@@ -1,6 +1,8 @@
-import { readFileSync } from "node:fs";
+import { spawnSync } from "node:child_process";
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { describe, expect, it } from "vitest";
+import { afterAll, describe, expect, it } from "vitest";
 import { check, type Source } from "../src/check";
 import {
   checkContrast,
@@ -30,6 +32,10 @@ const fixture: Source[] = [
       none: { $type: "color", $value: { colorSpace: "srgb", components: ["none", 0, 0] } },
       faded: colour(0, { alpha: 0.5 }),
       wide: colour(0, { colorSpace: "display-p3" }),
+      nulls: colour(0, { components: [null, null, null] }),
+      strings: colour(0, { components: ["0", "0", "0"] }),
+      bytes: colour(255),
+      short: colour(0, { components: [0, 0] }),
       loop: alias("back"),
       back: alias("loop"),
     },
@@ -85,6 +91,10 @@ describe("checkContrast", () => {
     ["loop", "aliases loop"],
     ["faded", "is transparent"],
     ["wide", "is not an sRGB colour"],
+    ["nulls", "is not an sRGB colour"],
+    ["strings", "is not an sRGB colour"],
+    ["bytes", "is not an sRGB colour"],
+    ["short", "is not an sRGB colour"],
   ])("reports an error for %s", (path, message) => {
     for (const required of [pair(path, "white"), pair("white", path)]) {
       const result = one(required);
@@ -120,7 +130,6 @@ describe("the token colours", () => {
 
   it("are reported in the committed report", () => {
     const report = renderReport(results, check(sources).findings.length === 0);
-    expect(report).toContain("Contrast pairs: 50 checked per mode, 0 failing.");
     expect(
       readFileSync(join(pkg, "reports", "validation-report.md"), "utf8"),
       "Run pnpm report and commit the result",
@@ -166,8 +175,57 @@ describe("renderReport", () => {
     expect(report).toContain("Contrast pairs: 1 checked per mode, 2 failing.");
   });
 
+  it("copes with a required pair that has no minRatio or wcag", () => {
+    const report = render([
+      row({ minRatio: undefined, wcag: undefined, error: "no minimum", passes: false }),
+    ]);
+    expect(report).toContain("| ink | paper | - | no minimum | FAIL |");
+    expect(report).not.toContain("undefined");
+  });
+
+  it("prints a minimum without rounding it", () => {
+    expect(render([row({ minRatio: 4.55, ratio: 5 })])).toContain("| 4.55 (WCAG 1.4.3) |");
+    expect(render([row({ minRatio: 3, ratio: 5 })])).toContain("| 3.0 (WCAG 1.4.3) |");
+  });
+
+  it("does not call a broken informational pair a contrast failure", () => {
+    const report = render([], [row({ error: "ink: ink is missing", passes: false })]);
+    expect(report).toContain("| informational | ink: ink is missing | ERROR |");
+    expect(report).toContain("0 failing.");
+  });
+
   it("says when the structural checks fail", () => {
     const mode: ModeResult = { required: [], informational: [] };
     expect(renderReport({ light: mode, dark: mode }, false)).toContain("Structural checks: FAIL");
+  });
+});
+
+describe("pnpm report", () => {
+  const temp = mkdtempSync(join(tmpdir(), "kx-report-"));
+  afterAll(() => rmSync(temp, { recursive: true, force: true }));
+
+  it("writes the report and exits cleanly when a pair fails", () => {
+    const tokens = join(temp, "tokens");
+    const out = join(temp, "report.md");
+    cpSync(join(pkg, "tokens"), tokens, { recursive: true });
+    const light = join(tokens, "semantic.light.tokens.json");
+    writeFileSync(
+      light,
+      readFileSync(light, "utf8").replace(
+        "{primitive.color.sand.700}",
+        "{primitive.color.sand.300}",
+      ),
+    );
+
+    const committed = join(pkg, "reports", "validation-report.md");
+    const before = readFileSync(committed, "utf8");
+    const result = spawnSync(process.execPath, [join(pkg, "build", "report.js"), tokens, out], {
+      encoding: "utf8",
+    });
+
+    expect(result.stderr).toBe("");
+    expect(result.status).toBe(0);
+    expect(readFileSync(out, "utf8")).toContain("| FAIL |");
+    expect(readFileSync(committed, "utf8")).toBe(before);
   });
 });

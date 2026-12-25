@@ -1,5 +1,5 @@
 {
-  "$description": "Foreground and background semantic token pairs with the minimum contrast ratio each must meet in every mode. A build should fail if any pair misses.",
+  "$description": "Foreground and background semantic token pairs with the minimum contrast ratio each must meet in every mode. The tests fail if any pair misses.",
   "pairs": [
     {
       "id": "color.text.primary__on__color.surface.canvas",

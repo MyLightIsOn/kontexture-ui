@@ -67,13 +67,16 @@ function luminance(tokens: Map<string, unknown>, path: string): number {
   if (value === undefined) throw new Error(`${path}: ${current} is missing`);
 
   const { colorSpace, components, alpha = 1 } = value as Color;
-  if (colorSpace !== "srgb" || !Array.isArray(components)) {
+  const channels = Array.isArray(components)
+    ? components.map((component) => (component === "none" ? 0 : component))
+    : [];
+  const inRange = (c: unknown) => typeof c === "number" && c >= 0 && c <= 1;
+  if (colorSpace !== "srgb" || channels.length !== 3 || !channels.every(inRange)) {
     throw new Error(`${path}: ${current} is not an sRGB colour`);
   }
   if (alpha !== 1) throw new Error(`${path}: ${current} is transparent`);
 
-  const [r, g, b] = components.map((component) => {
-    const c = component === "none" ? 0 : (component as number);
+  const [r, g, b] = (channels as number[]).map((c) => {
     return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
   });
   return 0.2126 * r + 0.7152 * g + 0.0722 * b;
@@ -119,10 +122,13 @@ export function checkContrast(
 /** One table row. A failing ratio is rounded down, so it never reads as reaching the minimum. */
 function reportRow(result: PairResult, required: boolean): string {
   const { foreground, background, minRatio, wcag, ratio, error, passes } = result;
-  const needed = required ? `${minRatio?.toFixed?.(1)} (WCAG ${wcag})` : "informational";
+  // One decimal for 3.0 and 4.5, and more only if the manifest writes more.
+  const minimum = Number.isInteger(minRatio) ? minRatio!.toFixed(1) : (minRatio ?? "-");
+  const needed = required ? `${minimum}${wcag ? ` (WCAG ${wcag})` : ""}` : "informational";
   const shown = passes ? ratio : Math.floor((ratio ?? 0) * 100) / 100;
   const actual = error ?? shown!.toFixed(2);
-  const verdict = passes ? (required ? "pass" : "") : "FAIL";
+  // An informational pair can be broken, but it cannot fail.
+  const verdict = passes ? (required ? "pass" : "") : required ? "FAIL" : "ERROR";
   return `| ${foreground} | ${background} | ${needed} | ${actual} | ${verdict} |`;
 }
 

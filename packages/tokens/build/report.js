@@ -6,10 +6,13 @@ import { checkContrast, renderReport } from "../src/contrast.ts";
 import { loadSources } from "../src/load.ts";
 
 const root = join(import.meta.dirname, "..");
-const manifest = JSON.parse(readFileSync(join(root, "tokens", "contrast-pairs.json"), "utf8"));
-const sources = loadSources(join(root, "tokens"));
+// The test passes its own folder and file, so running it leaves the committed report alone.
+const [tokens = join(root, "tokens"), out = join(root, "reports", "validation-report.md")] =
+  process.argv.slice(2);
+const manifest = JSON.parse(readFileSync(join(tokens, "contrast-pairs.json"), "utf8"));
+const sources = loadSources(tokens);
 
 writeFileSync(
-  join(root, "reports", "validation-report.md"),
+  out,
   renderReport(checkContrast(sources, manifest), check(sources).findings.length === 0),
 );
