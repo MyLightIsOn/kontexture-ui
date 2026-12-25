@@ -9,6 +9,7 @@
   },
   "scripts": {
     "build": "node build/check.js && tz build",
+    "report": "node build/report.js",
     "typecheck": "tsc -p tsconfig.json"
   },
   "devDependencies": {

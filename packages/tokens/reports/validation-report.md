@@ -1,7 +1,5 @@
 # Token validation report
 
-Generated 2026-12-23. Source file hash (sha256 of all token files): `6ab6a11727af9d39`
-
 Structural checks: PASS
 
 Contrast pairs: 50 checked per mode, 0 failing.
@@ -123,4 +121,3 @@ Contrast pairs: 50 checked per mode, 0 failing.
 | color.action.primary.foreground.disabled | color.action.primary.background.disabled | informational | 2.39 |  |
 | color.action.secondary.foreground.disabled | color.action.secondary.background.disabled | informational | 3.57 |  |
 | color.action.danger.foreground.disabled | color.action.danger.background.disabled | informational | 2.39 |  |
-
