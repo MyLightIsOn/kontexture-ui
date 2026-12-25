@@ -168,7 +168,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 1. Every alias resolves, with no cycles and no type mismatches.
 2. Light and dark define identical paths.
 3. No two paths flatten to the same CSS name.
-4. Every pair in the contrast manifest meets its minimum in both modes.
+4. Every pair in the contrast manifest meets its minimum in both modes. CI enforces this (#7).
 5. Output is deterministic.
 
 The last run had 0 structural errors and 0 contrast failures across 100 results. The tightest margins were 0.21 for light-mode control borders on the canvas and 0.81 for dark-mode secondary text on the selected state. The validator also caught all five deliberately injected faults.

@@ -109,3 +109,41 @@ export function checkContrast(
   };
   return { light: load("light"), dark: load("dark") };
 }
+
+/** One table row. A failing ratio is rounded down, so it never reads as reaching the minimum. */
+function reportRow(result: PairResult, required: boolean): string {
+  const { foreground, background, minRatio, wcag, ratio, error, passes } = result;
+  const needed = required ? `${minRatio?.toFixed?.(1)} (WCAG ${wcag})` : "informational";
+  const shown = passes ? ratio : Math.floor((ratio ?? 0) * 100) / 100;
+  const actual = error ?? shown!.toFixed(2);
+  const verdict = passes ? (required ? "pass" : "") : "FAIL";
+  return `| ${foreground} | ${background} | ${needed} | ${actual} | ${verdict} |`;
+}
+
+export function renderReport(
+  results: { light: ModeResult; dark: ModeResult },
+  structuralPass: boolean,
+): string {
+  const failing = [results.light, results.dark]
+    .flatMap((mode) => mode.required)
+    .filter((result) => !result.passes).length;
+  const section = (title: string, { required, informational }: ModeResult) => [
+    "",
+    `## ${title} mode`,
+    "",
+    "| Foreground | Background | Required | Actual | Result |",
+    "|---|---|---|---|---|",
+    ...required.map((result) => reportRow(result, true)),
+    ...informational.map((result) => reportRow(result, false)),
+  ];
+  return [
+    "# Token validation report",
+    "",
+    `Structural checks: ${structuralPass ? "PASS" : "FAIL"}`,
+    "",
+    `Contrast pairs: ${results.light.required.length} checked per mode, ${failing} failing.`,
+    ...section("Light", results.light),
+    ...section("Dark", results.dark),
+    "",
+  ].join("\n");
+}

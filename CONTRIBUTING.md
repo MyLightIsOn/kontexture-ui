@@ -19,6 +19,8 @@ pnpm test
 pnpm build
 ```
 
+If you changed a color or a contrast pair, run `pnpm report` and commit the result.
+
 ## Branches and pull requests
 
 `main` only takes changes through a pull request, and the `check` job has to pass. Work from the

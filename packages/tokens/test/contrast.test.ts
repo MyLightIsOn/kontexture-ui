@@ -1,8 +1,15 @@
 import { readFileSync } from "node:fs";
 import { join, resolve } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { Source } from "../src/check";
-import { checkContrast, type Manifest, type Pair } from "../src/contrast";
+import { check, type Source } from "../src/check";
+import {
+  checkContrast,
+  renderReport,
+  type Manifest,
+  type ModeResult,
+  type Pair,
+  type PairResult,
+} from "../src/contrast";
 import { loadSources } from "../src/load";
 
 const pkg = resolve(import.meta.dirname, "..");
@@ -100,7 +107,17 @@ describe("the token colours", () => {
   const manifest = JSON.parse(
     readFileSync(join(pkg, "tokens", "contrast-pairs.json"), "utf8"),
   ) as Manifest;
-  const results = checkContrast(loadSources(join(pkg, "tokens")), manifest);
+  const sources = loadSources(join(pkg, "tokens"));
+  const results = checkContrast(sources, manifest);
+
+  it("are reported in the committed report", () => {
+    const report = renderReport(results, check(sources).findings.length === 0);
+    expect(report).toContain("Contrast pairs: 50 checked per mode, 0 failing.");
+    expect(
+      readFileSync(join(pkg, "reports", "validation-report.md"), "utf8"),
+      "Run pnpm report and commit the result",
+    ).toBe(report);
+  });
 
   it.each(["light", "dark"] as const)("meet every required ratio in %s", (mode) => {
     const { required, informational } = results[mode];
@@ -108,5 +125,41 @@ describe("the token colours", () => {
     expect(informational).toHaveLength(4);
     expect([...required, ...informational].filter((r) => r.error)).toEqual([]);
     expect(required.filter((r) => !r.passes)).toEqual([]);
+  });
+});
+
+describe("renderReport", () => {
+  const row = (result: Partial<PairResult>): PairResult => ({
+    ...pair("ink", "paper"),
+    wcag: "1.4.3",
+    passes: true,
+    ...result,
+  });
+  const render = (required: PairResult[], informational: PairResult[] = []) => {
+    const mode: ModeResult = { required, informational };
+    return renderReport({ light: mode, dark: mode }, true);
+  };
+
+  it("never prints a failing ratio as if it reached the minimum", () => {
+    expect(render([row({ ratio: 4.496, passes: false })])).toContain(
+      "| ink | paper | 4.5 (WCAG 1.4.3) | 4.49 | FAIL |",
+    );
+  });
+
+  it("gives informational pairs no result", () => {
+    expect(render([], [row({ minRatio: undefined, ratio: 1.2 })])).toContain(
+      "| ink | paper | informational | 1.20 |  |",
+    );
+  });
+
+  it("shows an error in place of the ratio, and counts it as failing", () => {
+    const report = render([row({ error: "ink: ink is missing", passes: false })]);
+    expect(report).toContain("| ink: ink is missing | FAIL |");
+    expect(report).toContain("Contrast pairs: 1 checked per mode, 2 failing.");
+  });
+
+  it("says when the structural checks fail", () => {
+    const mode: ModeResult = { required: [], informational: [] };
+    expect(renderReport({ light: mode, dark: mode }, false)).toContain("Structural checks: FAIL");
   });
 });
