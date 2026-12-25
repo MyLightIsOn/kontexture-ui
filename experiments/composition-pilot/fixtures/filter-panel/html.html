@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documents</title>
+    <style>
+      body {
+        font: 16px/1.5 system-ui, sans-serif;
+        margin: 2rem;
+        color: #1a1a1a;
+        background: #fff;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        gap: 2rem;
+        max-width: 60rem;
+      }
+      h1 {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+      label,
+      legend {
+        display: block;
+        font-weight: 600;
+        padding: 0;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 1rem 0;
+      }
+      fieldset label {
+        font-weight: 400;
+      }
+      input[type="search"],
+      select,
+      button {
+        font: inherit;
+        padding: 0.25rem 0.5rem;
+        min-height: 2rem;
+      }
+      #chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 0.5rem;
+      }
+      #chips li {
+        border: 1px solid #767676;
+        border-radius: 1rem;
+        padding: 0 0.25rem 0 0.75rem;
+      }
+      #chips button {
+        border: 0;
+        background: none;
+        min-width: 1.5rem;
+      }
+      #results {
+        padding-left: 1.25rem;
+      }
+      .meta {
+        color: #555;
+      }
+      :focus-visible {
+        outline: 2px solid #1d4ed8;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Documents</h1>
+
+      <form id="filters" role="search" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filters</h2>
+        <label for="search">Search by title</label>
+        <input id="search" type="search" data-pilot="search" autocomplete="off" />
+        <fieldset>
+          <legend>Status</legend>
+          <label><input type="checkbox" value="Draft" data-pilot="status-option" /> Draft</label>
+          <label><input type="checkbox" value="In review" data-pilot="status-option" /> In review</label>
+          <label><input type="checkbox" value="Published" data-pilot="status-option" /> Published</label>
+        </fieldset>
+        <label for="type">Type</label>
+        <select id="type" data-pilot="type-select">
+          <option value="">All types</option>
+          <option>Report</option>
+          <option>Invoice</option>
+          <option>Contract</option>
+        </select>
+      </form>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <ul id="chips" aria-label="Active filters"></ul>
+        <button type="button" id="clear" data-pilot="clear-all" hidden>Clear all</button>
+        <p id="count" role="status" data-pilot="result-count"></p>
+        <ul id="results"></ul>
+        <p id="empty" hidden>No documents match these filters</p>
+      </section>
+    </main>
+
+    <script>
+      const documents = [
+        ["Annual report 2025", "Report", "Published"],
+        ["Vendor contract: Northwind", "Contract", "In review"],
+        ["Invoice 1042", "Invoice", "Published"],
+        ["Q3 revenue report", "Report", "Draft"],
+        ["Office lease renewal", "Contract", "Draft"],
+        ["Invoice 1043", "Invoice", "In review"],
+        ["Security audit report", "Report", "In review"],
+        ["Invoice 1044", "Invoice", "Draft"],
+        ["Consulting contract: Lumen", "Contract", "Published"],
+        ["Churn analysis report", "Report", "Published"],
+        ["Invoice 1045", "Invoice", "Published"],
+        ["Reseller contract: Peak", "Contract", "In review"],
+      ];
+
+      const search = document.getElementById("search");
+      const type = document.getElementById("type");
+      const boxes = [...document.querySelectorAll('[data-pilot="status-option"]')];
+      const chips = document.getElementById("chips");
+      const clear = document.getElementById("clear");
+      const heading = document.getElementById("results-title");
+
+      function render() {
+        const text = search.value.trim().toLowerCase();
+        const statuses = boxes.filter((box) => box.checked).map((box) => box.value);
+        const shown = documents.filter(
+          ([title, kind, status]) =>
+            title.toLowerCase().includes(text) &&
+            (statuses.length === 0 || statuses.includes(status)) &&
+            (type.value === "" || type.value === kind),
+        );
+
+        document.getElementById("results").replaceChildren(
+          ...shown.map(([title, kind, status]) => {
+            const item = document.createElement("li");
+            item.dataset.pilot = "result";
+            const meta = document.createElement("span");
+            meta.className = "meta";
+            meta.textContent = ` ${kind}, ${status}`;
+            item.append(title, meta);
+            return item;
+          }),
+        );
+        document.getElementById("results").hidden = shown.length === 0;
+        document.getElementById("empty").hidden = shown.length > 0;
+        document.getElementById("count").textContent =
+          shown.length === 1 ? "1 document" : `${shown.length} documents`;
+
+        const active = [
+          ...boxes
+            .filter((box) => box.checked)
+            .map((box) => ({ label: `Status: ${box.value}`, off: () => (box.checked = false) })),
+          ...(type.value ? [{ label: `Type: ${type.value}`, off: () => (type.value = "") }] : []),
+        ];
+        chips.replaceChildren(
+          ...active.map(({ label, off }, index) => {
+            const chip = document.createElement("li");
+            chip.dataset.pilot = "chip";
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.dataset.pilot = "chip-remove";
+            remove.setAttribute("aria-label", `Remove ${label}`);
+            remove.textContent = "\u00d7";
+            remove.addEventListener("click", () => {
+              off();
+              render();
+              // The chip is gone. Focus goes to the chip now in its place, the one before it, or
+              // the results heading when none are left.
+              const left = chips.querySelectorAll('[data-pilot="chip-remove"]');
+              (left[index] ?? left[index - 1] ?? heading).focus();
+            });
+            chip.append(label, " ", remove);
+            return chip;
+          }),
+        );
+        clear.hidden = active.length === 0;
+      }
+
+      document.getElementById("filters").addEventListener("submit", (event) => event.preventDefault());
+      search.addEventListener("input", render);
+      type.addEventListener("change", render);
+      for (const box of boxes) box.addEventListener("change", render);
+      clear.addEventListener("click", () => {
+        for (const box of boxes) box.checked = false;
+        type.value = "";
+        search.value = "";
+        render();
+        heading.focus();
+      });
+
+      render();
+    </script>
+  </body>
+</html>

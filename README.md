@@ -58,6 +58,10 @@ CI runs the install, typecheck, lint, format check and tests on every pull reque
 | `apps/site`           | Public site                                | `pnpm --filter @kontexture/site typecheck`              |
 | `fixtures/extension`  | Extension spike fixture                    | `pnpm --filter @kontexture/fixture-extension typecheck` |
 
+`experiments/composition-pilot` is a [pilot experiment](experiments/composition-pilot/README.md) on
+whether accessibility survives when a model builds a screen from several components. It uses Shoelace
+and is not part of the library.
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
