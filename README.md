@@ -36,19 +36,21 @@ pnpm install
 
 Run these from the root.
 
-| Command             | What it does                                 |
-| ------------------- | -------------------------------------------- |
-| `pnpm typecheck`    | Type checks every package and the root tests |
-| `pnpm lint`         | Lints the repo with ESLint                   |
-| `pnpm format`       | Formats files with Prettier                  |
-| `pnpm format:check` | Checks formatting without changing files     |
-| `pnpm test`         | Runs the tests with Vitest                   |
+| Command              | What it does                                 |
+| -------------------- | -------------------------------------------- |
+| `pnpm typecheck`     | Type checks every package and the root tests |
+| `pnpm lint`          | Lints the repo with ESLint                   |
+| `pnpm format`        | Formats files with Prettier                  |
+| `pnpm format:check`  | Checks formatting without changing files     |
+| `pnpm test`          | Runs the tests with Vitest                   |
+| `pnpm fixture`       | Opens the hostile page with the extension    |
+| `pnpm fixture:check` | Checks the extension fixture headless        |
 
-CI runs the install, typecheck, lint, format check and tests on every pull request.
+CI runs the install, typecheck, lint, format check, tests, build and the fixture check on every pull request.
 
 ## Packages
 
-`packages/tokens` holds the token files and their checks. The other packages are empty shells. The tests run from the root with `pnpm test`.
+`packages/tokens` holds the token files and their checks. `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). The other packages are empty shells. The tests run from the root with `pnpm test`.
 
 | Path                  | Will hold                                  | Run                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------- |
