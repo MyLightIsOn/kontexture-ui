@@ -24,6 +24,21 @@ try {
   assert.notEqual(dark, light, "data-kx-theme did not change the token");
   assert.deepEqual(errors, []);
 
+  // The page has to stay hostile, or the fixture tests nothing.
+  const styles = await page.evaluate(() => {
+    const probe = getComputedStyle(document.querySelector("#probe"));
+    return {
+      rootFontSize: getComputedStyle(document.documentElement).fontSize,
+      boxSizing: probe.boxSizing,
+      fontFamily: probe.fontFamily,
+      textTransform: probe.textTransform,
+    };
+  });
+  assert.equal(styles.rootFontSize, "10px");
+  assert.equal(styles.boxSizing, "content-box");
+  assert.match(styles.fontFamily, /Comic Sans MS/);
+  assert.equal(styles.textTransform, "uppercase");
+
   console.log(`window.customElements in the content script: ${exists ? "present" : "missing"}`);
   console.log(`Fixture check passed (Chromium ${page.context().browser()?.version()}).`);
 } catch (error) {

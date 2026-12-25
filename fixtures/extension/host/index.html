@@ -3,8 +3,63 @@
   <head>
     <meta charset="utf-8" />
     <title>Fixture host page</title>
+    <style>
+      /* Deliberately rude. A real page under test may do any of this. */
+      html {
+        font-size: 10px !important;
+        font-family: "Comic Sans MS", cursive;
+        color: #c0007a;
+        background: #e8ffb0;
+      }
+
+      * {
+        box-sizing: content-box !important;
+        font-family: "Comic Sans MS", cursive;
+        letter-spacing: 0.15em;
+        line-height: 2.4;
+        text-transform: uppercase;
+      }
+
+      div,
+      section {
+        margin: 24px !important;
+        padding: 20px;
+        border: 4px dashed #ff5a00;
+      }
+
+      h2,
+      p {
+        margin: 40px 0;
+        color: #007a1f !important;
+        font-size: 2.2rem;
+      }
+
+      button {
+        width: 100%;
+        height: 64px !important;
+        border: 6px ridge #00c;
+        border-radius: 999px;
+        background: #ff0 !important;
+      }
+
+      .overlay {
+        position: fixed;
+        inset: auto 0 0;
+        z-index: 2147483647;
+        margin: 0 !important;
+        background: #111;
+        color: #fff;
+      }
+    </style>
   </head>
   <body>
     <h1>Host page</h1>
+    <p id="probe">This paragraph belongs to the page, not to the extension.</p>
+    <section>
+      <h2>A page section</h2>
+      <p>Ordinary content, so a style leaking out of the extension is visible by eye.</p>
+      <button type="button">Page button</button>
+    </section>
+    <div class="overlay">A page overlay at the highest z-index</div>
   </body>
 </html>
