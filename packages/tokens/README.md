@@ -29,7 +29,7 @@ Run `pnpm build` from the root. It checks the token files first and stops if the
 - For dark mode, set `data-kx-theme="dark"` on `<html>` in a page, or on the shadow host in an overlay. It has no effect on an element further in.
 - Without the attribute you get light, even if the operating system is set to dark.
 - Load the file into the page or the overlay's outer shadow root only. A component that loads it into its own shadow root resets itself to light inside a dark app.
-- In an overlay, rem follows the host page's root font size, so a page that changes that size also resizes the overlay. This is not tested yet (#15).
+- In an overlay, rem follows the host page's root font size, so a page that changes that size also resizes the overlay. This is not tested yet (#16).
 
 ## Rules
 

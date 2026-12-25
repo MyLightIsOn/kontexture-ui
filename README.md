@@ -7,7 +7,8 @@ tokens. Work in progress. See the [decision record](docs/decision-record.md).
 
 ## What v0.1 is and is not
 
-v0.1 is still being built. Today the repo holds the design tokens and the checks that run on them.
+v0.1 is still being built. Today the repo holds the design tokens, a build that turns them into CSS,
+and checks that include color contrast in light and dark.
 There are no components yet and nothing is published to npm.
 
 v0.1 is meant to be:
