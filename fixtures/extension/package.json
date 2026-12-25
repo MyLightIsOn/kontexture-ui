@@ -5,6 +5,13 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check.js",
     "typecheck": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "@kontexture/tokens": "workspace:*",
+    "esbuild": "0.28.2",
+    "playwright": "1.66.1"
   }
 }
