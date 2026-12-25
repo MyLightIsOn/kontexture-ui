@@ -17,7 +17,10 @@ pnpm lint
 pnpm format:check
 pnpm test
 pnpm build
+pnpm fixture:check
 ```
+
+The last one needs a browser. The [fixture README](fixtures/extension/README.md) says how to install it.
 
 If you changed a color or a contrast pair, run `pnpm report` and commit the result.
 

@@ -28,3 +28,10 @@ jobs:
       - run: pnpm format:check
       - run: pnpm test
       - run: pnpm build
+      # Keeps the browser download between runs. The system packages still install each time.
+      - uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.cache/ms-playwright
+          key: playwright-${{ runner.os }}-${{ hashFiles('pnpm-lock.yaml') }}
+      - run: pnpm --filter @kontexture/fixture-extension exec playwright install --with-deps chromium
+      - run: pnpm --filter @kontexture/fixture-extension check
