@@ -13,7 +13,7 @@ Source tokens for Kontexture UI, written in the Design Tokens Community Group fo
 | `tokens/semantic.dark.tokens.json`   | The same paths for dark mode.                                                                                                                                       |
 | `tokens/kx.resolver.json`            | Which files make up each mode, in the DTCG resolver format. A new token file has to be listed here.                                                                 |
 | `tokens/contrast-pairs.json`         | Foreground and background pairs with the minimum ratio each must meet in every mode.                                                                                |
-| `reports/validation-report.md`       | Output of the last validation run, with every ratio.                                                                                                                |
+| `reports/validation-report.md`       | Every ratio in both modes, written by `pnpm report`.                                                                                                                |
 
 ## How the files combine
 
@@ -49,7 +49,9 @@ Run `pnpm build` from the root. It checks the token files first and stops if the
 
 `pnpm test` runs checks 1 to 3 on every pull request (`src/check.ts`). It also fails if a path is defined twice, in one file or in two that load together, if a colour's hex disagrees with its components, if a name is not lowercase letters and digits joined by hyphens, or if a file holds something it does not understand, such as `$ref` or an unknown `$type`.
 
-Check 4 is not automated in this repo yet (#7). Its last run, when the tokens were generated, passed: fifty pairs per mode, and the tightest margin was 0.21 on control borders against the light canvas.
+`pnpm test` runs check 4 too (`src/contrast.ts`), so a pair below its minimum fails CI. It also fails a pair that names a missing token, or uses a colour that is transparent or not sRGB. `pnpm build` does not check contrast, so you can build a colour you are still trying out.
+
+After changing a colour or a pair, run `pnpm report` and commit `reports/validation-report.md`. The tests fail if it is out of date.
 
 ## Not captured as tokens
 
