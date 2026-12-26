@@ -12,7 +12,10 @@
   },
   "devDependencies": {
     "@kontexture/tokens": "workspace:*",
+    "@webcomponents/custom-elements": "1.6.1",
+    "axe-core": "4.14.1",
     "esbuild": "0.28.2",
+    "lit": "3.3.3",
     "playwright": "1.66.1"
   }
 }

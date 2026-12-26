@@ -1,22 +1,15 @@
+import { nativeRegistry } from "./spike/native-registry";
+// Next, before anything that loads Lit: Lit binds `HTMLElement` when it is evaluated.
+import "@webcomponents/custom-elements";
 import tokens from "@kontexture/tokens/tokens.css";
-import panel from "./panel.css";
+import { mountOverlay } from "./spike/mount";
+import { measureUserFontSize, scaleRem } from "./spike/scale";
 
-// Never registered as a custom element, so it works whether or not `customElements` exists here.
+// Never registered as a custom element, so it is a plain host on either surface.
 const host = document.createElement("kx-fixture-host");
-const root = host.attachShadow({ mode: "open" });
-root.adoptedStyleSheets = [tokens, panel].map((css) => {
-  const sheet = new CSSStyleSheet();
-  sheet.replaceSync(css);
-  return sheet;
-});
-root.innerHTML = `
-  <section class="panel">
-    <h2>Fixture panel</h2>
-    <p>Mounted by the content script, inside a shadow root.</p>
-    <button type="button">Button</button>
-  </section>
-`;
+// The check reads this from the page.
+host.dataset.kxCustomElements = String(nativeRegistry);
 document.body.append(host);
-
-// The check reads this from the page. Either answer is a finding for #16.
-host.dataset.kxCustomElements = String(Boolean(window.customElements));
+mountOverlay(host, scaleRem(tokens), nativeRegistry ? "native" : "polyfill");
+const size = measureUserFontSize(host.shadowRoot!);
+host.style.setProperty("--kx-rem", `${size}px`, "important");
