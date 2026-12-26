@@ -10,3 +10,24 @@
   text-transform: none;
   color: var(--kx-color-text-primary);
 }
+
+form {
+  display: flex;
+  align-items: center;
+  gap: var(--kx-space-inline-default);
+}
+
+button {
+  font: inherit;
+  color: var(--kx-color-action-primary-foreground-default);
+  background: var(--kx-color-action-primary-background-default);
+  height: var(--kx-size-control-height-md);
+  padding: 0 var(--kx-space-control-inset-inline);
+  border: 0;
+  border-radius: var(--kx-radius-control);
+}
+
+button:focus-visible {
+  outline: var(--kx-focus-ring-width) solid var(--kx-color-border-focus);
+  outline-offset: var(--kx-focus-ring-offset);
+}

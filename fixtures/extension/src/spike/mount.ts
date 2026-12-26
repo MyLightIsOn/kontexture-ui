@@ -34,6 +34,18 @@ export function mountOverlay(
           host.dataset.kxSelected = event.detail.value;
         }}
       ></kx-menu>
+      <kx-field label="Selector" error="Enter a selector"></kx-field>
+      <form
+        @submit=${(event: SubmitEvent) => {
+          event.preventDefault();
+          const form = event.target as HTMLFormElement;
+          form.dataset.kxFormdata = JSON.stringify([...new FormData(form)]);
+        }}
+      >
+        <label for="spike-native">Native label</label>
+        <kx-text-input id="spike-native" name="spike"></kx-text-input>
+        <button type="submit">Submit</button>
+      </form>
     </kx-panel>`,
     wrapper,
   );

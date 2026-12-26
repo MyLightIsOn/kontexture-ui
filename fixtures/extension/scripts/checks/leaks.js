@@ -16,7 +16,7 @@ const props = [
   "border-top-style",
   "box-sizing",
 ];
-const components = [".kx-root", "kx-panel section", "kx-panel h2", "kx-panel p"];
+const components = [".kx-root", "kx-panel section", "kx-panel h2", "kx-panel > p"];
 const pageElements = [
   "html",
   "body",
