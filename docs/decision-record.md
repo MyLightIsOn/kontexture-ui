@@ -150,6 +150,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 
 - DTCG 2025.10 is a Final Community Group Report, not a W3C Standard.
 - Sizes are written in px and converted to rem for CSS, because Figma’s DTCG import accepts px only.
+- Extension overlays cannot use rem as it stands, because it follows the host page’s root font size. They use pixels scaled by the browser’s font size setting ([shadow-root spike](spikes/2026-12-26-shadow-root-spike.md), Dec 26, 2026). Web apps keep rem.
 - Colors use the spec’s object form with colorSpace, components, alpha and a hex field, so files stay readable.
 - Ramps are generated in OKLCH and clipped to sRGB. The neutrals sand and slate have 13 steps; blue, red, amber and green have 11.
 
@@ -226,6 +227,8 @@ The components are web components with Shadow DOM, written in Lit, with behavior
 
 The browser extension decides this. Its popup and options pages have their own document, so any approach works there. Overlays injected into the page under test share the host page’s document, so page CSS reaches them and theirs reaches the page. A shadow root stops that in both directions, so an overlay needs one regardless of the framework. Manifest-listed stylesheets go into the page document, not the shadow root, so styles must be injected into the root itself.
 
+**Confirmed on Dec 26, 2026 (#16).** A content script has no `window.customElements`, so overlays load the `@webcomponents/custom-elements` polyfill before Lit. The [shadow-root spike](spikes/2026-12-26-shadow-root-spike.md) found Lit components working that way. The fallback, had they not, was an extension iframe.
+
 - **React-first** with Base UI (v1.0.0 released Dec 11, 2025, 35 components) or React Aria Components was the fastest route to real components. Radix is still maintained, with WorkOS listed as its maintainer. The cost is React lock-in, plus portal handling: headless popovers usually render into `document.body`, outside the shadow root, so they lose their styles. Each library has a way to set the portal container, but that was not verified.
 - **Web components** give native style encapsulation, one build for the web app, the extension and any framework, and the strongest under-the-hood story. React 19 passes the Custom Elements Everywhere tests, and Declarative Shadow DOM is now widely supported, so the old objections have weakened. The costs are real: menus, comboboxes and focus management must be written by hand, and ARIA references cannot cross shadow boundaries.
 - **Framework-neutral core with adapters** matches the “one identity, room for more” principle but risks months spent on adapters.
@@ -236,7 +239,12 @@ The browser extension decides this. Its popup and options pages have their own d
 
 Each component uses Shadow DOM. Tokens still reach inside, because CSS custom properties inherit across shadow boundaries.
 
-**Composition rule: compose at the component boundary, never across it.** A Field component owns its label, control and error message inside one shadow root, so every ARIA reference stays within a single root. Components that are labelled from outside, such as inputs and buttons, are form-associated custom elements. A native label should be able to target those, which the spike must confirm. Light DOM stays as the fallback if the spike finds a case the rule cannot cover.
+**Composition rule: compose at the component boundary, never across it.** A Field component owns its label, control and error message inside one shadow root, so every ARIA reference stays within a single root. Components that are labelled from outside, such as inputs and buttons, are form-associated custom elements. The [shadow-root spike](spikes/2026-12-26-shadow-root-spike.md) confirmed on Dec 26, 2026 that a native label targets one in an ordinary page, though the component must copy the label text to its inner input for it to have a name. In extension overlays there is no form association, so outside labels and native forms do not work there: overlays use components that own their labels, and pass values through properties and events. Light DOM stays as the fallback if a later case is found that the rule cannot cover.
+
+**Label forwarding accepted (Dec 26, 2026, #16).** A native label focuses a form-associated element and the element submits its value, but the label names the outer element, not the input inside its shadow root, so that input has no accessible name. The component copies the text from `internals.labels` to the input’s `aria-label`, and this counts as a native label working.
+
+- **Why.** The association itself is native and the gap is only the name, which the component can close in a few lines without giving up Shadow DOM or the composition rule. The alternative was reopening D18.
+- **Cost.** Every control labelled from outside must do this. The spike copies the text when the input first renders and when it takes focus, so a label changed in between is stale until the next focus. The authoring pattern (#21) and Field and Input (#26) need to carry it.
 
 ### Lit or vanilla
 
@@ -271,14 +279,14 @@ Eight questions are open, and one spike is expected to close most of the technic
 
 **Spike checklist.**
 
-- [ ] Styles injected into the shadow root hold, and neither page CSS nor component CSS leaks across.
-- [ ] Tokens resolve through a `:root, :host` selector, with dark mode set by an attribute on the host.
-- [ ] Sizes in rem hold up on a host page that changes its root font size.
-- [ ] Menu and popover surfaces keep their styles when they open.
-- [ ] Focus ring, focus order and focus return behave correctly across the boundary.
-- [ ] axe reports through open shadow roots.
-- [ ] A native label can target a form-associated custom element.
-- [ ] A Field keeps its ARIA references valid inside one root.
+- [x] Styles injected into the shadow root hold, and neither page CSS nor component CSS leaks across.
+- [x] Tokens resolve through a `:root, :host` selector, with dark mode set by an attribute on the host.
+- [x] Sizes in rem hold up on a host page that changes its root font size. **They do not;** overlays use scaled pixels.
+- [x] Menu and popover surfaces keep their styles when they open.
+- [x] Focus ring, focus order and focus return behave correctly across the boundary.
+- [x] axe reports through open shadow roots.
+- [x] A native label can target a form-associated custom element. **In an ordinary page only;** not under the overlay polyfill.
+- [x] A Field keeps its ARIA references valid inside one root.
 - [ ] React 19 can pass properties, receive events and participate in forms with the custom elements.
 
 **First work items.** The spike comes first. The vanilla-then-Lit Button exercise comes second, because it settles the authoring pattern for every later component.

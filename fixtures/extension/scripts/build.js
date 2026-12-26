@@ -6,8 +6,8 @@ const at = (path) => fileURLToPath(new URL(`../${path}`, import.meta.url));
 
 await rm(at("dist"), { recursive: true, force: true });
 await build({
-  entryPoints: [at("src/content.ts")],
-  outfile: at("dist/content.js"),
+  entryPoints: [at("src/content.ts"), at("src/plain.ts")],
+  outdir: at("dist"),
   bundle: true,
   format: "iife",
   // Stylesheets arrive as strings, to be injected into the shadow root.

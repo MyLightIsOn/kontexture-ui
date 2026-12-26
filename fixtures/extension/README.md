@@ -18,12 +18,13 @@ Then, from the root:
 | `pnpm fixture`       | Builds, then opens the page in Chromium with the extension loaded   |
 | `pnpm fixture:check` | Builds, then runs headless and fails if something below is not true |
 
-The check asserts that the shadow root mounts, a color token resolves inside it,
-`data-kx-theme="dark"` on the host changes that token, the page logs no errors and the host page is
-still hostile. It does not check for style leaks. That is #16.
+The content script loads a custom elements polyfill and mounts the spike components. `/plain` loads
+the same components as an ordinary page script, without the extension. The check covers mounting,
+tokens, sizing at three browser font sizes, style leaks, the menu, labels and focus, axe, and that the
+host page is still hostile.
 
 ## Found so far
 
-`window.customElements` is **missing** in the content script (Chromium 161.0.8219.4). Shadow roots
-work there, but a content script cannot register custom elements. #16 has to choose a way around
-this. The check prints the current answer and passes either way.
+`window.customElements` is **missing** in the content script (Chromium 161.0.8219.4), so it is
+polyfilled. Native form association is not available there, and `rem` follows the host page. The
+[spike write-up](../../docs/spikes/2026-12-26-shadow-root-spike.md) has the full results.
