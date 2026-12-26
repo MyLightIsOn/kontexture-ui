@@ -1,6 +1,6 @@
 /* global document, innerHeight */
 import assert from "node:assert/strict";
-import { HOST, deepActive, open, styleOf } from "./helpers.js";
+import { HOST, deepActive, leakProps, open, styleOf } from "./helpers.js";
 
 const background = async (locator) =>
   (await styleOf(locator, ["background-color"]))["background-color"];
@@ -62,17 +62,23 @@ async function behaves(page, origin, path) {
   await openMenu();
   await page.keyboard.press("Tab");
   await closed();
-  assert.notEqual(await deepActive(page), "", path);
+  assert.equal(await deepActive(page), "input#control", `${path}: focus after Tab`);
 }
 
 async function keepsStyles(page, origin) {
   const surface = () => page.getByRole("menu");
+  const styles = [];
   const colors = [];
   for (const path of ["/neutral", "/"]) {
     await open(page, origin, path);
     await page.getByRole("button", { name: "Actions" }).click();
     colors.push(await background(surface()));
+    styles.push([
+      await styleOf(surface(), leakProps),
+      await styleOf(page.getByRole("menuitem").first(), leakProps),
+    ]);
   }
+  assert.deepEqual(styles[1], styles[0], "page styles leaked into the open menu");
   assert.deepEqual(colors, ["rgb(255, 255, 255)", "rgb(255, 255, 255)"]);
   await page.locator(HOST).evaluate((element) => element.setAttribute("data-kx-theme", "dark"));
   assert.notEqual(await background(surface()), colors[1], "the open menu ignored the theme");

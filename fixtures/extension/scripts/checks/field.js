@@ -27,7 +27,7 @@ async function focusOrder(page, origin, path) {
     const style = await outline(locator);
     if (path === "/") {
       assert.deepEqual(style, { "outline-style": "solid", "outline-width": "2px" }, label);
-    } else assert.notEqual(style["outline-style"], "none", label);
+    } else assert.equal(style["outline-style"], "solid", label);
   };
 
   await trigger.focus();
@@ -75,7 +75,15 @@ async function keysReachThePage(page, origin) {
   });
   await page.locator("kx-field input").click();
   await page.keyboard.type("abc");
-  assert.equal(await page.locator("body").getAttribute("data-keys"), "3");
+  assert.equal(await page.locator("body").getAttribute("data-keys"), "3", "typing");
+
+  // Menu keys cross the shadow boundary too.
+  await page.getByRole("button", { name: "Actions" }).focus();
+  await page.keyboard.press("Enter");
+  await page.locator("kx-menu [role=menuitem]:focus").waitFor({ timeout: 2000 });
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator("body").getAttribute("data-keys"), "6", "menu keys");
 }
 
 export async function run({ context, page, errors, origin }) {

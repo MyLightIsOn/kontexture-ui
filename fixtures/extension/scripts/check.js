@@ -1,3 +1,4 @@
+import assert from "node:assert/strict";
 import { launch } from "./browser.js";
 import * as axe from "./checks/axe.js";
 import * as field from "./checks/field.js";
@@ -19,6 +20,7 @@ try {
     });
     console.log(`ok ${name}`);
   }
+  assert.deepEqual(errors, [], "the page logged errors");
   const exists = await page
     .locator("kx-fixture-host")
     .getAttribute("data-kx-custom-elements", { timeout: 5000 });

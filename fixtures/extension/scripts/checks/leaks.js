@@ -1,24 +1,6 @@
 import assert from "node:assert/strict";
-import { HOST, open, styleOf } from "./helpers.js";
+import { HOST, leakProps as props, open, styleOf } from "./helpers.js";
 
-const props = [
-  "font-family",
-  "font-size",
-  "font-weight",
-  "line-height",
-  "letter-spacing",
-  "text-transform",
-  "word-spacing",
-  "text-indent",
-  "font-style",
-  "color",
-  "background-color",
-  "margin-top",
-  "padding-top",
-  "border-top-width",
-  "border-top-style",
-  "box-sizing",
-];
 const components = [".kx-root", "kx-panel section", "kx-panel h2", "kx-panel > p"];
 const pageElements = [
   "html",
@@ -42,6 +24,7 @@ const inPage = pageElements.map((s) => [s, (page) => page.locator(`css:light=${s
 export async function run({ page, origin }) {
   // Page CSS must not reach the components.
   await open(page, origin, "/neutral");
+  assert.equal(await page.locator("css:light=style").count(), 0, "/neutral still has styles");
   const neutral = await styles(page, inOverlay);
   const host = await open(page, origin, "/");
   assert.deepEqual(await styles(page, inOverlay), neutral, "page styles leaked into the overlay");
@@ -49,6 +32,9 @@ export async function run({ page, origin }) {
   // Component CSS must not reach the page.
   const withExtension = await styles(page, inPage);
   await page.goto(`${origin}/bare`);
+  // A content script runs shortly after load, so give a wrongly included one time to mount.
+  await page.waitForTimeout(500);
+  assert.equal(await page.locator(HOST).count(), 0, "/bare has the extension on it");
   assert.deepEqual(
     withExtension,
     await styles(page, inPage),

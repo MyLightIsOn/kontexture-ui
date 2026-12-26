@@ -47,7 +47,8 @@ ordinary page script (native registry). Rerun everything with `pnpm fixture:chec
   `internals.labels`. Every control labelled from outside needs this.
 - **Menu.** The native popover attribute puts the surface in the top layer, above the page's highest
   `z-index`.
-- **Keys reach the page.** Typing in an overlay field fires the page's `keydown` listeners.
+- **Keys reach the page.** Typing in an overlay field, and using the Menu's keys, fires the page's
+  `keydown` listeners.
 
 ## Limits
 

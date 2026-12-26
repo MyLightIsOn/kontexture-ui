@@ -36,3 +36,23 @@ export async function axNode(context, page, role) {
       description: node.description?.value ?? "",
     }));
 }
+
+/** What a leak in either direction would change. */
+export const leakProps = [
+  "font-family",
+  "font-size",
+  "font-weight",
+  "line-height",
+  "letter-spacing",
+  "text-transform",
+  "word-spacing",
+  "text-indent",
+  "font-style",
+  "color",
+  "background-color",
+  "margin-top",
+  "padding-top",
+  "border-top-width",
+  "border-top-style",
+  "box-sizing",
+];
