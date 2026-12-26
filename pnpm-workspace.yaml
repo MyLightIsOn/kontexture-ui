@@ -2,6 +2,7 @@ packages:
   - packages/*
   - apps/*
   - fixtures/*
+  - experiments/*
 engineStrict: true
 # esbuild gets its binary from an optional dependency, so its install script is not needed.
 allowBuilds:

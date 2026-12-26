@@ -1,0 +1,295 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projects</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  h1:focus {
+    outline: none;
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--sl-color-neutral-200);
+    border-radius: var(--sl-border-radius-medium);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th,
+  td {
+    padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  thead th {
+    background: var(--sl-color-neutral-50);
+    color: var(--sl-color-neutral-700);
+    font-size: var(--sl-font-size-small);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  tbody tr {
+    border-top: 1px solid var(--sl-color-neutral-200);
+  }
+
+  tbody th {
+    min-width: 7rem;
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  th:last-child,
+  td:last-child {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--sl-spacing-x-large);
+    color: var(--sl-color-neutral-600);
+    text-align: center;
+  }
+
+  #delete-dialog p {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* Keep overlays hidden until their components have loaded. */
+  sl-dialog:not(:defined),
+  sl-alert:not(:defined),
+  sl-dropdown:not(:defined) sl-menu {
+    display: none;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="page-title" tabindex="-1">Projects</h1>
+
+  <div class="table-wrap">
+    <table id="project-table" aria-labelledby="page-title">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Status</th>
+          <th scope="col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="project-rows"></tbody>
+    </table>
+    <p class="empty" id="empty" hidden>No projects left.</p>
+  </div>
+</main>
+
+<sl-dialog id="delete-dialog" label="Delete project" data-pilot="delete-dialog">
+  <p>Do you want to delete <strong id="delete-name"></strong>? This can’t be undone.</p>
+  <sl-button slot="footer" id="cancel-delete" autofocus data-pilot="cancel-delete">Cancel</sl-button>
+  <sl-button slot="footer" id="confirm-delete" variant="danger" data-pilot="confirm-delete">Delete</sl-button>
+</sl-dialog>
+
+<sl-dialog id="rename-dialog" label="Rename project" data-pilot="rename-dialog">
+  <form id="rename-form">
+    <sl-input id="rename-input" name="name" label="Project name" autocomplete="off" required data-pilot="rename-input"></sl-input>
+  </form>
+  <sl-button slot="footer" id="cancel-rename" data-pilot="cancel-rename">Cancel</sl-button>
+  <sl-button slot="footer" type="submit" form="rename-form" variant="primary" data-pilot="save-rename">Save</sl-button>
+</sl-dialog>
+
+<template id="row-template">
+  <tr data-pilot="row">
+    <th scope="row" class="name" data-pilot="row-name"></th>
+    <td class="owner"></td>
+    <td><sl-badge class="status" pill></sl-badge></td>
+    <td>
+      <sl-dropdown placement="bottom-end" hoist>
+        <sl-button class="actions" slot="trigger" size="small" caret data-pilot="actions">Actions<sl-visually-hidden class="actions-for"></sl-visually-hidden></sl-button>
+        <sl-menu>
+          <sl-menu-item value="rename" data-pilot="menu-rename">Rename</sl-menu-item>
+          <sl-menu-item value="delete" data-pilot="menu-delete">Delete</sl-menu-item>
+        </sl-menu>
+      </sl-dropdown>
+    </td>
+  </tr>
+</template>
+
+<script type="module">
+  const projects = [
+    { name: 'Atlas', owner: 'Dana Okafor', status: 'Active' },
+    { name: 'Borealis', owner: 'Sam Rivera', status: 'Paused' },
+    { name: 'Cinder', owner: 'Priya Nair', status: 'Active' },
+    { name: 'Delta', owner: 'Tom Becker', status: 'Archived' },
+    { name: 'Ember', owner: 'Lin Zhao', status: 'Active' }
+  ];
+  const statusVariants = { Active: 'success', Paused: 'warning', Archived: 'neutral' };
+
+  const $ = id => document.getElementById(id);
+  const rowsBody = $('project-rows');
+  const deleteDialog = $('delete-dialog');
+  const renameDialog = $('rename-dialog');
+  const renameInput = $('rename-input');
+
+  const rowFor = new Map(); // project -> table row
+  let deleting = null;
+  let renaming = null;
+  let focusAfterDelete = null;
+
+  function showName(project) {
+    const row = rowFor.get(project);
+    row.querySelector('.name').textContent = project.name;
+    row.querySelector('.actions-for').textContent = ` for ${project.name}`;
+  }
+
+  function addRow(project) {
+    const row = $('row-template').content.firstElementChild.cloneNode(true);
+    rowFor.set(project, row);
+    showName(project);
+    row.querySelector('.owner').textContent = project.owner;
+    const badge = row.querySelector('.status');
+    badge.textContent = project.status;
+    badge.setAttribute('variant', statusVariants[project.status]);
+    row.querySelector('sl-dropdown').addEventListener('sl-select', event => {
+      if (event.detail.item.value === 'rename') openRename(project);
+      else openDelete(project);
+    });
+    rowsBody.append(row);
+  }
+
+  async function notify(message) {
+    const alert = document.createElement('sl-alert');
+    alert.variant = 'success';
+    alert.closable = true;
+    alert.duration = 5000;
+    const icon = document.createElement('sl-icon');
+    icon.slot = 'icon';
+    icon.name = 'check2-circle';
+    alert.append(icon, message);
+    document.body.append(alert); // lets the autoloader find it
+    await customElements.whenDefined('sl-alert');
+    alert.toast();
+  }
+
+  /* Delete */
+
+  function openDelete(project) {
+    deleting = project;
+    $('delete-name').textContent = project.name;
+    deleteDialog.open = true;
+  }
+
+  $('cancel-delete').addEventListener('click', () => {
+    deleteDialog.open = false;
+  });
+
+  $('confirm-delete').addEventListener('click', () => {
+    if (!deleting) return;
+    const project = deleting;
+    deleting = null;
+
+    const row = rowFor.get(project);
+    const neighbor = row.nextElementSibling ?? row.previousElementSibling;
+    focusAfterDelete = neighbor ? neighbor.querySelector('.actions') : $('page-title');
+
+    projects.splice(projects.indexOf(project), 1);
+    rowFor.delete(project);
+    row.remove();
+    $('project-table').hidden = projects.length === 0;
+    $('empty').hidden = projects.length > 0;
+
+    deleteDialog.open = false;
+    notify(`${project.name} deleted`);
+  });
+
+  // The deleted row's button is gone, so send focus somewhere useful.
+  deleteDialog.addEventListener('sl-after-hide', event => {
+    if (event.target !== deleteDialog) return;
+    focusAfterDelete?.focus();
+    focusAfterDelete = null;
+  });
+
+  /* Rename */
+
+  function checkName() {
+    const name = renameInput.value.trim();
+    renameInput.setCustomValidity(name ? '' : 'Enter a project name.');
+    return name;
+  }
+
+  async function openRename(project) {
+    await customElements.whenDefined('sl-input');
+    renaming = project;
+    renameInput.value = project.name;
+    await renameInput.updateComplete;
+    checkName();
+    renameDialog.open = true;
+  }
+
+  renameDialog.addEventListener('sl-initial-focus', event => {
+    event.preventDefault();
+    renameInput.focus({ preventScroll: true });
+    renameInput.select();
+  });
+
+  renameInput.addEventListener('sl-input', checkName);
+
+  $('cancel-rename').addEventListener('click', () => {
+    renameDialog.open = false;
+  });
+
+  $('rename-form').addEventListener('submit', event => {
+    event.preventDefault();
+    if (!renaming) return;
+    const name = checkName();
+    if (!name) {
+      renameInput.reportValidity();
+      return;
+    }
+
+    const project = renaming;
+    renaming = null;
+    const oldName = project.name;
+    renameDialog.open = false;
+    if (name === oldName) return;
+
+    project.name = name;
+    showName(project);
+    notify(`${oldName} renamed to ${name}`);
+  });
+
+  projects.forEach(addRow);
+</script>
+</body>
+</html>

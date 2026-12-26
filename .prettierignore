@@ -6,3 +6,7 @@ pnpm-lock.yaml
 dist/
 storybook-static/
 coverage/
+/experiments/*/fixtures/
+/experiments/*/runs/
+/experiments/*/results/
+/experiments/*/reports/

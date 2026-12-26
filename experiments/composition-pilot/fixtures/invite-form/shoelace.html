@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invite a teammate</title>
+    <link rel="stylesheet" href="/shoelace/themes/light.css" />
+    <script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+    <style>
+      body {
+        font: 16px/1.5 var(--sl-font-sans);
+        margin: 2rem;
+        max-width: 32rem;
+      }
+      form > * {
+        display: block;
+        margin-bottom: 1.25rem;
+      }
+      [slot="help-text"] {
+        color: var(--sl-color-danger-700);
+      }
+      #summary {
+        border: 2px solid var(--sl-color-danger-600);
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      #summary h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.125rem;
+      }
+      #summary:focus-visible,
+      [data-pilot="success"]:focus-visible {
+        outline: var(--sl-focus-ring);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Invite a teammate</h1>
+
+      <div id="summary" data-pilot="summary" tabindex="-1" hidden>
+        <h2 id="summary-title"></h2>
+        <ul id="summary-list"></ul>
+      </div>
+
+      <form id="form" novalidate>
+        <sl-input id="name" name="name" label="Full name" data-pilot="field-name" required>
+          <span slot="help-text" data-pilot="error-name"></span>
+        </sl-input>
+
+        <sl-input id="email" name="email" label="Work email" data-pilot="field-email" required>
+          <span slot="help-text" data-pilot="error-email"></span>
+        </sl-input>
+
+        <sl-radio-group id="role" name="role" label="Role" required>
+          <sl-radio value="Viewer" data-pilot="role-option">Viewer</sl-radio>
+          <sl-radio value="Editor" data-pilot="role-option">Editor</sl-radio>
+          <sl-radio value="Admin" data-pilot="role-option">Admin</sl-radio>
+          <span slot="help-text" data-pilot="error-role"></span>
+        </sl-radio-group>
+
+        <sl-checkbox id="confirm" name="confirm" data-pilot="field-confirm" required>
+          I confirm this person works at my company
+          <span slot="help-text" data-pilot="error-confirm"></span>
+        </sl-checkbox>
+
+        <sl-button type="submit" variant="primary" data-pilot="submit">Send invite</sl-button>
+      </form>
+    </main>
+
+    <script type="module">
+      const form = document.getElementById("form");
+      const summary = document.getElementById("summary");
+      const field = (id) => document.getElementById(id);
+
+      const rules = [
+        { key: "name", check: () => (field("name").value.trim() ? "" : "Enter a full name") },
+        {
+          key: "email",
+          check: () => {
+            const value = field("email").value.trim();
+            if (!value) return "Enter a work email";
+            return value.includes("@") ? "" : "Enter an email address with an @";
+          },
+        },
+        { key: "role", check: () => (field("role").value ? "" : "Choose a role") },
+        {
+          key: "confirm",
+          check: () => (field("confirm").checked ? "" : "Confirm this person works at your company"),
+        },
+      ];
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const problems = [];
+        for (const rule of rules) {
+          const message = rule.check();
+          const control = field(rule.key);
+          // The error goes in the component's own help text slot, so the reference to it is made
+          // inside the component's shadow root.
+          document.querySelector(`[data-pilot="error-${rule.key}"]`).textContent = message;
+          control.setCustomValidity(message);
+          if (message) problems.push({ rule, message });
+        }
+
+        if (problems.length === 0) {
+          const done = document.createElement("p");
+          done.dataset.pilot = "success";
+          done.tabIndex = -1;
+          done.textContent = `Invite sent to ${field("email").value.trim()}`;
+          summary.hidden = true;
+          form.replaceWith(done);
+          done.focus();
+          return;
+        }
+
+        document.getElementById("summary-title").textContent =
+          problems.length === 1 ? "There is 1 problem" : `There are ${problems.length} problems`;
+        document.getElementById("summary-list").replaceChildren(
+          ...problems.map(({ rule, message }) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = `#${rule.key}`;
+            link.dataset.pilot = "summary-link";
+            link.textContent = message;
+            link.addEventListener("click", (click) => {
+              click.preventDefault();
+              field(rule.key).focus();
+            });
+            item.append(link);
+            return item;
+          }),
+        );
+        summary.hidden = false;
+        summary.focus();
+      });
+    </script>
+  </body>
+</html>

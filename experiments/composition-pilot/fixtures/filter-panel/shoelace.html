@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Documents</title>
+    <link rel="stylesheet" href="/shoelace/themes/light.css" />
+    <script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+    <style>
+      body {
+        font: 16px/1.5 var(--sl-font-sans);
+        margin: 2rem;
+      }
+      main {
+        display: grid;
+        grid-template-columns: 16rem 1fr;
+        gap: 2rem;
+        max-width: 60rem;
+      }
+      h1 {
+        grid-column: 1 / -1;
+        margin: 0;
+      }
+      h2 {
+        margin-top: 0;
+        font-size: 1.25rem;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+        margin: 1rem 0;
+      }
+      legend {
+        padding: 0;
+        font-size: var(--sl-input-label-font-size-medium);
+      }
+      fieldset sl-checkbox {
+        display: block;
+      }
+      #chips {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+        list-style: none;
+        padding: 0;
+        margin: 0 0 0.5rem;
+      }
+      #results {
+        padding-left: 1.25rem;
+      }
+      .meta {
+        color: var(--sl-color-neutral-600);
+      }
+      h2:focus-visible {
+        outline: var(--sl-focus-ring);
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Documents</h1>
+
+      <form id="filters" role="search" aria-labelledby="filters-title">
+        <h2 id="filters-title">Filters</h2>
+        <sl-input id="search" type="search" label="Search by title" data-pilot="search" autocomplete="off"></sl-input>
+        <fieldset>
+          <legend>Status</legend>
+          <sl-checkbox value="Draft" data-pilot="status-option">Draft</sl-checkbox>
+          <sl-checkbox value="In review" data-pilot="status-option">In review</sl-checkbox>
+          <sl-checkbox value="Published" data-pilot="status-option">Published</sl-checkbox>
+        </fieldset>
+        <sl-select id="type" label="Type" value="all" data-pilot="type-select">
+          <sl-option value="all">All types</sl-option>
+          <sl-option value="Report">Report</sl-option>
+          <sl-option value="Invoice">Invoice</sl-option>
+          <sl-option value="Contract">Contract</sl-option>
+        </sl-select>
+      </form>
+
+      <section aria-labelledby="results-title">
+        <h2 id="results-title" tabindex="-1">Results</h2>
+        <ul id="chips" aria-label="Active filters"></ul>
+        <sl-button id="clear" data-pilot="clear-all" hidden>Clear all</sl-button>
+        <p id="count" role="status" data-pilot="result-count"></p>
+        <ul id="results"></ul>
+        <p id="empty" hidden>No documents match these filters</p>
+      </section>
+    </main>
+
+    <script type="module">
+      const documents = [
+        ["Annual report 2025", "Report", "Published"],
+        ["Vendor contract: Northwind", "Contract", "In review"],
+        ["Invoice 1042", "Invoice", "Published"],
+        ["Q3 revenue report", "Report", "Draft"],
+        ["Office lease renewal", "Contract", "Draft"],
+        ["Invoice 1043", "Invoice", "In review"],
+        ["Security audit report", "Report", "In review"],
+        ["Invoice 1044", "Invoice", "Draft"],
+        ["Consulting contract: Lumen", "Contract", "Published"],
+        ["Churn analysis report", "Report", "Published"],
+        ["Invoice 1045", "Invoice", "Published"],
+        ["Reseller contract: Peak", "Contract", "In review"],
+      ];
+
+      const search = document.getElementById("search");
+      const type = document.getElementById("type");
+      const boxes = [...document.querySelectorAll('[data-pilot="status-option"]')];
+      const chips = document.getElementById("chips");
+      const clear = document.getElementById("clear");
+      const heading = document.getElementById("results-title");
+
+      function render() {
+        const text = search.value.trim().toLowerCase();
+        const statuses = boxes.filter((box) => box.checked).map((box) => box.value);
+        const shown = documents.filter(
+          ([title, kind, status]) =>
+            title.toLowerCase().includes(text) &&
+            (statuses.length === 0 || statuses.includes(status)) &&
+            (type.value === "all" || type.value === kind),
+        );
+
+        document.getElementById("results").replaceChildren(
+          ...shown.map(([title, kind, status]) => {
+            const item = document.createElement("li");
+            item.dataset.pilot = "result";
+            const meta = document.createElement("span");
+            meta.className = "meta";
+            meta.textContent = ` ${kind}, ${status}`;
+            item.append(title, meta);
+            return item;
+          }),
+        );
+        document.getElementById("results").hidden = shown.length === 0;
+        document.getElementById("empty").hidden = shown.length > 0;
+        document.getElementById("count").textContent =
+          shown.length === 1 ? "1 document" : `${shown.length} documents`;
+
+        const active = [
+          ...boxes
+            .filter((box) => box.checked)
+            .map((box) => ({ label: `Status: ${box.value}`, off: () => (box.checked = false) })),
+          ...(type.value !== "all"
+            ? [{ label: `Type: ${type.value}`, off: () => (type.value = "all") }]
+            : []),
+        ];
+        chips.replaceChildren(
+          ...active.map(({ label, off }, index) => {
+            const chip = document.createElement("li");
+            chip.dataset.pilot = "chip";
+            // The tag's own remove button is left out of the tab order and is always named
+            // "Remove", so the chip carries its own button.
+            const tag = document.createElement("sl-tag");
+            const remove = document.createElement("sl-icon-button");
+            remove.name = "x-lg";
+            remove.label = `Remove ${label}`;
+            remove.dataset.pilot = "chip-remove";
+            remove.addEventListener("click", async () => {
+              off();
+              render();
+              // The chip is gone. Focus goes to the chip now in its place, the one before it, or
+              // the results heading when none are left.
+              const left = chips.querySelectorAll('[data-pilot="chip-remove"]');
+              const next = left[index] ?? left[index - 1] ?? heading;
+              await next.updateComplete;
+              next.focus();
+            });
+            tag.append(label, " ", remove);
+            chip.append(tag);
+            return chip;
+          }),
+        );
+        clear.hidden = active.length === 0;
+      }
+
+      document.getElementById("filters").addEventListener("submit", (event) => event.preventDefault());
+      search.addEventListener("sl-input", render);
+      type.addEventListener("sl-change", render);
+      for (const box of boxes) box.addEventListener("sl-change", render);
+      clear.addEventListener("click", () => {
+        for (const box of boxes) box.checked = false;
+        type.value = "all";
+        search.value = "";
+        render();
+        heading.focus();
+      });
+
+      await Promise.all(["sl-input", "sl-select", "sl-checkbox"].map((tag) => customElements.whenDefined(tag)));
+      render();
+    </script>
+  </body>
+</html>

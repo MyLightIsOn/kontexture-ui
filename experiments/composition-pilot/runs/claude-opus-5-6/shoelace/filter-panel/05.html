@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documents</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :not(:defined) { visibility: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  .page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-x-large) var(--sl-spacing-large) var(--sl-spacing-3x-large);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: var(--sl-spacing-2x-large);
+    align-items: start;
+  }
+
+  .filters {
+    display: grid;
+    gap: var(--sl-spacing-large);
+  }
+
+  fieldset {
+    display: grid;
+    gap: var(--sl-spacing-x-small);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: var(--sl-spacing-x-small);
+  }
+
+  .count {
+    margin: 0;
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-spacing-x-small);
+    margin-bottom: var(--sl-spacing-medium);
+  }
+
+  .chips { display: contents; }
+
+  .chip::part(content) {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--sl-spacing-2x-small);
+  }
+
+  .chip sl-icon-button {
+    font-size: 0.75rem;
+    margin-inline-end: calc(-1 * var(--sl-spacing-x-small));
+  }
+
+  .chip sl-icon-button::part(base) {
+    padding: 0.375rem;
+    color: inherit;
+  }
+
+  .documents {
+    list-style: none;
+    margin: var(--sl-spacing-small) 0 0;
+    padding: 0;
+    border-top: 1px solid var(--sl-color-neutral-200);
+  }
+
+  .document {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem 6rem;
+    gap: var(--sl-spacing-medium);
+    align-items: center;
+    padding: var(--sl-spacing-small) 0;
+    border-bottom: 1px solid var(--sl-color-neutral-200);
+  }
+
+  .document-title {
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .document-type {
+    color: var(--sl-color-neutral-600);
+    font-size: var(--sl-font-size-small);
+  }
+
+  .empty {
+    margin: var(--sl-spacing-small) 0 0;
+    padding: var(--sl-spacing-3x-large) var(--sl-spacing-medium);
+    border: 1px dashed var(--sl-color-neutral-300);
+    border-radius: var(--sl-border-radius-medium);
+    color: var(--sl-color-neutral-600);
+    text-align: center;
+  }
+
+  @media (max-width: 44rem) {
+    .page { padding: var(--sl-spacing-large) var(--sl-spacing-medium) var(--sl-spacing-2x-large); }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: var(--sl-spacing-x-large); }
+    fieldset { display: flex; flex-wrap: wrap; gap: var(--sl-spacing-x-small) var(--sl-spacing-large); }
+    .document {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--sl-spacing-3x-small) var(--sl-spacing-medium);
+    }
+    .document-title { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Documents</h1>
+
+  <div class="layout">
+    <section class="filters" aria-label="Filters">
+      <sl-input id="search" type="search" label="Search by title" autocomplete="off" clearable data-pilot="search"></sl-input>
+
+      <fieldset id="statuses">
+        <legend>Status</legend>
+        <sl-checkbox value="Draft" data-pilot="status-option">Draft</sl-checkbox>
+        <sl-checkbox value="In review" data-pilot="status-option">In review</sl-checkbox>
+        <sl-checkbox value="Published" data-pilot="status-option">Published</sl-checkbox>
+      </fieldset>
+
+      <sl-select id="type" label="Type" value="all" data-pilot="type-select">
+        <sl-option value="all">All types</sl-option>
+        <sl-option value="Report">Report</sl-option>
+        <sl-option value="Invoice">Invoice</sl-option>
+        <sl-option value="Contract">Contract</sl-option>
+      </sl-select>
+    </section>
+
+    <section aria-label="Results">
+      <div id="active-filters" class="active-filters" role="group" aria-label="Active filters" hidden>
+        <div id="chips" class="chips"></div>
+        <sl-button id="clear-all" size="small" variant="text" data-pilot="clear-all" hidden>Clear all</sl-button>
+      </div>
+
+      <p id="count" class="count" role="status" data-pilot="result-count"></p>
+      <ul id="documents" class="documents" role="list" aria-label="Documents"></ul>
+      <p id="empty" class="empty" hidden>No documents match these filters</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  const DOCUMENTS = [
+    { title: 'Annual report 2025', type: 'Report', status: 'Published' },
+    { title: 'Vendor contract: Northwind', type: 'Contract', status: 'In review' },
+    { title: 'Invoice 1042', type: 'Invoice', status: 'Published' },
+    { title: 'Q3 revenue report', type: 'Report', status: 'Draft' },
+    { title: 'Office lease renewal', type: 'Contract', status: 'Draft' },
+    { title: 'Invoice 1043', type: 'Invoice', status: 'In review' },
+    { title: 'Security audit report', type: 'Report', status: 'In review' },
+    { title: 'Invoice 1044', type: 'Invoice', status: 'Draft' },
+    { title: 'Consulting contract: Lumen', type: 'Contract', status: 'Published' },
+    { title: 'Churn analysis report', type: 'Report', status: 'Published' },
+    { title: 'Invoice 1045', type: 'Invoice', status: 'Published' },
+    { title: 'Reseller contract: Peak', type: 'Contract', status: 'In review' }
+  ];
+  const STATUSES = ['Draft', 'In review', 'Published'];
+  const STATUS_VARIANTS = { 'Draft': 'neutral', 'In review': 'warning', 'Published': 'success' };
+
+  const state = { query: '', statuses: new Set(), type: 'all' };
+
+  const byId = id => document.getElementById(id);
+  const searchInput = byId('search');
+  const typeSelect = byId('type');
+  const checkboxes = [...byId('statuses').querySelectorAll('sl-checkbox')];
+  const activeFilters = byId('active-filters');
+  const chipList = byId('chips');
+  const clearAllButton = byId('clear-all');
+  const countText = byId('count');
+  const documentList = byId('documents');
+  const emptyMessage = byId('empty');
+
+  // Chip elements are kept by label so unchanged chips survive a render.
+  let chips = new Map();
+
+  function setStatus(status, on) {
+    if (on) state.statuses.add(status);
+    else state.statuses.delete(status);
+    checkboxes[STATUSES.indexOf(status)].checked = on;
+  }
+
+  function setType(type) {
+    state.type = type;
+    typeSelect.value = type;
+  }
+
+  function createChip(label, turnOff) {
+    const chip = document.createElement('sl-tag');
+    chip.className = 'chip';
+    chip.setAttribute('variant', 'primary');
+    chip.dataset.pilot = 'chip';
+
+    // A slotted button is used because sl-tag's built-in remove button
+    // cannot be reached with the Tab key.
+    const remove = document.createElement('sl-icon-button');
+    remove.setAttribute('library', 'system');
+    remove.setAttribute('name', 'x-lg');
+    remove.setAttribute('label', `Remove filter ${label}`);
+    remove.dataset.pilot = 'chip-remove';
+    remove.addEventListener('click', () => {
+      const index = [...chips.keys()].indexOf(label);
+      turnOff();
+      render();
+      // Keep keyboard focus nearby now that this button is gone.
+      const remaining = [...chips.values()];
+      const next = remaining[Math.min(index, remaining.length - 1)];
+      (next ? next.querySelector('sl-icon-button') : searchInput).focus();
+    });
+
+    chip.append(label, remove);
+    return chip;
+  }
+
+  function renderChips() {
+    const wanted = STATUSES
+      .filter(status => state.statuses.has(status))
+      .map(status => [`Status: ${status}`, () => setStatus(status, false)]);
+    if (state.type !== 'all') {
+      wanted.push([`Type: ${state.type}`, () => setType('all')]);
+    }
+
+    chips = new Map(wanted.map(([label, turnOff]) =>
+      [label, chips.get(label) || createChip(label, turnOff)]
+    ));
+    chipList.replaceChildren(...chips.values());
+    activeFilters.hidden = chips.size === 0;
+    clearAllButton.hidden = chips.size === 0;
+  }
+
+  function createDocumentItem(doc) {
+    const item = document.createElement('li');
+    item.className = 'document';
+    item.dataset.pilot = 'result';
+
+    const title = document.createElement('span');
+    title.className = 'document-title';
+    title.textContent = doc.title;
+
+    const type = document.createElement('span');
+    type.className = 'document-type';
+    type.textContent = doc.type;
+
+    const statusCell = document.createElement('span');
+    const status = document.createElement('sl-tag');
+    status.setAttribute('size', 'small');
+    status.setAttribute('variant', STATUS_VARIANTS[doc.status]);
+    status.textContent = doc.status;
+    statusCell.append(status);
+
+    item.append(title, ' ', type, ' ', statusCell);
+    return item;
+  }
+
+  function renderResults() {
+    const query = state.query.trim().toLowerCase();
+    const matches = DOCUMENTS.filter(doc =>
+      doc.title.toLowerCase().includes(query) &&
+      (state.statuses.size === 0 || state.statuses.has(doc.status)) &&
+      (state.type === 'all' || doc.type === state.type)
+    );
+
+    countText.textContent = `${matches.length} ${matches.length === 1 ? 'document' : 'documents'}`;
+    documentList.replaceChildren(...matches.map(createDocumentItem));
+    documentList.hidden = matches.length === 0;
+    emptyMessage.hidden = matches.length > 0;
+  }
+
+  function render() {
+    renderChips();
+    renderResults();
+  }
+
+  searchInput.addEventListener('sl-input', () => {
+    state.query = searchInput.value;
+    render();
+  });
+
+  checkboxes.forEach((checkbox, index) => {
+    checkbox.addEventListener('sl-change', () => {
+      setStatus(STATUSES[index], checkbox.checked);
+      render();
+    });
+  });
+
+  typeSelect.addEventListener('sl-change', () => {
+    state.type = typeSelect.value || 'all';
+    render();
+  });
+
+  clearAllButton.addEventListener('click', () => {
+    STATUSES.forEach(status => setStatus(status, false));
+    setType('all');
+    state.query = '';
+    searchInput.value = '';
+    render();
+    searchInput.focus();
+  });
+
+  render();
+</script>
+</body>
+</html>

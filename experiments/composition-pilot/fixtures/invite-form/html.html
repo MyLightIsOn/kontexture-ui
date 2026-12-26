@@ -1,0 +1,200 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Invite a teammate</title>
+    <style>
+      body {
+        font: 16px/1.5 system-ui, sans-serif;
+        margin: 2rem;
+        max-width: 32rem;
+        color: #1a1a1a;
+        background: #fff;
+      }
+      .field,
+      fieldset {
+        margin: 0 0 1.25rem;
+      }
+      fieldset {
+        border: 0;
+        padding: 0;
+      }
+      label,
+      legend {
+        display: block;
+        font-weight: 600;
+        padding: 0;
+      }
+      .option label {
+        display: inline;
+        font-weight: 400;
+      }
+      input[type="text"] {
+        font: inherit;
+        padding: 0.25rem 0.5rem;
+        width: 100%;
+        box-sizing: border-box;
+        border: 1px solid #767676;
+      }
+      [aria-invalid="true"] {
+        border-color: #b42318;
+      }
+      .error {
+        color: #b42318;
+        margin: 0.25rem 0 0;
+      }
+      #summary {
+        border: 2px solid #b42318;
+        padding: 1rem;
+        margin-bottom: 1.5rem;
+      }
+      #summary h2 {
+        margin: 0 0 0.5rem;
+        font-size: 1.125rem;
+      }
+      button {
+        font: inherit;
+        padding: 0.5rem 1rem;
+      }
+      :focus-visible {
+        outline: 2px solid #1d4ed8;
+        outline-offset: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Invite a teammate</h1>
+
+      <div id="summary" data-pilot="summary" tabindex="-1" hidden>
+        <h2 id="summary-title"></h2>
+        <ul id="summary-list"></ul>
+      </div>
+
+      <form id="form" novalidate>
+        <div class="field">
+          <label for="name">Full name</label>
+          <input id="name" type="text" data-pilot="field-name" required autocomplete="name" />
+          <p class="error" id="name-error" data-pilot="error-name" hidden></p>
+        </div>
+
+        <div class="field">
+          <label for="email">Work email</label>
+          <input id="email" type="text" data-pilot="field-email" required autocomplete="email" />
+          <p class="error" id="email-error" data-pilot="error-email" hidden></p>
+        </div>
+
+        <fieldset id="role" role="radiogroup" aria-required="true">
+          <legend>Role</legend>
+          <div class="option">
+            <input type="radio" name="role" id="role-viewer" value="Viewer" data-pilot="role-option" />
+            <label for="role-viewer">Viewer</label>
+          </div>
+          <div class="option">
+            <input type="radio" name="role" id="role-editor" value="Editor" data-pilot="role-option" />
+            <label for="role-editor">Editor</label>
+          </div>
+          <div class="option">
+            <input type="radio" name="role" id="role-admin" value="Admin" data-pilot="role-option" />
+            <label for="role-admin">Admin</label>
+          </div>
+          <p class="error" id="role-error" data-pilot="error-role" hidden></p>
+        </fieldset>
+
+        <div class="field option">
+          <input type="checkbox" id="confirm" data-pilot="field-confirm" required />
+          <label for="confirm">I confirm this person works at my company</label>
+          <p class="error" id="confirm-error" data-pilot="error-confirm" hidden></p>
+        </div>
+
+        <button type="submit" data-pilot="submit">Send invite</button>
+      </form>
+    </main>
+
+    <script>
+      const form = document.getElementById("form");
+      const summary = document.getElementById("summary");
+
+      // Each rule names the element that carries the error and the one a summary link focuses.
+      const rules = [
+        {
+          key: "name",
+          target: () => document.getElementById("name"),
+          check: () => (form.name.value.trim() ? "" : "Enter a full name"),
+        },
+        {
+          key: "email",
+          target: () => document.getElementById("email"),
+          check: () => {
+            const value = form.email.value.trim();
+            if (!value) return "Enter a work email";
+            return value.includes("@") ? "" : "Enter an email address with an @";
+          },
+        },
+        {
+          key: "role",
+          described: () => document.getElementById("role"),
+          target: () => document.getElementById("role-viewer"),
+          check: () => (form.role.value ? "" : "Choose a role"),
+        },
+        {
+          key: "confirm",
+          target: () => document.getElementById("confirm"),
+          check: () => (form.confirm.checked ? "" : "Confirm this person works at your company"),
+        },
+      ];
+
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        const problems = [];
+        for (const rule of rules) {
+          const message = rule.check();
+          const error = document.getElementById(`${rule.key}-error`);
+          const described = (rule.described ?? rule.target)();
+          error.textContent = message;
+          error.hidden = !message;
+          if (message) {
+            described.setAttribute("aria-invalid", "true");
+            described.setAttribute("aria-describedby", error.id);
+            problems.push({ rule, message });
+          } else {
+            described.removeAttribute("aria-invalid");
+            described.removeAttribute("aria-describedby");
+          }
+        }
+
+        if (problems.length === 0) {
+          const done = document.createElement("p");
+          done.dataset.pilot = "success";
+          done.tabIndex = -1;
+          done.textContent = `Invite sent to ${form.email.value.trim()}`;
+          summary.hidden = true;
+          form.replaceWith(done);
+          done.focus();
+          return;
+        }
+
+        document.getElementById("summary-title").textContent =
+          problems.length === 1 ? "There is 1 problem" : `There are ${problems.length} problems`;
+        document.getElementById("summary-list").replaceChildren(
+          ...problems.map(({ rule, message }) => {
+            const item = document.createElement("li");
+            const link = document.createElement("a");
+            link.href = `#${rule.target().id}`;
+            link.dataset.pilot = "summary-link";
+            link.textContent = message;
+            link.addEventListener("click", (click) => {
+              click.preventDefault();
+              rule.target().focus();
+            });
+            item.append(link);
+            return item;
+          }),
+        );
+        summary.hidden = false;
+        summary.focus();
+      });
+    </script>
+  </body>
+</html>

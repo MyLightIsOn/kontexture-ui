@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Documents</title>
+<style>
+  :root {
+    --bg: #f6f7f8;
+    --surface: #ffffff;
+    --text: #1c2329;
+    --muted: #56616b;
+    --line: #dde1e5;
+    --control-line: #7f8a94;
+    --accent: #0b5f6b;
+    --accent-soft: #e3f0f2;
+    --draft-bg: #eceef0;
+    --draft-text: #434c55;
+    --review-bg: #fdf0d2;
+    --review-text: #744b00;
+    --published-bg: #dff3e6;
+    --published-text: #17603a;
+    color-scheme: light;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  .page {
+    max-width: 64rem;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+
+  h1 {
+    margin: 0 0 1.5rem;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: 14rem minmax(0, 1fr);
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  .filters {
+    display: grid;
+    gap: 1.5rem;
+  }
+
+  .label, legend {
+    display: block;
+    margin: 0 0 0.375rem;
+    padding: 0;
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .field {
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0.5rem 0.75rem;
+    border: 1px solid var(--control-line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: inherit;
+    font: inherit;
+  }
+
+  .field::placeholder { color: var(--muted); opacity: 1; }
+
+  .option {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    min-height: 2.25rem;
+    cursor: pointer;
+  }
+
+  .option input {
+    width: 1.125rem;
+    height: 1.125rem;
+    margin: 0;
+    accent-color: var(--accent);
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .summary {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+    min-height: 2.25rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .count {
+    margin: 0;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .active {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 6px;
+    background: var(--accent-soft);
+    color: #084a54;
+    font-size: 0.875rem;
+    padding-left: 0.625rem;
+  }
+
+  .chip-remove {
+    display: inline-grid;
+    place-items: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .chip-remove:hover { background: #c9e2e6; }
+  .chip-remove svg { width: 0.75rem; height: 0.75rem; }
+
+  .clear {
+    min-height: 2rem;
+    padding: 0 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--accent);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .clear:hover { background: var(--accent-soft); }
+
+  .results {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+  }
+
+  .result {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem 6.5rem;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.875rem 1rem;
+  }
+
+  .result + .result { border-top: 1px solid var(--line); }
+
+  .title {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 500;
+    overflow-wrap: anywhere;
+  }
+
+  .type { color: var(--muted); font-size: 0.875rem; }
+
+  .status {
+    justify-self: start;
+    padding: 0.125rem 0.5rem;
+    border-radius: 4px;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .status-draft { background: var(--draft-bg); color: var(--draft-text); }
+  .status-in-review { background: var(--review-bg); color: var(--review-text); }
+  .status-published { background: var(--published-bg); color: var(--published-text); }
+
+  .empty {
+    margin: 0;
+    padding: 3rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 44rem) {
+    .page { padding: 1.5rem 1rem 3rem; }
+    .layout { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+    .filters { gap: 1rem; }
+    .options { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
+    .option { min-height: 2.75rem; }
+    .result { grid-template-columns: minmax(0, 1fr) auto; gap: 0.25rem 1rem; }
+    .title { grid-column: 1 / -1; }
+    .status { justify-self: end; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <h1>Documents</h1>
+  <div class="layout">
+    <form class="filters" id="filters" role="search" aria-label="Filter documents">
+      <div>
+        <label class="label" for="search">Search by title</label>
+        <input class="field" id="search" type="search" autocomplete="off" data-pilot="search">
+      </div>
+      <fieldset>
+        <legend>Status</legend>
+        <div class="options">
+          <label class="option"><input type="checkbox" name="status" value="Draft" autocomplete="off" data-pilot="status-option">Draft</label>
+          <label class="option"><input type="checkbox" name="status" value="In review" autocomplete="off" data-pilot="status-option">In review</label>
+          <label class="option"><input type="checkbox" name="status" value="Published" autocomplete="off" data-pilot="status-option">Published</label>
+        </div>
+      </fieldset>
+      <div>
+        <label class="label" for="type">Type</label>
+        <select class="field" id="type" autocomplete="off" data-pilot="type-select">
+          <option value="">All types</option>
+          <option>Report</option>
+          <option>Invoice</option>
+          <option>Contract</option>
+        </select>
+      </div>
+    </form>
+
+    <section aria-label="Results">
+      <div class="summary">
+        <p class="count" id="count" role="status" tabindex="-1" data-pilot="result-count"></p>
+        <div class="active" id="active" hidden>
+          <ul class="chips" id="chips" role="list" aria-label="Active filters"></ul>
+          <button class="clear" id="clear" type="button" data-pilot="clear-all">Clear all</button>
+        </div>
+      </div>
+      <ul class="results" id="results" role="list" aria-label="Documents"></ul>
+      <p class="empty" id="empty" hidden>No documents match these filters</p>
+    </section>
+  </div>
+</main>
+
+<script>
+  const documents = [
+    { title: "Annual report 2025", type: "Report", status: "Published" },
+    { title: "Vendor contract: Northwind", type: "Contract", status: "In review" },
+    { title: "Invoice 1042", type: "Invoice", status: "Published" },
+    { title: "Q3 revenue report", type: "Report", status: "Draft" },
+    { title: "Office lease renewal", type: "Contract", status: "Draft" },
+    { title: "Invoice 1043", type: "Invoice", status: "In review" },
+    { title: "Security audit report", type: "Report", status: "In review" },
+    { title: "Invoice 1044", type: "Invoice", status: "Draft" },
+    { title: "Consulting contract: Lumen", type: "Contract", status: "Published" },
+    { title: "Churn analysis report", type: "Report", status: "Published" },
+    { title: "Invoice 1045", type: "Invoice", status: "Published" },
+    { title: "Reseller contract: Peak", type: "Contract", status: "In review" }
+  ];
+
+  const byId = (id) => document.getElementById(id);
+  const form = byId("filters");
+  const search = byId("search");
+  const typeSelect = byId("type");
+  const statusBoxes = [...form.querySelectorAll('input[name="status"]')];
+  const count = byId("count");
+  const active = byId("active");
+  const chips = byId("chips");
+  const clear = byId("clear");
+  const results = byId("results");
+  const empty = byId("empty");
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    node.className = className;
+    if (text !== undefined) node.textContent = text;
+    return node;
+  }
+
+  function createChip(label, turnOff) {
+    const chip = element("li", "chip");
+    chip.dataset.pilot = "chip";
+    chip.append(element("span", "chip-label", label));
+
+    const remove = element("button", "chip-remove");
+    remove.type = "button";
+    remove.dataset.pilot = "chip-remove";
+    remove.setAttribute("aria-label", "Remove filter " + label);
+    remove.innerHTML = '<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"><path d="M2 2l8 8M10 2l-8 8"/></svg>';
+    remove.addEventListener("click", () => {
+      const index = [...chips.children].indexOf(chip);
+      turnOff();
+      render();
+      // Keep keyboard focus nearby, since the pressed button is gone.
+      const buttons = chips.querySelectorAll("button");
+      const next = buttons[Math.min(index, buttons.length - 1)];
+      (next || count).focus();
+    });
+    chip.append(remove);
+    return chip;
+  }
+
+  function createResult(doc) {
+    const item = element("li", "result");
+    item.dataset.pilot = "result";
+    const statusClass = "status-" + doc.status.toLowerCase().replace(" ", "-");
+    item.append(
+      element("h2", "title", doc.title),
+      element("span", "type", doc.type),
+      element("span", "status " + statusClass, doc.status)
+    );
+    return item;
+  }
+
+  function render() {
+    const query = search.value.trim().toLowerCase();
+    const type = typeSelect.value;
+    const checked = statusBoxes.filter((box) => box.checked);
+    const statuses = checked.map((box) => box.value);
+
+    const matches = documents.filter((doc) =>
+      doc.title.toLowerCase().includes(query) &&
+      (!statuses.length || statuses.includes(doc.status)) &&
+      (!type || doc.type === type)
+    );
+
+    const chipNodes = checked.map((box) =>
+      createChip("Status: " + box.value, () => { box.checked = false; })
+    );
+    if (type) {
+      chipNodes.push(createChip("Type: " + type, () => { typeSelect.value = ""; }));
+    }
+    chips.replaceChildren(...chipNodes);
+    active.hidden = chipNodes.length === 0;
+    clear.hidden = chipNodes.length === 0;
+
+    const countText = matches.length + (matches.length === 1 ? " document" : " documents");
+    if (count.textContent !== countText) count.textContent = countText;
+
+    results.replaceChildren(...matches.map(createResult));
+    results.hidden = matches.length === 0;
+    empty.hidden = matches.length > 0;
+  }
+
+  form.addEventListener("submit", (event) => event.preventDefault());
+  search.addEventListener("input", render);
+  typeSelect.addEventListener("change", render);
+  statusBoxes.forEach((box) => box.addEventListener("change", render));
+
+  clear.addEventListener("click", () => {
+    search.value = "";
+    typeSelect.value = "";
+    statusBoxes.forEach((box) => { box.checked = false; });
+    render();
+    search.focus();
+  });
+
+  render();
+</script>
+</body>
+</html>

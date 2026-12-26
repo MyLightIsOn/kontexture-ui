@@ -1,0 +1,271 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Invite a teammate</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    box-sizing: border-box;
+    max-width: 32rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-2x-small);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  .intro {
+    margin: 0 0 var(--sl-spacing-large);
+    color: var(--sl-color-neutral-600);
+  }
+
+  form {
+    display: grid;
+    gap: var(--sl-spacing-large);
+  }
+
+  [hidden],
+  :not(:defined) {
+    visibility: hidden;
+  }
+
+  .alert-title {
+    margin: 0;
+    font-size: var(--sl-font-size-medium);
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .alert-title:focus {
+    outline: none;
+  }
+
+  .alert-title:focus-visible {
+    outline: var(--sl-focus-ring);
+    outline-offset: var(--sl-focus-ring-offset);
+  }
+
+  #summary-list {
+    margin: var(--sl-spacing-x-small) 0 0;
+    padding-left: var(--sl-spacing-medium);
+  }
+
+  #summary-list li + li {
+    margin-top: var(--sl-spacing-2x-small);
+  }
+
+  #summary-list a {
+    color: var(--sl-color-danger-700);
+    border-radius: var(--sl-border-radius-small);
+  }
+
+  #summary-list a:focus-visible {
+    outline: var(--sl-focus-ring);
+    outline-offset: var(--sl-focus-ring-offset);
+  }
+
+  .field-error {
+    color: var(--sl-color-danger-700);
+    font-size: var(--sl-font-size-small);
+  }
+
+  sl-input.has-error::part(base),
+  sl-checkbox.has-error::part(control),
+  sl-radio-group.has-error sl-radio::part(control) {
+    border-color: var(--sl-color-danger-600);
+  }
+
+  sl-button {
+    justify-self: start;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite a teammate</h1>
+
+  <div id="form-view">
+    <p class="intro">All fields are required.</p>
+
+    <form id="invite-form" novalidate>
+      <div id="summary-wrap" hidden style="display: none">
+        <sl-alert variant="danger" open data-pilot="summary">
+          <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+          <h2 class="alert-title" id="summary-title" tabindex="-1"></h2>
+          <ul id="summary-list"></ul>
+        </sl-alert>
+      </div>
+
+      <sl-input
+        id="name"
+        name="name"
+        label="Full name"
+        autocomplete="off"
+        required
+        data-pilot="field-name"
+      ></sl-input>
+
+      <sl-input
+        id="email"
+        name="email"
+        type="email"
+        label="Work email"
+        autocomplete="off"
+        required
+        data-pilot="field-email"
+      ></sl-input>
+
+      <sl-radio-group id="role" name="role" label="Role" required>
+        <sl-radio value="viewer" data-pilot="role-option">Viewer</sl-radio>
+        <sl-radio value="editor" data-pilot="role-option">Editor</sl-radio>
+        <sl-radio value="admin" data-pilot="role-option">Admin</sl-radio>
+      </sl-radio-group>
+
+      <sl-checkbox id="confirm" name="confirm" required data-pilot="field-confirm">I confirm this person works at my company</sl-checkbox>
+
+      <sl-button type="submit" variant="primary" data-pilot="submit">Send invite</sl-button>
+    </form>
+  </div>
+
+  <div id="success-wrap" hidden style="display: none">
+    <sl-alert variant="success" open data-pilot="success">
+      <sl-icon slot="icon" name="check2-circle"></sl-icon>
+      <p class="alert-title" id="success-title" tabindex="-1"></p>
+    </sl-alert>
+  </div>
+</main>
+
+<script type="module">
+  const byId = (id) => document.getElementById(id);
+
+  const form = byId('invite-form');
+  const summaryWrap = byId('summary-wrap');
+  const summaryTitle = byId('summary-title');
+  const summaryList = byId('summary-list');
+
+  const textOf = (id) => (byId(id).value ?? '').trim();
+
+  // Each check returns a message, or an empty string when the field is valid.
+  const checks = {
+    name: () => (textOf('name') ? '' : "Enter your teammate's full name."),
+    email: () => {
+      const email = textOf('email');
+      if (!email) return 'Enter a work email.';
+      if (!email.includes('@')) return 'Work email must include an @, like name@company.com.';
+      return '';
+    },
+    role: () => (byId('role').value ? '' : 'Choose a role.'),
+    confirm: () =>
+      byId('confirm').checked ? '' : 'Confirm that this person works at your company.'
+  };
+
+  function setVisible(wrapper, visible) {
+    wrapper.hidden = !visible;
+    wrapper.style.display = visible ? '' : 'none';
+  }
+
+  function focusField(id) {
+    const field = byId(id);
+    let target = field;
+    if (id === 'role') {
+      const radios = [...field.querySelectorAll('sl-radio')];
+      target = radios.find((radio) => radio.checked) ?? radios[0];
+    }
+    target.focus({ preventScroll: true });
+    field.scrollIntoView({ block: 'center' });
+  }
+
+  // The message goes in the help-text slot, which Shoelace ties to the
+  // control as its accessible description.
+  function showFieldError(id, message) {
+    const field = byId(id);
+    let error = field.querySelector('.field-error');
+
+    if (message) {
+      if (!error) {
+        error = document.createElement('div');
+        error.className = 'field-error';
+        error.slot = 'help-text';
+        error.dataset.pilot = `error-${id}`;
+        field.append(error);
+      }
+      error.textContent = message;
+    } else {
+      error?.remove();
+    }
+
+    field.classList.toggle('has-error', Boolean(message));
+
+    // Shoelace does not expose aria-invalid, so set it on the inner control.
+    const control = field.shadowRoot?.querySelector('input:not([type="text"].radio-group__validation-input), [role="radiogroup"]');
+    const inner = id === 'role' ? field.shadowRoot?.querySelector('[role="radiogroup"]') : control;
+    if (message) inner?.setAttribute('aria-invalid', 'true');
+    else inner?.removeAttribute('aria-invalid');
+  }
+
+  function showSummary(problems) {
+    const count = problems.length;
+    summaryTitle.textContent =
+      count === 1 ? 'There is 1 problem' : `There are ${count} problems`;
+
+    summaryList.replaceChildren(
+      ...problems.map(({ id, message }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = `#${id}`;
+        link.textContent = message;
+        link.dataset.pilot = 'summary-link';
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          focusField(id);
+        });
+        item.append(link);
+        return item;
+      })
+    );
+
+    setVisible(summaryWrap, true);
+    summaryTitle.focus({ preventScroll: true });
+    summaryWrap.scrollIntoView({ block: 'nearest' });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const problems = [];
+    for (const [id, check] of Object.entries(checks)) {
+      const message = check();
+      showFieldError(id, message);
+      if (message) problems.push({ id, message });
+    }
+
+    if (problems.length) {
+      showSummary(problems);
+      return;
+    }
+
+    const email = textOf('email');
+    byId('form-view').remove();
+    byId('success-title').textContent = `Invite sent to ${email}`;
+    setVisible(byId('success-wrap'), true);
+    byId('success-title').focus();
+  });
+</script>
+</body>
+</html>
