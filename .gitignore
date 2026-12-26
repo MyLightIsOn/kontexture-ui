@@ -9,6 +9,7 @@ coverage/
 # Internal docs, kept local
 docs/brief.md
 docs/decisions/
+docs/superpowers/
 
 # Local tooling and OS files
 .superpowers/
