@@ -2,6 +2,12 @@ import { html, render } from "lit";
 import { defineElements } from "./elements";
 import reset from "./reset.css";
 
+const items = [
+  { value: "inspect", label: "Inspect" },
+  { value: "copy", label: "Copy" },
+  { value: "dismiss", label: "Dismiss" },
+];
+
 /** Both surfaces mount the same markup. Only the registry and the tokens differ. */
 export function mountOverlay(
   host: HTMLElement,
@@ -21,6 +27,13 @@ export function mountOverlay(
   render(
     html`<kx-panel heading="Spike panel">
       <p>Mounted inside a shadow root.</p>
+      <kx-menu
+        label="Actions"
+        .items=${items}
+        @kx-select=${(event: CustomEvent<{ value: string }>) => {
+          host.dataset.kxSelected = event.detail.value;
+        }}
+      ></kx-menu>
     </kx-panel>`,
     wrapper,
   );

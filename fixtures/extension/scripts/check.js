@@ -1,10 +1,11 @@
 import { launch } from "./browser.js";
 import * as hostile from "./checks/hostile.js";
 import * as leaks from "./checks/leaks.js";
+import * as menu from "./checks/menu.js";
 import * as mount from "./checks/mount.js";
 import * as sizing from "./checks/sizing.js";
 
-const checks = { mount, sizing, leaks, hostile };
+const checks = { mount, sizing, leaks, menu, hostile };
 const fixture = await launch({ headless: true });
 const { page, errors, close } = fixture;
 
