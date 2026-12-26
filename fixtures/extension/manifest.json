@@ -2,5 +2,11 @@
   "manifest_version": 3,
   "name": "Kontexture UI fixture",
   "version": "0.0.0",
-  "content_scripts": [{ "matches": ["http://127.0.0.1/*"], "js": ["content.js"] }]
+  "content_scripts": [
+    {
+      "matches": ["http://127.0.0.1/*"],
+      "js": ["content.js"],
+      "exclude_matches": ["http://127.0.0.1/plain", "http://127.0.0.1/bare"]
+    }
+  ]
 }

@@ -9,6 +9,23 @@ import { chromium } from "playwright";
 const extension = fileURLToPath(new URL("../dist", import.meta.url));
 const hostPage = new URL("../host/index.html", import.meta.url);
 
+const javascript = "text/javascript; charset=utf-8";
+const htmlType = "text/html; charset=utf-8";
+
+// Each route is the host page, changed for what a check needs to compare.
+const routes = {
+  "/": [htmlType, (html) => html],
+  // Without the hostile styles.
+  "/neutral": [htmlType, (html) => html.replace(/<style>[\s\S]*<\/style>/, "")],
+  // Loads the components as an ordinary script. The extension stays out.
+  "/plain": [
+    htmlType,
+    (html) => html.replace("</body>", '<script src="/plain.js"></script></body>'),
+  ],
+  // Neither the extension nor the script.
+  "/bare": [htmlType, (html) => html],
+};
+
 /** Serves the host page and opens it in Chromium with the built extension loaded. */
 export async function launch({ headless }) {
   // Without this Chromium starts anyway, and the only symptom is a timeout.
@@ -16,13 +33,18 @@ export async function launch({ headless }) {
     throw new Error("The extension is not built. Run `pnpm build` first.");
   }
   const server = createServer(async (request, response) => {
-    if (request.url !== "/") {
+    const route =
+      request.url === "/plain.js"
+        ? [javascript, (script) => script, new URL("../dist/plain.js", import.meta.url)]
+        : routes[request.url];
+    if (!route) {
       response.writeHead(404).end();
       return;
     }
+    const [type, change, file = hostPage] = route;
     try {
-      const body = await readFile(hostPage);
-      response.writeHead(200, { "content-type": "text/html; charset=utf-8" });
+      const body = change(await readFile(file, "utf8"));
+      response.writeHead(200, { "content-type": type });
       response.end(body);
     } catch (error) {
       console.error(error.message);
@@ -77,7 +99,8 @@ export async function launch({ headless }) {
       }
     });
     await page.goto(`http://127.0.0.1:${server.address().port}/`);
-    return { context, page, errors, close };
+    const origin = `http://127.0.0.1:${server.address().port}`;
+    return { context, page, errors, origin, close };
   } catch (error) {
     await close();
     throw error;

@@ -237,9 +237,15 @@ importers:
       '@kontexture/tokens':
         specifier: workspace:*
         version: link:../../packages/tokens
+      '@webcomponents/custom-elements':
+        specifier: 1.6.1
+        version: 1.6.1
       esbuild:
         specifier: 0.28.2
         version: 0.28.2
+      lit:
+        specifier: 3.3.3
+        version: 3.3.3
       playwright:
         specifier: 1.66.1
         version: 1.66.1
@@ -812,6 +818,9 @@ packages:
 
   '@vitest/spy@5.1.2':
     resolution: {integrity: sha512-PQl0/3+p9GaY71+MHywN6oyHfLhVDD5kcbm7oNRldA2F0ExMU3S8RQdnpteJ9gFAdK5P6KCgE6LqCpUgy57KzA==}
+
+  '@webcomponents/custom-elements@1.6.1':
+    resolution: {integrity: sha512-NuQUXlmBdE0hP200dqG0i5R7pQoQlmOYcCtQ9h3R4CHjfzdy1Ef2QZK1+iziyr1SNkS3x+sQ/srzhdWm60na1g==}
 
   acorn-jsx@5.3.2:
     resolution: {integrity: sha512-rq9s+JNhf0IChjtDXxllJ7g41oZk5SlXtp0LHwyA5cejwn7vKmKp4pPri6YEePv2PU65sAsegbXtIinmDFDXgQ==}
@@ -1963,6 +1972,8 @@ snapshots:
       vite: 8.4.5(@types/node@24.19.5)(esbuild@0.28.2)(tsx@4.23.16)(yaml@2.9.1)
 
   '@vitest/spy@5.1.2': {}
+
+  '@webcomponents/custom-elements@1.6.1': {}
 
   acorn-jsx@5.3.2(acorn@8.19.2):
     dependencies:
