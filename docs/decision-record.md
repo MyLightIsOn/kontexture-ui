@@ -241,6 +241,11 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 
 **Composition rule: compose at the component boundary, never across it.** A Field component owns its label, control and error message inside one shadow root, so every ARIA reference stays within a single root. Components that are labelled from outside, such as inputs and buttons, are form-associated custom elements. The [shadow-root spike](spikes/2026-12-26-shadow-root-spike.md) confirmed on Dec 26, 2026 that a native label targets one in an ordinary page, though the component must copy the label text to its inner input for it to have a name. In extension overlays there is no form association, so outside labels and native forms do not work there: overlays use components that own their labels, and pass values through properties and events. Light DOM stays as the fallback if a later case is found that the rule cannot cover.
 
+**Label forwarding accepted (Dec 26, 2026, #16).** A native label focuses a form-associated element and the element submits its value, but the label names the outer element, not the input inside its shadow root, so that input has no accessible name. The component copies the text from `internals.labels` to the input’s `aria-label`, and this counts as a native label working.
+
+- **Why.** The association itself is native and the gap is only the name, which the component can close in a few lines without giving up Shadow DOM or the composition rule. The alternative was reopening D18.
+- **Cost.** Every control labelled from outside must do this. The spike copies the text when the input first renders and when it takes focus, so a label changed in between is stale until the next focus. The authoring pattern (#21) and Field and Input (#26) need to carry it.
+
 ### Lit or vanilla
 
 - **Lit** is about 5 KB minified and compressed. It handles reactive properties, attribute reflection, batched updates and scoped styles, and its reactive controllers fit the controller plan. It is a dependency with its own model, decorators can cause configuration friction (static property declarations avoid them), and its server-rendering support still sits in experimental packages.

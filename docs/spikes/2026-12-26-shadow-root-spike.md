@@ -45,6 +45,10 @@ ordinary page script (native registry). Rerun everything with `pnpm fixture:chec
 - **A native label does not name the inner input, even natively.** The label focused it and the value
   submitted, but its accessible name was empty until the component copied the text from
   `internals.labels`. Every control labelled from outside needs this.
+- **Label forwarding counts as a pass** (accepted by the author on Dec 26, 2026). The association is
+  native and only the name is missing, which the component closes without giving up Shadow DOM or the
+  composition rule. The alternative was reopening D18. The reasoning and cost are in the decision
+  record under D18.
 - **Menu.** The native popover attribute puts the surface in the top layer, above the page's highest
   `z-index`.
 - **Keys reach the page.** Typing in an overlay field, and using the Menu's keys, fires the page's
