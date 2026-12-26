@@ -1,8 +1,9 @@
 import { launch } from "./browser.js";
 import * as hostile from "./checks/hostile.js";
 import * as mount from "./checks/mount.js";
+import * as sizing from "./checks/sizing.js";
 
-const checks = { mount, hostile };
+const checks = { mount, sizing, hostile };
 const fixture = await launch({ headless: true });
 const { page, errors, close } = fixture;
 

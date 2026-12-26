@@ -1,3 +1,12 @@
+/* Page rules cannot match in here, but inherited properties still arrive through the host. */
 .kx-root {
+  all: initial;
   display: block;
+  font-family: var(--kx-typography-body-font-family);
+  font-size: var(--kx-typography-body-font-size);
+  font-weight: var(--kx-typography-body-font-weight);
+  line-height: var(--kx-typography-body-line-height);
+  letter-spacing: normal;
+  text-transform: none;
+  color: var(--kx-color-text-primary);
 }
