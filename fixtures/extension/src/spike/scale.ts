@@ -7,6 +7,8 @@ export const scaleRem = (css: string): string =>
 /** The browser's font size setting, which `medium` follows whatever the page's root says. */
 export function measureUserFontSize(root: ShadowRoot): number {
   const probe = document.createElement("span");
+  // The page's font family is inherited, and a monospace one would give `medium` a different size.
+  probe.style.setProperty("font-family", "sans-serif", "important");
   probe.style.setProperty("font-size", "medium", "important");
   root.append(probe);
   const size = parseFloat(getComputedStyle(probe).fontSize);

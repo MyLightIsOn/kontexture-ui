@@ -19,7 +19,7 @@ ordinary page script (native registry). Rerun everything with `pnpm fixture:chec
 | --- | --- | --- | --- |
 | No style leaks either way | Pass, with a reset | Not run | `leaks.js` |
 | Tokens resolve, dark mode by attribute | Pass | Pass | `mount.js` |
-| Sizes hold on a 10px root | **Fail** with rem, pass with scaled pixels | **Fail** (rem) | `sizing.js` |
+| Sizes hold on a 10px root | **Fail** with rem, pass with scaled pixels | **Fail** (rem) | `sizing.js` (pins the rem failure on the plain page) |
 | Menu surface keeps its styles | Pass | Not run | `menu.js` |
 | Focus ring, order and return | Pass | Pass | `menu.js`, `field.js` |
 | axe reports through shadow roots | Pass | Pass | `axe.js` |
@@ -29,13 +29,15 @@ ordinary page script (native registry). Rerun everything with `pnpm fixture:chec
 ## What was learned
 
 - **Polyfill order.** It must be the first thing that loads apart from the code that records the
-  native value, because Lit binds `HTMLElement` when it is evaluated.
+  native value, because Lit binds `HTMLElement` when it is evaluated. This comes from how the two
+  libraries work; no check loads them in the other order.
 - **Leaks.** Page selectors cannot match inside the overlay's root, but inherited properties arrive
-  through the host. Without `all: initial` on a wrapper, the page's letter spacing (1.5px) and
-  uppercase text reached the components.
+  through the host. Without `all: initial` on a wrapper, the page's word spacing, text indent and
+  italics reach the components. Setting only the properties you expect is not enough.
 - **rem.** On the 10px page, 14px text rendered at 8.75px and 16px padding at 10px. The overlay now
   multiplies each token length by the computed size of `font-size: medium`, which follows the
-  browser's font setting and ignores the page. Checked at 12, 16 and 20px.
+  browser's font setting and ignores the page. The probe also sets its own font family: on a
+  monospace page `medium` was 13px, not 16px. Checked at 12, 16 and 20px.
 - **No form association under the polyfill.** `attachInternals` throws. A native label does not focus
   or name the input, and a native form gets no value. A Field that owns its label and a native input
   is unaffected. Accepted as the cost of the polyfill: overlays pass values through properties and

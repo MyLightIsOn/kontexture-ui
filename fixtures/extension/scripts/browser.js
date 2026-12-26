@@ -15,6 +15,8 @@ const htmlType = "text/html; charset=utf-8";
 // Each route is the host page, changed for what a check needs to compare.
 const routes = {
   "/": [htmlType, (html) => html],
+  // A monospace page: browsers have a separate, smaller default size for that family.
+  "/mono": [htmlType, (html) => html.replaceAll('"Comic Sans MS", cursive', "monospace")],
   // Without the hostile styles.
   "/neutral": [htmlType, (html) => html.replace(/<style>[\s\S]*<\/style>/, "")],
   // Loads the components as an ordinary script. The extension stays out.

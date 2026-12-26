@@ -21,6 +21,8 @@ export async function run({ context, page, origin }) {
     for (const [browserSize, expected] of overlay) {
       await setting(browserSize);
       assert.deepEqual(await sizes(await open(page, origin, "/")), expected, `/ at ${browserSize}`);
+      const mono = await sizes(await open(page, origin, "/mono"));
+      assert.deepEqual(mono, expected, `/mono at ${browserSize}`);
       // A web app keeps rem, so it follows the page. This is the failure on record.
       const plain = await sizes(await open(page, origin, "/plain"));
       assert.deepEqual(plain, ["8.75px", "10px"], `/plain at ${browserSize}`);
