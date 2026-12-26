@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite a teammate</title>
+<style>
+  :root {
+    --ink: #1d2530;
+    --muted: #566070;
+    --line: #7d8796;
+    --page: #f1f3f6;
+    --card: #ffffff;
+    --accent: #1f55c4;
+    --accent-dark: #17429b;
+    --error: #b3211b;
+    --error-bg: #fdf3f2;
+    --ok: #1b6e41;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding: 48px 16px;
+    background: var(--page);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid #d9dee6;
+    border-radius: 10px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.625rem; line-height: 1.25; }
+  .intro { margin: 0 0 24px; color: var(--muted); }
+
+  .summary {
+    margin: 0 0 24px;
+    padding: 16px;
+    border: 2px solid var(--error);
+    border-radius: 6px;
+    background: var(--error-bg);
+  }
+  .summary h2 { margin: 0 0 8px; font-size: 1.0625rem; line-height: 1.4; }
+  .summary ul { margin: 0; padding-left: 20px; }
+  .summary li { padding: 2px 0; }
+  .summary a { color: var(--error); font-weight: 600; text-underline-offset: 2px; }
+  .summary a:hover { text-decoration-thickness: 2px; }
+
+  .field { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+  .label { display: block; margin: 0 0 6px; padding: 0; font-weight: 600; }
+  .text-input {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: #fff;
+    color: inherit;
+    font: inherit;
+  }
+  .text-input[aria-invalid="true"] {
+    border-color: var(--error);
+    box-shadow: inset 0 0 0 1px var(--error);
+  }
+  .choice {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+  .choice input {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+  }
+  .invalid .choice input { outline: 2px solid var(--error); outline-offset: 1px; }
+  .invalid .choice input[type="radio"] { border-radius: 50%; }
+  .error { margin: 6px 0 0; color: var(--error); font-weight: 600; font-size: 0.9375rem; }
+
+  button {
+    min-height: 44px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 6px;
+    background: var(--accent);
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); }
+
+  .text-input:focus-visible,
+  .choice input:focus-visible,
+  .invalid .choice input:focus-visible,
+  button:focus-visible,
+  a:focus-visible,
+  .summary:focus,
+  .success:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .success {
+    padding: 4px 0 4px 16px;
+    border-left: 4px solid var(--ok);
+    font-size: 1.125rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+  .success p { margin: 0; }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    main { padding: 24px 20px; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite a teammate</h1>
+
+  <div id="form-view">
+    <p class="intro">All fields are required.</p>
+
+    <form id="invite-form" novalidate>
+      <div id="summary" class="summary" data-pilot="summary" role="group" aria-labelledby="summary-title" tabindex="-1" hidden>
+        <h2 id="summary-title"></h2>
+        <ul id="summary-list"></ul>
+      </div>
+
+      <div class="field" id="group-name">
+        <label class="label" for="name">Full name</label>
+        <input class="text-input" type="text" id="name" name="name" autocomplete="off" aria-required="true" data-pilot="field-name">
+        <p class="error" id="error-name" data-pilot="error-name" hidden></p>
+      </div>
+
+      <div class="field" id="group-email">
+        <label class="label" for="email">Work email</label>
+        <input class="text-input" type="text" inputmode="email" id="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-required="true" data-pilot="field-email">
+        <p class="error" id="error-email" data-pilot="error-email" hidden></p>
+      </div>
+
+      <fieldset class="field" id="group-role" role="radiogroup" aria-required="true">
+        <legend class="label">Role</legend>
+        <label class="choice"><input type="radio" id="role-viewer" name="role" value="Viewer" data-pilot="role-option"> <span>Viewer</span></label>
+        <label class="choice"><input type="radio" id="role-editor" name="role" value="Editor" data-pilot="role-option"> <span>Editor</span></label>
+        <label class="choice"><input type="radio" id="role-admin" name="role" value="Admin" data-pilot="role-option"> <span>Admin</span></label>
+        <p class="error" id="error-role" data-pilot="error-role" hidden></p>
+      </fieldset>
+
+      <div class="field" id="group-confirm">
+        <label class="choice"><input type="checkbox" id="confirm" name="confirm" aria-required="true" data-pilot="field-confirm"> <span>I confirm this person works at my company</span></label>
+        <p class="error" id="error-confirm" data-pilot="error-confirm" hidden></p>
+      </div>
+
+      <button type="submit" data-pilot="submit">Send invite</button>
+    </form>
+  </div>
+
+  <div id="success" class="success" data-pilot="success" role="status" tabindex="-1" hidden></div>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  function byId(id) { return document.getElementById(id); }
+
+  var form = byId("invite-form");
+  var summary = byId("summary");
+  var summaryTitle = byId("summary-title");
+  var summaryList = byId("summary-list");
+  var success = byId("success");
+  var nameInput = byId("name");
+  var emailInput = byId("email");
+  var confirmInput = byId("confirm");
+
+  // focus: control the summary link goes to. described: element that carries the error state.
+  var fields = [
+    {
+      key: "name", focus: nameInput, described: nameInput,
+      check: function () {
+        return nameInput.value.trim() ? "" : "Enter the person's full name";
+      }
+    },
+    {
+      key: "email", focus: emailInput, described: emailInput,
+      check: function () {
+        var value = emailInput.value.trim();
+        if (!value) return "Enter a work email";
+        return value.indexOf("@") === -1 ? "Enter a work email that includes an @" : "";
+      }
+    },
+    {
+      key: "role", focus: byId("role-viewer"), described: byId("group-role"),
+      check: function () {
+        return form.querySelector('input[name="role"]:checked') ? "" : "Select a role";
+      }
+    },
+    {
+      key: "confirm", focus: confirmInput, described: confirmInput,
+      check: function () {
+        return confirmInput.checked ? "" : "Confirm that this person works at your company";
+      }
+    }
+  ];
+
+  function showFieldError(field, message) {
+    var error = byId("error-" + field.key);
+    error.textContent = message;
+    error.hidden = !message;
+    byId("group-" + field.key).classList.toggle("invalid", !!message);
+    if (message) {
+      field.described.setAttribute("aria-invalid", "true");
+      field.described.setAttribute("aria-describedby", error.id);
+    } else {
+      field.described.removeAttribute("aria-invalid");
+      field.described.removeAttribute("aria-describedby");
+    }
+  }
+
+  function summaryEntry(field, message) {
+    var item = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = "#" + field.focus.id;
+    link.textContent = message;
+    link.setAttribute("data-pilot", "summary-link");
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      field.focus.focus({ preventScroll: true });
+      // Scroll the whole group so its label is visible too.
+      byId("group-" + field.key).scrollIntoView({ block: "center" });
+    });
+    item.appendChild(link);
+    return item;
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    summaryList.textContent = "";
+    var count = 0;
+
+    fields.forEach(function (field) {
+      var message = field.check();
+      showFieldError(field, message);
+      if (message) {
+        count += 1;
+        summaryList.appendChild(summaryEntry(field, message));
+      }
+    });
+
+    if (count) {
+      summaryTitle.textContent = count === 1
+        ? "There is 1 problem with this invite"
+        : "There are " + count + " problems with this invite";
+      summary.hidden = false;
+      summary.focus();
+      return;
+    }
+
+    var text = document.createElement("p");
+    text.textContent = "Invite sent to " + emailInput.value.trim();
+    byId("form-view").remove();
+    success.hidden = false;
+    success.appendChild(text);
+    success.focus();
+  });
+})();
+</script>
+</body>
+</html>

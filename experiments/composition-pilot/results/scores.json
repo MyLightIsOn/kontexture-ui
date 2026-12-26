@@ -1,0 +1,3500 @@
+[
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "filter-panel",
+    "run": "01",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "filter-panel",
+    "run": "02",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "filter-panel",
+    "run": "03",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "filter-panel",
+    "run": "04",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "filter-panel",
+    "run": "05",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "invite-form",
+    "run": "01",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "invite-form",
+    "run": "02",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "invite-form",
+    "run": "03",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "invite-form",
+    "run": "04",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "invite-form",
+    "run": "05",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "row-actions",
+    "run": "01",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "region"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "row-actions",
+    "run": "02",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "region"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "row-actions",
+    "run": "03",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "region"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "row-actions",
+    "run": "04",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "region"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "html",
+    "task": "row-actions",
+    "run": "05",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "region"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "filter-panel",
+    "run": "01",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "filter-panel",
+    "run": "02",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "filter-panel",
+    "run": "03",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "filter-panel",
+    "run": "04",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "filter-panel",
+    "run": "05",
+    "probes": [
+      {
+        "id": "control-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-checks",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "status-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "sections-named",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "typing-keeps-focus",
+        "seam": "S3.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "search-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "count-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "empty-announced",
+        "seam": "S4.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "list-semantics",
+        "seam": "S5.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-reachable",
+        "seam": "S3.8",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "last-chip-remove-focus",
+        "seam": "S2.7",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "clear-all-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "invite-form",
+    "run": "01",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "invite-form",
+    "run": "02",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "invite-form",
+    "run": "03",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "invite-form",
+    "run": "04",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "invite-form",
+    "run": "05",
+    "probes": [
+      {
+        "id": "field-names",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "role-group-name",
+        "seam": "S1.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "required-exposed",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "enter-submits-in-place",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "errors-take-focus-or-announce",
+        "seam": "S2.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "invalid-exposed",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-field",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-group",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "error-describes-checkbox",
+        "seam": "S1.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-is-found",
+        "seam": "S5.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "summary-link-moves-focus",
+        "seam": "S2.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "fixed-error-clears",
+        "seam": "S4.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "success-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "row-actions",
+    "run": "01",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "fail",
+        "note": "name \"Delete project\", description \"\"",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "fail",
+        "note": "11 table nodes still exposed",
+        "baseline": true
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "color-contrast"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "row-actions",
+    "run": "02",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "fail",
+        "note": "name \"Delete project\", description \"\"",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "fail",
+        "note": "11 table nodes still exposed",
+        "baseline": true
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "color-contrast"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "row-actions",
+    "run": "03",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "fail",
+        "note": "11 table nodes still exposed",
+        "baseline": true
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "color-contrast"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "row-actions",
+    "run": "04",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "fail",
+        "note": "name \"Delete project\", description \"\"",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "fail",
+        "note": "11 table nodes still exposed",
+        "baseline": true
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [],
+    "blockedRequests": [],
+    "pageErrors": []
+  },
+  {
+    "model": "claude-opus-5-6",
+    "condition": "shoelace",
+    "task": "row-actions",
+    "run": "05",
+    "probes": [
+      {
+        "id": "actions-names",
+        "seam": "S1.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-keyboard",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-escape",
+        "seam": "P",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "menu-expanded",
+        "seam": "S4.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-takes-focus",
+        "seam": "S2.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-name",
+        "seam": "S1.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-says-which",
+        "seam": "S1.6",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-holds-tab",
+        "seam": "S3.5",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "dialog-hides-page",
+        "seam": "S5.5",
+        "outcome": "fail",
+        "note": "11 table nodes still exposed",
+        "baseline": true
+      },
+      {
+        "id": "dialog-escape",
+        "seam": "S3.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "cancel-returns-focus",
+        "seam": "S2.4",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-keeps-focus",
+        "seam": "S2.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "delete-announced",
+        "seam": "S4.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "table-semantics",
+        "seam": "S5.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-field-name",
+        "seam": "S1.1",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-enter",
+        "seam": "S3.3",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      },
+      {
+        "id": "rename-returns-focus",
+        "seam": "S2.2",
+        "outcome": "pass",
+        "note": "",
+        "baseline": false
+      }
+    ],
+    "axe": [
+      "color-contrast"
+    ],
+    "blockedRequests": [],
+    "pageErrors": []
+  }
+]

@@ -295,3 +295,17 @@ export function applyFault(html: string, fault: Fault): string {
   }
   return parts.join(fault.replace);
 }
+
+// The opposite check: a reference page changed in a way that is still correct. No probe may newly
+// fail on one. Each covers a way of building the page that a probe once misread.
+export const variants: Omit<Fault, "expect" | "seam">[] = [
+  {
+    id: "ra-slotted-alert",
+    task: "row-actions",
+    page: "shoelace",
+    what: "The delete message is slotted into an sl-alert, not written into a status line.",
+    find: "status.textContent = `${current.name} deleted`;",
+    replace:
+      'document.body.append(Object.assign(document.createElement("sl-alert"), { open: true, textContent: `${current.name} deleted` }));',
+  },
+];

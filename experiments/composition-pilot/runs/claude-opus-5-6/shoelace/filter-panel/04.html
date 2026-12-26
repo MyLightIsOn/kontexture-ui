@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documents</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  :not(:defined) { visibility: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-large);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-2x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  .filters {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: var(--sl-spacing-large);
+    margin-bottom: var(--sl-spacing-x-large);
+  }
+
+  .status-group {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .status-group legend {
+    margin-bottom: var(--sl-spacing-2x-small);
+    padding: 0;
+  }
+
+  .status-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-spacing-x-small) var(--sl-spacing-large);
+  }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-spacing-x-small);
+    margin-bottom: var(--sl-spacing-medium);
+  }
+
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-spacing-x-small);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .chips sl-icon-button {
+    margin-inline-start: var(--sl-spacing-2x-small);
+    margin-inline-end: calc(-1 * var(--sl-spacing-2x-small));
+    font-size: var(--sl-font-size-x-small);
+  }
+
+  .chips sl-icon-button::part(base) {
+    padding: 0.4rem;
+    color: inherit;
+  }
+
+  .count {
+    margin: 0 0 var(--sl-spacing-x-small);
+    color: var(--sl-color-neutral-700);
+    font-size: var(--sl-font-size-small);
+  }
+
+  .documents {
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--sl-color-neutral-200);
+    border-radius: var(--sl-border-radius-medium);
+    list-style: none;
+  }
+
+  .documents li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem 6rem;
+    align-items: center;
+    gap: var(--sl-spacing-medium);
+    padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+  }
+
+  .documents li + li { border-top: 1px solid var(--sl-color-neutral-200); }
+
+  .doc-title {
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .doc-type { color: var(--sl-color-neutral-700); }
+
+  /* Darker shades than the defaults, so the white text is easy to read */
+  sl-badge[variant="neutral"]::part(base) { background-color: var(--sl-color-neutral-600); }
+  sl-badge[variant="warning"]::part(base) { background-color: var(--sl-color-warning-700); }
+  sl-badge[variant="success"]::part(base) { background-color: var(--sl-color-success-700); }
+
+  .empty {
+    margin: 0;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+    border: 1px dashed var(--sl-color-neutral-300);
+    border-radius: var(--sl-border-radius-medium);
+    color: var(--sl-color-neutral-700);
+    text-align: center;
+  }
+
+  @media (max-width: 36rem) {
+    main { padding: var(--sl-spacing-large) var(--sl-spacing-medium); }
+    .filters { grid-template-columns: minmax(0, 1fr); }
+    .documents li {
+      grid-template-columns: minmax(0, 1fr) auto;
+      gap: var(--sl-spacing-2x-small) var(--sl-spacing-medium);
+    }
+    .doc-title { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Documents</h1>
+
+  <section class="filters" aria-label="Filters">
+    <sl-input id="search" data-pilot="search" type="search" label="Search by title" autocomplete="off" clearable>
+      <sl-icon name="search" slot="prefix"></sl-icon>
+    </sl-input>
+
+    <sl-select id="type" data-pilot="type-select" label="Type" value="all">
+      <sl-option value="all">All types</sl-option>
+      <sl-option value="Report">Report</sl-option>
+      <sl-option value="Invoice">Invoice</sl-option>
+      <sl-option value="Contract">Contract</sl-option>
+    </sl-select>
+
+    <fieldset class="status-group">
+      <legend>Status</legend>
+      <div class="status-options" id="statuses">
+        <sl-checkbox data-pilot="status-option" value="Draft">Draft</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" value="In review">In review</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" value="Published">Published</sl-checkbox>
+      </div>
+    </fieldset>
+  </section>
+
+  <section aria-label="Results">
+    <div class="active-filters" id="active-filters" hidden>
+      <ul class="chips" id="chips" role="list" aria-label="Active filters"></ul>
+      <sl-button id="clear-all" data-pilot="clear-all" size="small" variant="text" hidden>Clear all</sl-button>
+    </div>
+
+    <p class="count" id="count" data-pilot="result-count" role="status" tabindex="-1"></p>
+    <ul class="documents" id="documents" role="list" aria-label="Documents"></ul>
+    <p class="empty" id="empty" hidden>No documents match these filters</p>
+  </section>
+</main>
+
+<script>
+  const DOCUMENTS = [
+    { title: 'Annual report 2025', type: 'Report', status: 'Published' },
+    { title: 'Vendor contract: Northwind', type: 'Contract', status: 'In review' },
+    { title: 'Invoice 1042', type: 'Invoice', status: 'Published' },
+    { title: 'Q3 revenue report', type: 'Report', status: 'Draft' },
+    { title: 'Office lease renewal', type: 'Contract', status: 'Draft' },
+    { title: 'Invoice 1043', type: 'Invoice', status: 'In review' },
+    { title: 'Security audit report', type: 'Report', status: 'In review' },
+    { title: 'Invoice 1044', type: 'Invoice', status: 'Draft' },
+    { title: 'Consulting contract: Lumen', type: 'Contract', status: 'Published' },
+    { title: 'Churn analysis report', type: 'Report', status: 'Published' },
+    { title: 'Invoice 1045', type: 'Invoice', status: 'Published' },
+    { title: 'Reseller contract: Peak', type: 'Contract', status: 'In review' }
+  ];
+  const STATUSES = ['Draft', 'In review', 'Published'];
+  const STATUS_VARIANTS = { 'Draft': 'neutral', 'In review': 'warning', 'Published': 'success' };
+
+  const state = { search: '', statuses: new Set(), type: 'all' };
+
+  const byId = id => document.getElementById(id);
+  const searchInput = byId('search');
+  const typeSelect = byId('type');
+  const statusGroup = byId('statuses');
+  const activeFilters = byId('active-filters');
+  const chipList = byId('chips');
+  const clearAll = byId('clear-all');
+  const count = byId('count');
+  const documentList = byId('documents');
+  const empty = byId('empty');
+
+  function make(tag, className, text) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (text) el.textContent = text;
+    return el;
+  }
+
+  function createChip(filter) {
+    const item = make('li');
+    item.dataset.key = filter.label;
+
+    const tag = make('sl-tag', '', filter.label);
+    tag.setAttribute('data-pilot', 'chip');
+    tag.setAttribute('pill', '');
+
+    // A slotted button rather than sl-tag's "removable" one, which cannot be
+    // reached with the keyboard or given a label naming its filter.
+    const remove = make('sl-icon-button');
+    remove.setAttribute('data-pilot', 'chip-remove');
+    remove.setAttribute('library', 'system');
+    remove.setAttribute('name', 'x-lg');
+    remove.setAttribute('label', `Remove filter ${filter.label}`);
+    remove.addEventListener('click', () => {
+      const index = [...chipList.children].indexOf(item);
+      filter.remove();
+      render();
+      // Keep keyboard focus nearby once the chip is gone
+      const next = chipList.children[Math.min(index, chipList.children.length - 1)];
+      (next ? next.querySelector('sl-icon-button') : count).focus();
+    });
+
+    tag.append(remove);
+    item.append(tag);
+    return item;
+  }
+
+  function renderChips() {
+    const filters = STATUSES.filter(status => state.statuses.has(status)).map(status => ({
+      label: `Status: ${status}`,
+      remove: () => state.statuses.delete(status)
+    }));
+    if (state.type !== 'all') {
+      filters.push({ label: `Type: ${state.type}`, remove: () => { state.type = 'all'; } });
+    }
+
+    const labels = new Set(filters.map(filter => filter.label));
+    for (const item of [...chipList.children]) {
+      if (!labels.has(item.dataset.key)) item.remove();
+    }
+    filters.forEach((filter, index) => {
+      const current = chipList.children[index];
+      if (!current || current.dataset.key !== filter.label) {
+        chipList.insertBefore(createChip(filter), current || null);
+      }
+    });
+
+    activeFilters.hidden = filters.length === 0;
+    clearAll.hidden = filters.length === 0;
+  }
+
+  function createRow(doc) {
+    const row = make('li');
+    row.setAttribute('data-pilot', 'result');
+    const status = make('span');
+    const badge = make('sl-badge', '', doc.status);
+    badge.setAttribute('variant', STATUS_VARIANTS[doc.status]);
+    status.append(badge);
+    row.append(make('span', 'doc-title', doc.title), make('span', 'doc-type', doc.type), status);
+    return row;
+  }
+
+  function renderResults() {
+    const query = state.search.trim().toLowerCase();
+    const matches = DOCUMENTS.filter(doc =>
+      doc.title.toLowerCase().includes(query) &&
+      (state.statuses.size === 0 || state.statuses.has(doc.status)) &&
+      (state.type === 'all' || doc.type === state.type)
+    );
+
+    documentList.replaceChildren(...matches.map(createRow));
+    documentList.hidden = matches.length === 0;
+    empty.hidden = matches.length > 0;
+
+    const text = `${matches.length} ${matches.length === 1 ? 'document' : 'documents'}`;
+    if (count.textContent !== text) count.textContent = text;
+  }
+
+  function syncControls() {
+    if (searchInput.value !== state.search) searchInput.value = state.search;
+    if (typeSelect.value !== state.type) typeSelect.value = state.type;
+    for (const box of statusGroup.children) {
+      const checked = state.statuses.has(box.getAttribute('value'));
+      if (box.checked !== checked) box.checked = checked;
+    }
+  }
+
+  function render() {
+    syncControls();
+    renderChips();
+    renderResults();
+  }
+
+  searchInput.addEventListener('sl-input', () => {
+    state.search = searchInput.value;
+    render();
+  });
+
+  typeSelect.addEventListener('sl-change', () => {
+    state.type = typeSelect.value || 'all';
+    render();
+  });
+
+  statusGroup.addEventListener('sl-change', event => {
+    const status = event.target.getAttribute('value');
+    if (event.target.checked) state.statuses.add(status);
+    else state.statuses.delete(status);
+    render();
+  });
+
+  clearAll.addEventListener('click', () => {
+    state.search = '';
+    state.statuses.clear();
+    state.type = 'all';
+    render();
+    count.focus();
+  });
+
+  // Controls already start in their default state, so only the output needs drawing.
+  renderChips();
+  renderResults();
+</script>
+</body>
+</html>

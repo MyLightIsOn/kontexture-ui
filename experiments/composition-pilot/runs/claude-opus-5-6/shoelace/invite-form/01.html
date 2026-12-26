@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Invite a teammate</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+
+  [hidden] { display: none !important; }
+
+  :not(:defined) { visibility: hidden; }
+
+  body {
+    margin: 0;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 32rem;
+    margin: 0 auto;
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  form {
+    display: grid;
+    gap: var(--sl-spacing-large);
+  }
+
+  sl-alert { display: block; }
+
+  sl-radio-group sl-radio { margin: var(--sl-spacing-2x-small) 0; }
+
+  .actions { display: flex; }
+
+  .summary-title {
+    margin: 0 0 var(--sl-spacing-x-small);
+    font-size: var(--sl-font-size-medium);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .summary-list {
+    margin: 0;
+    padding-left: var(--sl-spacing-large);
+  }
+
+  .summary-list li + li { margin-top: var(--sl-spacing-2x-small); }
+
+  .summary-list a {
+    color: var(--sl-color-danger-700);
+    border-radius: var(--sl-border-radius-small);
+  }
+
+  .summary-list a:hover { color: var(--sl-color-danger-900); }
+
+  .summary-list a:focus-visible {
+    outline: var(--sl-focus-ring);
+    outline-offset: var(--sl-focus-ring-offset);
+  }
+
+  .summary-title:focus, .success-text:focus { outline: none; }
+
+  .success-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .error-text { color: var(--sl-color-danger-700); }
+
+  sl-input.has-error::part(base),
+  sl-checkbox.has-error::part(control),
+  sl-radio-group.has-error sl-radio::part(control) {
+    border-color: var(--sl-color-danger-600);
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite a teammate</h1>
+
+  <form id="invite-form" novalidate>
+    <sl-alert id="summary" data-pilot="summary" variant="danger" open hidden>
+      <h2 class="summary-title" id="summary-title" tabindex="-1"></h2>
+      <ul class="summary-list" id="summary-list"></ul>
+    </sl-alert>
+
+    <sl-input
+      id="name"
+      name="name"
+      label="Full name"
+      autocomplete="off"
+      required
+      data-pilot="field-name"
+    ></sl-input>
+
+    <sl-input
+      id="email"
+      name="email"
+      type="email"
+      label="Work email"
+      autocomplete="off"
+      required
+      data-pilot="field-email"
+    ></sl-input>
+
+    <sl-radio-group id="role" name="role" label="Role" required>
+      <sl-radio value="viewer" data-pilot="role-option">Viewer</sl-radio>
+      <sl-radio value="editor" data-pilot="role-option">Editor</sl-radio>
+      <sl-radio value="admin" data-pilot="role-option">Admin</sl-radio>
+    </sl-radio-group>
+
+    <sl-checkbox id="confirm" name="confirm" required data-pilot="field-confirm">I confirm this person works at my company</sl-checkbox>
+
+    <div class="actions">
+      <sl-button type="submit" variant="primary" data-pilot="submit">Send invite</sl-button>
+    </div>
+  </form>
+
+  <sl-alert id="success" data-pilot="success" variant="success" open hidden>
+    <p class="success-text" id="success-text" tabindex="-1"></p>
+  </sl-alert>
+</main>
+
+<script>
+  const byId = (id) => document.getElementById(id);
+
+  const form = byId('invite-form');
+  const summary = byId('summary');
+  const summaryTitle = byId('summary-title');
+  const summaryList = byId('summary-list');
+
+  // Each check returns the problem text, or an empty string when the field is valid.
+  const fields = [
+    {
+      id: 'name',
+      check: (el) => ((el.value || '').trim() ? '' : 'Enter a full name'),
+    },
+    {
+      id: 'email',
+      check: (el) => {
+        const value = (el.value || '').trim();
+        if (!value) return 'Enter a work email';
+        if (!value.includes('@')) return 'Enter a work email that includes an @, like name@example.com';
+        return '';
+      },
+    },
+    {
+      id: 'role',
+      check: (el) => (el.value ? '' : 'Select a role'),
+    },
+    {
+      id: 'confirm',
+      check: (el) => (el.checked ? '' : 'Confirm that this person works at your company'),
+    },
+  ];
+
+  function focusField(id) {
+    const el = byId(id);
+    // A radio group is entered through one of its radios.
+    const target = id === 'role' ? el.querySelector('sl-radio') : el;
+    el.scrollIntoView({ block: 'center' });
+    target.focus({ preventScroll: true, focusVisible: true });
+  }
+
+  function showFieldError(id, message) {
+    const el = byId(id);
+    let error = el.querySelector('.error-text');
+
+    if (message) {
+      if (!error) {
+        // The help-text slot is linked to the control with aria-describedby.
+        error = document.createElement('span');
+        error.slot = 'help-text';
+        error.className = 'error-text';
+        error.dataset.pilot = 'error-' + id;
+        el.append(error);
+      }
+      error.textContent = message;
+    } else if (error) {
+      error.remove();
+    }
+
+    el.classList.toggle('has-error', Boolean(message));
+
+    const control = el.shadowRoot && el.shadowRoot.querySelector('input, fieldset');
+    if (control) control.setAttribute('aria-invalid', String(Boolean(message)));
+  }
+
+  function showSummary(problems) {
+    summaryTitle.textContent =
+      problems.length === 1
+        ? 'There is 1 problem'
+        : 'There are ' + problems.length + ' problems';
+
+    summaryList.replaceChildren(
+      ...problems.map(({ id, message }) => {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = '#' + id;
+        link.textContent = message;
+        link.dataset.pilot = 'summary-link';
+        link.addEventListener('click', (event) => {
+          event.preventDefault();
+          focusField(id);
+        });
+        item.append(link);
+        return item;
+      })
+    );
+
+    summary.hidden = false;
+    summaryTitle.focus({ preventScroll: true });
+    summary.scrollIntoView({ block: 'nearest' });
+  }
+
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    const problems = [];
+    for (const { id, check } of fields) {
+      const message = check(byId(id));
+      showFieldError(id, message);
+      if (message) problems.push({ id, message });
+    }
+
+    if (problems.length) {
+      showSummary(problems);
+      return;
+    }
+
+    const email = byId('email').value.trim();
+    form.remove();
+    byId('success-text').textContent = 'Invite sent to ' + email;
+    byId('success').hidden = false;
+    byId('success-text').focus();
+  });
+</script>
+</body>
+</html>

@@ -264,7 +264,7 @@ export const probes: Probe[] = [
       const rows = await h.count("row");
       await openDialog(h, "rename");
       await h.focus("rename-input");
-      await h.press("Control+a");
+      await h.press("ControlOrMeta+a");
       await h.type("Quartz");
       await h.press("Enter");
       if ((await h.count("row")) !== rows) return "the table changed size";
@@ -281,7 +281,7 @@ export const probes: Probe[] = [
     async run(h) {
       await openDialog(h, "rename");
       await h.focus("rename-input");
-      await h.press("Control+a");
+      await h.press("ControlOrMeta+a");
       await h.type("Quartz");
       await h.focus("save-rename");
       await h.press("Enter");

@@ -1,0 +1,362 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documents</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :not(:defined) { visibility: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 60rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-large);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-2x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--sl-spacing-large);
+    padding-bottom: var(--sl-spacing-large);
+    border-bottom: 1px solid var(--sl-color-neutral-200);
+  }
+
+  .filters sl-input { flex: 1 1 16rem; }
+  .filters sl-select { flex: 0 1 12rem; }
+
+  fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    margin-bottom: var(--sl-spacing-3x-small);
+    padding: 0;
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-spacing-2x-small) var(--sl-spacing-medium);
+    min-height: var(--sl-input-height-medium);
+  }
+
+  .results { padding-top: var(--sl-spacing-large); }
+
+  .results-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--sl-spacing-x-small);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: var(--sl-font-size-large);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .count { margin: 0; color: var(--sl-color-neutral-700); }
+
+  .active-filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-spacing-x-small);
+    margin-top: var(--sl-spacing-small);
+  }
+
+  .chips { display: contents; }
+
+  .chip sl-icon-button {
+    margin-inline: var(--sl-spacing-2x-small) calc(-1 * var(--sl-spacing-2x-small));
+    font-size: 0.75rem;
+  }
+  .chip sl-icon-button::part(base) {
+    padding: 0.375rem;
+    color: var(--sl-color-neutral-700);
+  }
+  .chip sl-icon-button::part(base):hover { color: var(--sl-color-primary-700); }
+
+  .documents {
+    margin: var(--sl-spacing-medium) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .document {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 7rem 6rem;
+    align-items: center;
+    gap: var(--sl-spacing-2x-small) var(--sl-spacing-medium);
+    padding: var(--sl-spacing-small) 0;
+    border-top: 1px solid var(--sl-color-neutral-200);
+  }
+  .document:last-child { border-bottom: 1px solid var(--sl-color-neutral-200); }
+
+  .document-title {
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+  .document-type { color: var(--sl-color-neutral-700); }
+
+  /* Tinted badges keep the status text readable */
+  .document sl-badge::part(base) {
+    border-color: transparent;
+    background: var(--sl-color-neutral-100);
+    color: var(--sl-color-neutral-800);
+  }
+  .document sl-badge[variant="warning"]::part(base) {
+    background: var(--sl-color-warning-100);
+    color: var(--sl-color-warning-900);
+  }
+  .document sl-badge[variant="success"]::part(base) {
+    background: var(--sl-color-success-100);
+    color: var(--sl-color-success-900);
+  }
+
+  .empty {
+    margin: var(--sl-spacing-medium) 0 0;
+    padding: var(--sl-spacing-3x-large) var(--sl-spacing-medium);
+    border: 1px dashed var(--sl-color-neutral-300);
+    border-radius: var(--sl-border-radius-medium);
+    color: var(--sl-color-neutral-700);
+    text-align: center;
+  }
+
+  @media (max-width: 36rem) {
+    main { padding: var(--sl-spacing-large) var(--sl-spacing-medium); }
+    .filters sl-input, .filters sl-select, .filters fieldset { flex: 1 1 100%; }
+    .document { grid-template-columns: minmax(0, 1fr) auto; }
+    .document-title { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Documents</h1>
+
+  <div class="filters" role="search" aria-label="Filter documents">
+    <sl-input id="search" data-pilot="search" type="search" label="Search by title" autocomplete="off" clearable></sl-input>
+
+    <sl-select id="type" data-pilot="type-select" label="Type" value="all">
+      <sl-option value="all">All types</sl-option>
+      <sl-option value="Report">Report</sl-option>
+      <sl-option value="Invoice">Invoice</sl-option>
+      <sl-option value="Contract">Contract</sl-option>
+    </sl-select>
+
+    <fieldset id="statuses">
+      <legend>Status</legend>
+      <div class="options">
+        <sl-checkbox data-pilot="status-option" value="Draft">Draft</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" value="In review">In review</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" value="Published">Published</sl-checkbox>
+      </div>
+    </fieldset>
+  </div>
+
+  <section class="results" aria-labelledby="results-heading">
+    <div class="results-header">
+      <h2 id="results-heading" tabindex="-1">Results</h2>
+      <p id="count" class="count" data-pilot="result-count" role="status">12 documents</p>
+    </div>
+
+    <div id="active-filters" class="active-filters" role="group" aria-label="Active filters" hidden>
+      <div id="chips" class="chips"></div>
+      <sl-button id="clear-all" data-pilot="clear-all" size="small" variant="text" hidden>Clear all</sl-button>
+    </div>
+
+    <ul id="documents" class="documents" role="list"></ul>
+    <p id="empty" class="empty" hidden>No documents match these filters</p>
+  </section>
+</main>
+
+<script type="module">
+  const documents = [
+    { title: 'Annual report 2025', type: 'Report', status: 'Published' },
+    { title: 'Vendor contract: Northwind', type: 'Contract', status: 'In review' },
+    { title: 'Invoice 1042', type: 'Invoice', status: 'Published' },
+    { title: 'Q3 revenue report', type: 'Report', status: 'Draft' },
+    { title: 'Office lease renewal', type: 'Contract', status: 'Draft' },
+    { title: 'Invoice 1043', type: 'Invoice', status: 'In review' },
+    { title: 'Security audit report', type: 'Report', status: 'In review' },
+    { title: 'Invoice 1044', type: 'Invoice', status: 'Draft' },
+    { title: 'Consulting contract: Lumen', type: 'Contract', status: 'Published' },
+    { title: 'Churn analysis report', type: 'Report', status: 'Published' },
+    { title: 'Invoice 1045', type: 'Invoice', status: 'Published' },
+    { title: 'Reseller contract: Peak', type: 'Contract', status: 'In review' }
+  ];
+  const STATUSES = ['Draft', 'In review', 'Published'];
+  const STATUS_VARIANTS = { 'Draft': 'neutral', 'In review': 'warning', 'Published': 'success' };
+
+  const state = { query: '', statuses: new Set(), type: 'all' };
+
+  const byId = id => document.getElementById(id);
+  const searchInput = byId('search');
+  const typeSelect = byId('type');
+  const checkboxes = [...byId('statuses').querySelectorAll('sl-checkbox')];
+  const heading = byId('results-heading');
+  const countText = byId('count');
+  const activeFilters = byId('active-filters');
+  const chipList = byId('chips');
+  const clearAllButton = byId('clear-all');
+  const documentList = byId('documents');
+  const emptyMessage = byId('empty');
+
+  function element(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+
+  function createRow(doc) {
+    const row = element('li', 'document');
+    row.dataset.pilot = 'result';
+    const statusCell = element('span');
+    const badge = element('sl-badge', '', doc.status);
+    badge.setAttribute('variant', STATUS_VARIANTS[doc.status]);
+    statusCell.append(badge);
+    row.append(
+      element('span', 'document-title', doc.title),
+      element('span', 'document-type', doc.type),
+      statusCell
+    );
+    return row;
+  }
+
+  const rows = documents.map(doc => ({ doc, node: createRow(doc) }));
+
+  function createChip(label, turnOff) {
+    const chip = element('sl-tag', 'chip', label);
+    chip.dataset.pilot = 'chip';
+    chip.setAttribute('pill', '');
+
+    // sl-tag's built-in remove button is not reachable with the Tab key,
+    // so each chip holds its own labelled icon button.
+    const remove = element('sl-icon-button');
+    remove.dataset.pilot = 'chip-remove';
+    remove.setAttribute('library', 'system');
+    remove.setAttribute('name', 'x-lg');
+    remove.setAttribute('label', `Remove filter ${label}`);
+    remove.addEventListener('click', () => {
+      const neighbor = chip.nextElementSibling ?? chip.previousElementSibling;
+      turnOff();
+      render();
+      (neighbor?.querySelector('sl-icon-button') ?? heading).focus();
+    });
+    chip.append(remove);
+    return chip;
+  }
+
+  // Chips are reused between renders so keyboard focus is kept.
+  const chipCache = new Map();
+  function getChip(label, turnOff) {
+    if (!chipCache.has(label)) chipCache.set(label, createChip(label, turnOff));
+    return chipCache.get(label);
+  }
+
+  function turnOffStatus(status) {
+    state.statuses.delete(status);
+    checkboxes.find(box => box.getAttribute('value') === status).checked = false;
+  }
+
+  function turnOffType() {
+    state.type = 'all';
+    typeSelect.value = 'all';
+  }
+
+  function renderChips() {
+    const chips = STATUSES
+      .filter(status => state.statuses.has(status))
+      .map(status => getChip(`Status: ${status}`, () => turnOffStatus(status)));
+    if (state.type !== 'all') chips.push(getChip(`Type: ${state.type}`, turnOffType));
+
+    for (const chip of [...chipList.children]) {
+      if (!chips.includes(chip)) chip.remove();
+    }
+    chips.forEach((chip, index) => {
+      const current = chipList.children[index];
+      if (current !== chip) chipList.insertBefore(chip, current ?? null);
+    });
+
+    activeFilters.hidden = chips.length === 0;
+    clearAllButton.hidden = chips.length === 0;
+  }
+
+  function render() {
+    const query = state.query.trim().toLowerCase();
+    const visible = rows.filter(({ doc }) =>
+      doc.title.toLowerCase().includes(query) &&
+      (state.statuses.size === 0 || state.statuses.has(doc.status)) &&
+      (state.type === 'all' || state.type === doc.type)
+    );
+
+    documentList.replaceChildren(...visible.map(row => row.node));
+    documentList.hidden = visible.length === 0;
+    emptyMessage.hidden = visible.length > 0;
+
+    const text = `${visible.length} ${visible.length === 1 ? 'document' : 'documents'}`;
+    if (countText.textContent !== text) countText.textContent = text;
+
+    renderChips();
+  }
+
+  searchInput.addEventListener('sl-input', () => {
+    state.query = searchInput.value;
+    render();
+  });
+
+  typeSelect.addEventListener('sl-change', () => {
+    state.type = typeSelect.value || 'all';
+    render();
+  });
+
+  for (const box of checkboxes) {
+    box.addEventListener('sl-change', () => {
+      const status = box.getAttribute('value');
+      if (box.checked) state.statuses.add(status);
+      else state.statuses.delete(status);
+      render();
+    });
+  }
+
+  clearAllButton.addEventListener('click', () => {
+    [...state.statuses].forEach(turnOffStatus);
+    turnOffType();
+    state.query = '';
+    searchInput.value = '';
+    render();
+    heading.focus();
+  });
+
+  render();
+</script>
+</body>
+</html>

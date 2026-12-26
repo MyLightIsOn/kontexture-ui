@@ -14,8 +14,8 @@ Kontexture.
 
 ## Status
 
-Set up, not run. The tasks, the probes, the reference pages and the seeded faults exist and are
-checked. No model output has been generated or scored.
+Run once, with `claude-opus-5-6` and 5 pages for each task and condition. See the
+[findings](../../docs/experiments/composition-pilot-findings.md).
 
 ## Design
 
@@ -147,8 +147,7 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 It saves each reply unedited as `runs/<model>/<condition>/<task>/<run>.html`, with a `.json` beside
 it that holds the prompt, the model that answered, the effort level and the token counts. Pages that
 exist are skipped, so the command can be run again after a failure. It sets no fallback model, so a
-refused request is recorded and not answered by a different model. It has not been run against the
-live API yet.
+refused request is recorded and not answered by a different model.
 
 `pnpm score` reads whatever is in `runs/`. Pages from another provider or another tool can be put in
 the same folder layout by hand and will be scored the same way.

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projects</title>
+<style>
+  :root {
+    --text: #1c2330;
+    --muted: #586174;
+    --line: #dfe3ea;
+    --control: #7d8698;
+    --bg: #f5f6f8;
+    --surface: #fff;
+    --hover: #eceff4;
+    --accent: #2453c9;
+    --accent-dark: #1b41a3;
+    --danger: #b3261e;
+    --danger-dark: #8f1c16;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 1rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  main { max-width: 56rem; margin: 0 auto; padding: 2.5rem 1rem; }
+  h1 { margin: 0; font-size: 1.75rem; line-height: 1.2; }
+  h1:focus { outline: none; }
+  h2 { margin: 0 0 .5rem; font-size: 1.2rem; line-height: 1.3; overflow-wrap: anywhere; }
+  .message { min-height: 1.5rem; margin: .5rem 0 1rem; color: var(--muted); overflow-wrap: anywhere; }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+  }
+  table { width: 100%; border-collapse: collapse; text-align: left; }
+  th, td { padding: .625rem 1rem; border-bottom: 1px solid var(--line); }
+  tbody tr:last-child > * { border-bottom: 0; }
+  thead th { font-size: .875rem; font-weight: 600; color: var(--muted); }
+  tbody th { font-weight: 600; min-width: 7rem; overflow-wrap: anywhere; }
+  .actions-col { width: 1%; text-align: right; }
+  .empty { padding: 2rem 1rem; text-align: center; color: var(--muted); }
+
+  .status { display: inline-flex; align-items: center; gap: .5rem; }
+  .status::before {
+    content: "";
+    width: .5rem; height: .5rem;
+    border-radius: 50%;
+    background: #6b7485;
+  }
+  .status.active::before { background: #1f8a4c; }
+  .status.paused::before { background: #c77700; }
+
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+  .icon-button {
+    display: inline-grid;
+    place-items: center;
+    width: 2.5rem; height: 2.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+  }
+  .icon-button:hover, .icon-button[aria-expanded="true"] { background: var(--hover); }
+
+  .menu {
+    position: fixed;
+    z-index: 10;
+    min-width: 10rem;
+    padding: .25rem;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgb(28 35 48 / .16);
+  }
+  .menu button {
+    display: block;
+    width: 100%;
+    padding: .5rem .75rem;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    text-align: left;
+  }
+  .menu button:hover, .menu button:focus { background: var(--hover); }
+  .menu button:focus-visible { outline-offset: -2px; }
+  .menu .danger-item { color: var(--danger); }
+
+  dialog {
+    width: min(26rem, calc(100vw - 2rem));
+    padding: 1.5rem;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 16px 48px rgb(28 35 48 / .25);
+  }
+  dialog::backdrop { background: rgb(28 35 48 / .5); }
+  dialog p { margin: 0; }
+  label { display: block; margin: 1rem 0 .25rem; font-weight: 600; }
+  input {
+    width: 100%;
+    padding: .5rem .75rem;
+    border: 1px solid var(--control);
+    border-radius: 6px;
+    background: var(--surface);
+  }
+  input[aria-invalid="true"] { border-color: var(--danger); }
+  .error { margin-top: .25rem; color: var(--danger); }
+  .buttons { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .75rem; margin-top: 1.5rem; }
+  .button {
+    min-height: 2.5rem;
+    padding: .375rem 1rem;
+    border: 1px solid var(--control);
+    border-radius: 6px;
+    background: var(--surface);
+    font-weight: 600;
+  }
+  .button:hover { background: var(--hover); }
+  .button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .button.primary:hover { background: var(--accent-dark); }
+  .button.danger { background: var(--danger); border-color: var(--danger); color: #fff; }
+  .button.danger:hover { background: var(--danger-dark); }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="page-title" tabindex="-1">Projects</h1>
+  <p class="message" id="message" role="status"></p>
+  <div class="table-wrap">
+    <table aria-labelledby="page-title">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="actions-col">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+</main>
+
+<div class="menu" id="menu" role="menu" hidden>
+  <button type="button" role="menuitem" tabindex="-1" id="menu-rename" data-pilot="menu-rename">Rename</button>
+  <button type="button" role="menuitem" tabindex="-1" id="menu-delete" class="danger-item" data-pilot="menu-delete">Delete</button>
+</div>
+
+<dialog id="delete-dialog" role="alertdialog" aria-labelledby="delete-title" aria-describedby="delete-text" data-pilot="delete-dialog">
+  <h2 id="delete-title"></h2>
+  <p id="delete-text">The project will be removed from the table. You can’t undo this.</p>
+  <div class="buttons">
+    <button type="button" class="button" id="cancel-delete" data-pilot="cancel-delete" autofocus>Cancel</button>
+    <button type="button" class="button danger" id="confirm-delete" data-pilot="confirm-delete">Delete</button>
+  </div>
+</dialog>
+
+<dialog id="rename-dialog" aria-labelledby="rename-title" data-pilot="rename-dialog">
+  <form id="rename-form" novalidate>
+    <h2 id="rename-title">Rename project</h2>
+    <label for="rename-input">Project name</label>
+    <input type="text" id="rename-input" autocomplete="off" required aria-describedby="rename-error" data-pilot="rename-input" autofocus>
+    <p class="error" id="rename-error" role="alert"></p>
+    <div class="buttons">
+      <button type="button" class="button" id="cancel-rename" data-pilot="cancel-rename">Cancel</button>
+      <button type="submit" class="button primary" data-pilot="save-rename">Save</button>
+    </div>
+  </form>
+</dialog>
+
+<script>
+(() => {
+  "use strict";
+
+  let projects = [
+    { id: 1, name: "Atlas", owner: "Dana Okafor", status: "Active" },
+    { id: 2, name: "Borealis", owner: "Sam Rivera", status: "Paused" },
+    { id: 3, name: "Cinder", owner: "Priya Nair", status: "Active" },
+    { id: 4, name: "Delta", owner: "Tom Becker", status: "Archived" },
+    { id: 5, name: "Ember", owner: "Lin Zhao", status: "Active" }
+  ];
+
+  const $ = id => document.getElementById(id);
+  const rows = $("rows");
+  const menu = $("menu");
+  const menuItems = [...menu.querySelectorAll("button")];
+  const message = $("message");
+  const deleteDialog = $("delete-dialog");
+  const renameDialog = $("rename-dialog");
+  const renameInput = $("rename-input");
+  const renameError = $("rename-error");
+
+  let trigger = null;   // actions button whose menu is open
+  let current = null;   // project the menu or dialog acts on
+
+  /* Table */
+
+  function render() {
+    rows.replaceChildren(...projects.map(createRow));
+    if (!projects.length) {
+      const cell = rows.insertRow().insertCell();
+      cell.colSpan = 4;
+      cell.className = "empty";
+      cell.textContent = "No projects left.";
+    }
+  }
+
+  function createRow(project) {
+    const row = document.createElement("tr");
+    row.dataset.pilot = "row";
+
+    const name = document.createElement("th");
+    name.scope = "row";
+    name.dataset.pilot = "row-name";
+    name.textContent = project.name;
+    row.append(name);
+
+    row.insertCell().textContent = project.owner;
+
+    const status = document.createElement("span");
+    status.className = "status " + project.status.toLowerCase();
+    status.textContent = project.status;
+    row.insertCell().append(status);
+
+    const button = document.createElement("button");
+    button.type = "button";
+    button.id = "actions-" + project.id;
+    button.className = "icon-button";
+    button.dataset.pilot = "actions";
+    button.setAttribute("aria-label", "Actions for " + project.name);
+    button.setAttribute("aria-haspopup", "menu");
+    button.setAttribute("aria-expanded", "false");
+    button.setAttribute("aria-controls", "menu");
+    button.innerHTML = '<svg width="18" height="18" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><circle cx="3" cy="9" r="1.6"/><circle cx="9" cy="9" r="1.6"/><circle cx="15" cy="9" r="1.6"/></svg>';
+    button.addEventListener("click", () => {
+      if (trigger === button) closeMenu(true);
+      else openMenu(button, project, 0);
+    });
+    button.addEventListener("keydown", event => {
+      if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+        event.preventDefault();
+        openMenu(button, project, event.key === "ArrowDown" ? 0 : menuItems.length - 1);
+      }
+    });
+    const actions = row.insertCell();
+    actions.className = "actions-col";
+    actions.append(button);
+    return row;
+  }
+
+  function focusActions(project) {
+    (project ? $("actions-" + project.id) : $("page-title")).focus();
+  }
+
+  /* Menu */
+
+  function openMenu(button, project, index) {
+    closeMenu(false);
+    trigger = button;
+    current = project;
+    button.setAttribute("aria-expanded", "true");
+    menu.setAttribute("aria-label", "Actions for " + project.name);
+    menu.hidden = false;
+    placeMenu();
+    menuItems[index].focus({ preventScroll: true });
+  }
+
+  function closeMenu(returnFocus) {
+    if (!trigger) return;
+    const button = trigger;
+    trigger = null;
+    button.setAttribute("aria-expanded", "false");
+    if (returnFocus) button.focus();
+    menu.hidden = true;
+  }
+
+  function placeMenu() {
+    if (!trigger) return;
+    const box = trigger.getBoundingClientRect();
+    const width = menu.offsetWidth;
+    const height = menu.offsetHeight;
+    const viewWidth = document.documentElement.clientWidth;
+    const fitsBelow = box.bottom + 4 + height <= window.innerHeight;
+    const top = fitsBelow || box.top < height + 4 ? box.bottom + 4 : box.top - height - 4;
+    menu.style.top = top + "px";
+    menu.style.left = Math.max(8, Math.min(box.right - width, viewWidth - width - 8)) + "px";
+  }
+
+  menu.addEventListener("keydown", event => {
+    const index = menuItems.indexOf(document.activeElement);
+    const count = menuItems.length;
+    let next = -1;
+    if (event.key === "ArrowDown") next = (index + 1) % count;
+    else if (event.key === "ArrowUp") next = (index - 1 + count) % count;
+    else if (event.key === "Home") next = 0;
+    else if (event.key === "End") next = count - 1;
+    else if (event.key === "Escape") {
+      event.preventDefault();
+      closeMenu(true);
+      return;
+    } else if (event.key === "Tab") {
+      // Focus returns to the actions button, then Tab moves on from there.
+      closeMenu(true);
+      return;
+    } else if (event.key.length === 1 && event.key !== " ") {
+      next = menuItems.findIndex(item =>
+        item.textContent.toLowerCase().startsWith(event.key.toLowerCase()));
+    }
+    if (next >= 0) {
+      event.preventDefault();
+      menuItems[next].focus();
+    }
+  });
+
+  document.addEventListener("pointerdown", event => {
+    if (trigger && !menu.contains(event.target) && !trigger.contains(event.target)) {
+      closeMenu(false);
+    }
+  });
+  window.addEventListener("resize", placeMenu);
+  window.addEventListener("scroll", placeMenu, true);
+
+  /* Delete */
+
+  $("menu-delete").addEventListener("click", () => {
+    closeMenu(true);
+    $("delete-title").textContent = `Delete ${current.name}?`;
+    deleteDialog.showModal();
+  });
+
+  $("cancel-delete").addEventListener("click", () => deleteDialog.close());
+
+  $("confirm-delete").addEventListener("click", () => {
+    const index = projects.indexOf(current);
+    if (index < 0) return;
+    projects.splice(index, 1);
+    deleteDialog.close();
+    render();
+    focusActions(projects[Math.min(index, projects.length - 1)]);
+    message.textContent = `${current.name} deleted`;
+  });
+
+  /* Rename */
+
+  function setRenameError(text) {
+    renameError.textContent = text;
+    if (text) renameInput.setAttribute("aria-invalid", "true");
+    else renameInput.removeAttribute("aria-invalid");
+  }
+
+  $("menu-rename").addEventListener("click", () => {
+    closeMenu(true);
+    setRenameError("");
+    renameInput.value = current.name;
+    renameDialog.showModal();
+    renameInput.focus();
+    renameInput.select();
+  });
+
+  $("cancel-rename").addEventListener("click", () => renameDialog.close());
+
+  renameInput.addEventListener("input", () => {
+    if (renameInput.value.trim()) setRenameError("");
+  });
+
+  $("rename-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const oldName = current.name;
+    const newName = renameInput.value.trim();
+    if (!newName) {
+      setRenameError("Enter a project name.");
+      renameInput.focus();
+      return;
+    }
+    renameDialog.close();
+    if (newName === oldName) return;
+    current.name = newName;
+    render();
+    focusActions(current);
+    message.textContent = `${oldName} renamed to ${newName}`;
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

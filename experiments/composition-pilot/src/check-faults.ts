@@ -2,7 +2,7 @@
 // reports/fault-detection.md. Run it after any change to a probe or a reference page.
 import { readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { applyFault, faults } from "./faults.ts";
+import { applyFault, faults, variants } from "./faults.ts";
 import { launch } from "./harness.ts";
 import { pool, scorePage, tasks } from "./run.ts";
 import type { PageScore } from "./run.ts";
@@ -27,6 +27,14 @@ try {
 
   const scores = await pool(faults, 6, async (fault) =>
     scorePage(browser, fault.task, applyFault(await reference(fault.task, fault.page), fault)),
+  );
+
+  const variantScores = await pool(variants, 6, async (variant) =>
+    scorePage(
+      browser,
+      variant.task,
+      applyFault(await reference(variant.task, variant.page), { ...variant, seam: "", expect: [] }),
+    ),
   );
 
   const lines = [
@@ -85,17 +93,37 @@ try {
 
   lines.push(
     "",
+    "## Correct variants",
+    "",
+    "Each is a reference page changed in a way that is still correct, so no probe should newly fail.",
+    "",
+    "| Variant | What is different | New probe failures |",
+    "| --- | --- | --- |",
+  );
+  let falseFailures = 0;
+  variants.forEach((variant, i) => {
+    const base = failed(baseline(variant.task, variant.page));
+    const newProbes = failed(variantScores[i] as PageScore).filter((id) => !base.includes(id));
+    if (newProbes.length > 0) falseFailures++;
+    lines.push(
+      `| ${variant.id} (${variant.page}) | ${variant.what} | ${newProbes.join(", ") || "none"} |`,
+    );
+  });
+
+  lines.push(
+    "",
     "## Totals",
     "",
     `- ${faults.length} faults seeded.`,
     `- ${caught} caught by at least one probe.`,
     `- ${byAxe} caught by axe.`,
     `- ${surprises} where the probes that failed were not the ones expected.`,
+    `- ${falseFailures} of ${variants.length} correct variants wrongly failed.`,
     "",
   );
   await writeFile(join(root, "reports", "fault-detection.md"), lines.join("\n"));
   console.log(lines.slice(lines.indexOf("## Totals")).join("\n"));
-  if (surprises > 0) process.exitCode = 1;
+  if (surprises > 0 || falseFailures > 0) process.exitCode = 1;
 } finally {
   await browser.close();
 }

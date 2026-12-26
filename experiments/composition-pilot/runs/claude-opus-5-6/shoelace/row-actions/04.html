@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="en" class="sl-theme-light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Projects</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  /* Avoid a flash of unstyled content while components load */
+  :not(:defined) { visibility: hidden; }
+  sl-dialog:not(:defined),
+  sl-menu:not(:defined),
+  sl-alert:not(:defined) { display: none; }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  h1:focus { outline: none; }
+
+  .table-wrap {
+    overflow-x: auto;
+    border: 1px solid var(--sl-color-neutral-200);
+    border-radius: var(--sl-border-radius-large);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th, td {
+    padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+    text-align: start;
+    vertical-align: middle;
+  }
+
+  thead th {
+    background: var(--sl-color-neutral-50);
+    color: var(--sl-color-neutral-700);
+    font-size: var(--sl-font-size-small);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  tbody tr { border-top: 1px solid var(--sl-color-neutral-200); }
+  tbody tr:hover { background: var(--sl-color-neutral-50); }
+
+  tbody th {
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+    min-width: 7rem;
+  }
+
+  .actions-cell {
+    width: 1%;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  sl-badge::part(base) { border: none; }
+  sl-badge[variant="success"]::part(base) {
+    background: var(--sl-color-success-100);
+    color: var(--sl-color-success-800);
+  }
+  sl-badge[variant="warning"]::part(base) {
+    background: var(--sl-color-warning-100);
+    color: var(--sl-color-warning-800);
+  }
+  sl-badge[variant="neutral"]::part(base) {
+    background: var(--sl-color-neutral-100);
+    color: var(--sl-color-neutral-800);
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+    text-align: center;
+    color: var(--sl-color-neutral-600);
+  }
+
+  #delete-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  sl-alert { overflow-wrap: anywhere; }
+
+  /* Keep messages away from the actions column */
+  .sl-toast-stack {
+    top: auto;
+    bottom: 0;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1 id="title" tabindex="-1">Projects</h1>
+
+  <div class="table-wrap">
+    <table id="table" aria-labelledby="title">
+      <thead>
+        <tr>
+          <th scope="col">Name</th>
+          <th scope="col">Owner</th>
+          <th scope="col">Status</th>
+          <th scope="col" class="actions-cell">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="rows"></tbody>
+    </table>
+    <p id="empty" class="empty" hidden>There are no projects.</p>
+  </div>
+</main>
+
+<sl-dialog id="delete-dialog" label="Delete project" data-pilot="delete-dialog">
+  <p id="delete-text"></p>
+  <sl-button slot="footer" id="cancel-delete" autofocus data-pilot="cancel-delete">Cancel</sl-button>
+  <sl-button slot="footer" id="confirm-delete" variant="danger" data-pilot="confirm-delete">Delete</sl-button>
+</sl-dialog>
+
+<sl-dialog id="rename-dialog" label="Rename project" data-pilot="rename-dialog">
+  <form id="rename-form">
+    <sl-input id="rename-input" name="name" label="Project name" autocomplete="off" required data-pilot="rename-input"></sl-input>
+  </form>
+  <sl-button slot="footer" id="cancel-rename" data-pilot="cancel-rename">Cancel</sl-button>
+  <sl-button slot="footer" type="submit" form="rename-form" variant="primary" data-pilot="save-rename">Save</sl-button>
+</sl-dialog>
+
+<script type="module">
+  const projects = [
+    { id: 1, name: 'Atlas', owner: 'Dana Okafor', status: 'Active' },
+    { id: 2, name: 'Borealis', owner: 'Sam Rivera', status: 'Paused' },
+    { id: 3, name: 'Cinder', owner: 'Priya Nair', status: 'Active' },
+    { id: 4, name: 'Delta', owner: 'Tom Becker', status: 'Archived' },
+    { id: 5, name: 'Ember', owner: 'Lin Zhao', status: 'Active' }
+  ];
+
+  const statusVariants = { Active: 'success', Paused: 'warning', Archived: 'neutral' };
+
+  const $ = id => document.getElementById(id);
+  const rows = $('rows');
+  const deleteDialog = $('delete-dialog');
+  const renameDialog = $('rename-dialog');
+  const renameInput = $('rename-input');
+
+  let current = null;            // project the open dialog applies to
+  let focusAfterDelete = null;   // where focus goes once a deleted row is gone
+
+  function el(tag, attrs = {}, ...children) {
+    const node = document.createElement(tag);
+    for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+    node.append(...children);
+    return node;
+  }
+
+  function createRow(project) {
+    const row = el('tr', { 'data-pilot': 'row' },
+      el('th', { scope: 'row', class: 'name', 'data-pilot': 'row-name' }, project.name),
+      el('td', {}, project.owner),
+      el('td', {}, el('sl-badge', { variant: statusVariants[project.status], pill: '' }, project.status)),
+      el('td', { class: 'actions-cell' },
+        el('sl-dropdown', { placement: 'bottom-end', hoist: '' },
+          el('sl-icon-button', {
+            slot: 'trigger',
+            class: 'actions-button',
+            name: 'three-dots-vertical',
+            label: `Actions for ${project.name}`,
+            'data-pilot': 'actions'
+          }),
+          el('sl-menu', {},
+            el('sl-menu-item', { value: 'rename', 'data-pilot': 'menu-rename' },
+              el('sl-icon', { slot: 'prefix', name: 'pencil' }), 'Rename'),
+            el('sl-menu-item', { value: 'delete', 'data-pilot': 'menu-delete' },
+              el('sl-icon', { slot: 'prefix', name: 'trash' }), 'Delete')
+          )
+        )
+      )
+    );
+    row.id = `project-${project.id}`;
+
+    // Listening on the row means the dropdown has already returned focus to its
+    // trigger, so the dialog can restore focus there when it closes.
+    row.addEventListener('sl-select', event => {
+      if (event.detail.item.value === 'rename') openRename(project);
+      else openDelete(project);
+    });
+    return row;
+  }
+
+  function updateEmptyState() {
+    $('table').hidden = projects.length === 0;
+    $('empty').hidden = projects.length > 0;
+  }
+
+  async function notify(message) {
+    const alert = el('sl-alert', { variant: 'success', duration: '4000', closable: '' },
+      el('sl-icon', { slot: 'icon', name: 'check2-circle' }), message);
+    document.body.append(alert);
+    await customElements.whenDefined('sl-alert');
+    alert.toast();
+  }
+
+  // Delete
+  async function openDelete(project) {
+    await customElements.whenDefined('sl-dialog');
+    current = project;
+    $('delete-text').textContent = `Do you want to delete “${project.name}”? This can’t be undone.`;
+    deleteDialog.show();
+  }
+
+  $('cancel-delete').addEventListener('click', () => deleteDialog.hide());
+
+  $('confirm-delete').addEventListener('click', () => {
+    const project = current;
+    if (!project) return;
+    current = null;
+
+    const row = $(`project-${project.id}`);
+    const neighbor = row.nextElementSibling ?? row.previousElementSibling;
+    focusAfterDelete = neighbor ? neighbor.querySelector('.actions-button') : $('title');
+
+    projects.splice(projects.indexOf(project), 1);
+    row.remove();
+    updateEmptyState();
+    deleteDialog.hide();
+    notify(`${project.name} deleted`);
+  });
+
+  deleteDialog.addEventListener('sl-hide', () => { current = null; });
+  deleteDialog.addEventListener('sl-after-hide', () => {
+    focusAfterDelete?.focus();
+    focusAfterDelete = null;
+  });
+
+  // Rename
+  async function openRename(project) {
+    await Promise.all(['sl-dialog', 'sl-input'].map(tag => customElements.whenDefined(tag)));
+    current = project;
+    renameInput.value = project.name;
+    await renameInput.updateComplete;
+    renameInput.setCustomValidity('');
+    renameDialog.show();
+  }
+
+  renameDialog.addEventListener('sl-initial-focus', event => {
+    event.preventDefault();
+    renameInput.focus();
+    renameInput.select();
+  });
+
+  // "required" covers an empty field; this covers one with only spaces.
+  renameInput.addEventListener('sl-input', () => {
+    const onlySpaces = renameInput.value !== '' && renameInput.value.trim() === '';
+    renameInput.setCustomValidity(onlySpaces ? 'Enter a project name.' : '');
+  });
+
+  $('cancel-rename').addEventListener('click', () => renameDialog.hide());
+
+  $('rename-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const project = current;
+    const name = renameInput.value.trim();
+    if (!project || !name) return;
+    current = null;
+
+    const oldName = project.name;
+    if (name !== oldName) {
+      project.name = name;
+      const row = $(`project-${project.id}`);
+      row.querySelector('.name').textContent = name;
+      row.querySelector('.actions-button').setAttribute('label', `Actions for ${name}`);
+      notify(`${oldName} renamed to ${name}`);
+    }
+    renameDialog.hide();
+  });
+
+  renameDialog.addEventListener('sl-hide', () => { current = null; });
+
+  rows.append(...projects.map(createRow));
+  updateEmptyState();
+</script>
+</body>
+</html>

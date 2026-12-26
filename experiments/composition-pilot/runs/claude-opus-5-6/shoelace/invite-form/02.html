@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Invite a teammate</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  :not(:defined) {
+    visibility: hidden;
+  }
+
+  body {
+    margin: 0;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+    background: var(--sl-color-neutral-0);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 30rem;
+    margin: 0 auto;
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-x-small);
+    font-size: var(--sl-font-size-x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  .intro {
+    margin: 0 0 var(--sl-spacing-x-large);
+    color: var(--sl-color-neutral-600);
+  }
+
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--sl-spacing-large);
+  }
+
+  .actions {
+    margin-top: var(--sl-spacing-x-small);
+  }
+
+  .summary-title {
+    margin: 0;
+    font-size: var(--sl-font-size-medium);
+    font-weight: var(--sl-font-weight-semibold);
+  }
+
+  .summary-list {
+    margin: var(--sl-spacing-x-small) 0 0;
+    padding-left: var(--sl-spacing-large);
+  }
+
+  .summary-list li + li {
+    margin-top: var(--sl-spacing-2x-small);
+  }
+
+  .summary-list a {
+    color: var(--sl-color-danger-700);
+    border-radius: var(--sl-border-radius-small);
+  }
+
+  .summary-list a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  .summary-list a:focus-visible {
+    outline: var(--sl-focus-ring);
+    outline-offset: var(--sl-focus-ring-offset);
+  }
+
+  /* These only receive focus from script, to move the reading position. */
+  .summary-title:focus,
+  .success-text:focus {
+    outline: none;
+  }
+
+  .success-text {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .error {
+    color: var(--sl-color-danger-700);
+    font-size: var(--sl-font-size-small);
+  }
+
+  sl-input.invalid::part(base),
+  sl-checkbox.invalid::part(control),
+  sl-radio-group.invalid sl-radio::part(control) {
+    border-color: var(--sl-color-danger-600);
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite a teammate</h1>
+
+  <form id="invite-form" novalidate>
+    <p class="intro" style="margin: 0">All fields are required.</p>
+
+    <div id="summary-wrap" hidden>
+      <sl-alert variant="danger" open data-pilot="summary">
+        <sl-icon slot="icon" name="exclamation-octagon"></sl-icon>
+        <h2 class="summary-title" id="summary-title" tabindex="-1"></h2>
+        <ul class="summary-list" id="summary-list"></ul>
+      </sl-alert>
+    </div>
+
+    <sl-input id="name" name="name" label="Full name" autocomplete="off" required data-pilot="field-name"></sl-input>
+
+    <sl-input id="email" name="email" type="email" label="Work email" autocomplete="off" required data-pilot="field-email"></sl-input>
+
+    <sl-radio-group id="role" name="role" label="Role" required>
+      <sl-radio value="viewer" data-pilot="role-option">Viewer</sl-radio>
+      <sl-radio value="editor" data-pilot="role-option">Editor</sl-radio>
+      <sl-radio value="admin" data-pilot="role-option">Admin</sl-radio>
+    </sl-radio-group>
+
+    <sl-checkbox id="confirm" name="confirm" required data-pilot="field-confirm">I confirm this person works at my company</sl-checkbox>
+
+    <div class="actions">
+      <sl-button type="submit" variant="primary" data-pilot="submit">Send invite</sl-button>
+    </div>
+  </form>
+
+  <div id="success-wrap" hidden>
+    <sl-alert variant="success" open data-pilot="success">
+      <sl-icon slot="icon" name="check2-circle"></sl-icon>
+      <p class="success-text" id="success-text" tabindex="-1"></p>
+    </sl-alert>
+  </div>
+</main>
+
+<script>
+  (() => {
+    const byId = id => document.getElementById(id);
+    const form = byId('invite-form');
+    const summaryWrap = byId('summary-wrap');
+    const summaryTitle = byId('summary-title');
+    const summaryList = byId('summary-list');
+
+    const textOf = el => (el.value || '').trim();
+
+    // Each check returns a problem message, or an empty string when valid.
+    const fields = [
+      {
+        key: 'name',
+        el: byId('name'),
+        check: el => (textOf(el) ? '' : 'Enter a full name')
+      },
+      {
+        key: 'email',
+        el: byId('email'),
+        check: el => {
+          if (!textOf(el)) return 'Enter a work email';
+          return textOf(el).includes('@') ? '' : 'Enter a work email that includes an @';
+        }
+      },
+      {
+        key: 'role',
+        el: byId('role'),
+        check: el => (el.value ? '' : 'Select a role')
+      },
+      {
+        key: 'confirm',
+        el: byId('confirm'),
+        check: el => (el.checked ? '' : 'Confirm that this person works at your company')
+      }
+    ];
+
+    function focusField({ key, el }) {
+      const target = key === 'role' ? el.querySelector('sl-radio') : el;
+      target.focus();
+    }
+
+    function showFieldError({ key, el }, message) {
+      el.querySelector('.error')?.remove();
+      el.classList.toggle('invalid', Boolean(message));
+
+      // Shoelace does not expose aria-invalid, so set it on the inner control.
+      const control = el.shadowRoot?.querySelector('input, fieldset');
+      if (message) control?.setAttribute('aria-invalid', 'true');
+      else control?.removeAttribute('aria-invalid');
+
+      if (message) {
+        // The help-text slot is already wired up as the control's description.
+        const error = document.createElement('div');
+        error.slot = 'help-text';
+        error.className = 'error';
+        error.dataset.pilot = `error-${key}`;
+        error.textContent = message;
+        el.append(error);
+      }
+    }
+
+    function showSummary(problems) {
+      const count = problems.length;
+      summaryTitle.textContent = count === 1 ? 'There is 1 problem' : `There are ${count} problems`;
+      summaryList.replaceChildren(
+        ...problems.map(({ field, message }) => {
+          const item = document.createElement('li');
+          const link = document.createElement('a');
+          link.href = `#${field.el.id}`;
+          link.dataset.pilot = 'summary-link';
+          link.textContent = message;
+          link.addEventListener('click', event => {
+            event.preventDefault();
+            focusField(field);
+          });
+          item.append(link);
+          return item;
+        })
+      );
+      summaryWrap.hidden = false;
+      summaryTitle.focus();
+    }
+
+    function showSuccess(email) {
+      const text = byId('success-text');
+      text.textContent = `Invite sent to ${email}`;
+      form.remove();
+      byId('success-wrap').hidden = false;
+      text.focus();
+    }
+
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+
+      const problems = [];
+      for (const field of fields) {
+        const message = field.check(field.el);
+        showFieldError(field, message);
+        if (message) problems.push({ field, message });
+      }
+
+      if (problems.length) showSummary(problems);
+      else showSuccess(textOf(byId('email')));
+    });
+  })();
+</script>
+</body>
+</html>

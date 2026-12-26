@@ -70,10 +70,19 @@ function pageHelpers() {
     for (let node = el; node; node = parent(node)) if (node === container) return true;
     return false;
   };
+  // Text as rendered through slots and shadow roots. textContent follows neither, so it misses a
+  // message slotted into a component that has the live region in its shadow root.
+  const text = (node: Node): string => {
+    if (node instanceof Text) return node.data;
+    if (node instanceof HTMLStyleElement || node instanceof HTMLScriptElement) return "";
+    const assigned = node instanceof HTMLSlotElement ? node.assignedNodes({ flatten: true }) : [];
+    const root = (node instanceof Element && node.shadowRoot) || node;
+    return [...(assigned.length > 0 ? assigned : root.childNodes)].map(text).join("");
+  };
   const live = () =>
     query(
       '[aria-live]:not([aria-live="off"]), [role="status"], [role="alert"], [role="log"], output',
-    ).map((el) => (el.textContent ?? "").replace(/\s+/g, " ").trim());
+    ).map((el) => text(el).replace(/\s+/g, " ").trim());
   return { visible, query, hooks, active, inside, live };
 }
 

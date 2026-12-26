@@ -51,7 +51,23 @@ const unfence = (text: string) => text.replace(/^\s*```[a-z]*\n/i, "").replace(/
 
 const browser = await launch();
 let scores: PageScore[];
+// Probes that do not pass on the reference page for a task and condition. They show a limit of the
+// library or the probe, so they are not counted for or against a page scored here.
+const baselines = new Map<string, Map<string, string>>();
 try {
+  for (const key of new Set(entries.map((e) => `${e.task}/${e.condition}`))) {
+    const [task = "", condition = ""] = key.split("/");
+    const reference = join(root, "fixtures", task, `${condition}.html`);
+    if (!existsSync(reference)) continue;
+    const { probes } = await scorePage(browser, task, await readFile(reference, "utf8"));
+    baselines.set(
+      key,
+      new Map(
+        probes.filter((p) => p.outcome !== "pass").map((p) => [p.id, `${p.outcome}: ${p.note}`]),
+      ),
+    );
+  }
+
   scores = await pool(entries, 6, async (entry) => {
     const score = await scorePage(browser, entry.task, unfence(await readFile(entry.file, "utf8")));
     console.log(`${entry.model}/${entry.condition}/${entry.task}/${entry.run}`);
@@ -67,7 +83,13 @@ const rows = entries.map(({ model, condition, task, run }, i) => ({
   task,
   run,
   ...(scores[i] as PageScore),
+  probes: (scores[i] as PageScore).probes.map((p) => ({
+    ...p,
+    baseline: baselines.get(`${task}/${condition}`)?.has(p.id) ?? false,
+  })),
 }));
+// scores.json keeps every outcome. The summary counts only probes the reference page passes.
+const counted = rows.map((r) => ({ ...r, probes: r.probes.filter((p) => !p.baseline) }));
 await mkdir(join(root, "results"), { recursive: true });
 await writeFile(join(root, "results", "scores.json"), JSON.stringify(rows, null, 2) + "\n");
 
@@ -90,13 +112,13 @@ const lines = [
   "Written by `pnpm score`. Do not edit by hand.",
   "",
   "Counts are per page. A seam probe is any probe that is not primitive level (P). Blocked probes",
-  "could not be judged and are not failures. Compare against the reference pages in",
-  "`reports/fault-detection.md` before reading a failure as a composition failure.",
+  "could not be judged and are not failures. Probes that do not pass on the reference page for the",
+  "same task and condition are left out of every count and listed at the end.",
   "",
   "| Model | Condition | Task | Pages | Seam fails, mean | Seam fails, range | Seam blocked, mean | P fails, mean | axe rules, mean | Pages with refused requests |",
   "| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |",
 ];
-for (const [key, group] of groupBy(rows, (r) => `${r.model} | ${r.condition} | ${r.task}`)) {
+for (const [key, group] of groupBy(counted, (r) => `${r.model} | ${r.condition} | ${r.task}`)) {
   const fails = group.map((r) => count(r, true, "fail"));
   lines.push(
     `| ${key} | ${group.length} | ${mean(fails)} | ${range(fails)} | ${mean(group.map((r) => count(r, true, "blocked")))} | ${mean(group.map((r) => count(r, false, "fail")))} | ${mean(group.map((r) => r.axe.length))} | ${group.filter((r) => r.blockedRequests.length > 0).length} |`,
@@ -112,7 +134,7 @@ lines.push(
   "| Model | Condition | Class | Failed | Judged |",
   "| --- | --- | --- | --- | --- |",
 );
-const flat = rows.flatMap((r) =>
+const flat = counted.flatMap((r) =>
   r.probes.map((p) => ({ key: `${r.model} | ${r.condition} | ${p.seam.split(".")[0]}`, ...p })),
 );
 for (const [key, group] of groupBy(flat, (p) => p.key)) {
@@ -129,7 +151,7 @@ lines.push(
   "| Model | Condition | Task | Probe | Seam | Failed | Pages |",
   "| --- | --- | --- | --- | --- | --- | --- |",
 );
-const perProbe = rows.flatMap((r) =>
+const perProbe = counted.flatMap((r) =>
   r.probes.map((p) => ({
     key: `${r.model} | ${r.condition} | ${r.task} | ${p.id} | ${p.seam}`,
     ...p,
@@ -138,6 +160,17 @@ const perProbe = rows.flatMap((r) =>
 for (const [key, group] of groupBy(perProbe, (p) => p.key)) {
   const failedCount = group.filter((p) => p.outcome === "fail").length;
   if (failedCount > 0) lines.push(`| ${key} | ${failedCount} | ${group.length} |`);
+}
+
+lines.push(
+  "",
+  "## Left out as reference baselines",
+  "",
+  "| Task | Condition | Probe | On the reference page |",
+  "| --- | --- | --- | --- |",
+);
+for (const [key, ids] of [...baselines].sort(([a], [b]) => a.localeCompare(b))) {
+  for (const [id, why] of ids) lines.push(`| ${key.replace("/", " | ")} | ${id} | ${why} |`);
 }
 
 await writeFile(join(root, "results", "summary.md"), lines.join("\n") + "\n");

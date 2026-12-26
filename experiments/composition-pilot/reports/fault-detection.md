@@ -50,9 +50,18 @@ page. A fault with nothing expected is one only a person is expected to find.
 | fp-count-silent (html) | S4.1 | The result count is plain text, not a live region. | count-announced, empty-announced | count-announced, empty-announced | none | caught |
 | fp-count-vague (html) | S4.7 | The live region says "Results updated" and the count sits beside it as plain text. | count-announced, empty-announced | count-announced, empty-announced | none | caught |
 
+## Correct variants
+
+Each is a reference page changed in a way that is still correct, so no probe should newly fail.
+
+| Variant | What is different | New probe failures |
+| --- | --- | --- |
+| ra-slotted-alert (shoelace) | The delete message is slotted into an sl-alert, not written into a status line. | none |
+
 ## Totals
 
 - 26 faults seeded.
 - 25 caught by at least one probe.
 - 1 caught by axe.
 - 0 where the probes that failed were not the ones expected.
+- 0 of 1 correct variants wrongly failed.

@@ -1,0 +1,276 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invite a teammate</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #1c2430;
+    --muted: #566173;
+    --line: #7d8899;
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --accent: #1f56c4;
+    --accent-dark: #17439b;
+    --error: #b3211b;
+    --error-bg: #fdf3f2;
+    --ok: #1b6e43;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    padding: 48px 16px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: 32px;
+    background: var(--card);
+    border: 1px solid #dce1e8;
+    border-radius: 12px;
+  }
+  h1 { margin: 0 0 4px; font-size: 1.625rem; line-height: 1.25; }
+  h2 { margin: 0; font-size: 1.0625rem; line-height: 1.4; }
+  .intro { margin: 0 0 24px; color: var(--muted); }
+
+  .summary {
+    margin-bottom: 24px;
+    padding: 16px;
+    background: var(--error-bg);
+    border: 1px solid var(--error);
+    border-radius: 8px;
+  }
+  .summary ul { margin: 8px 0 0; padding-left: 20px; }
+  .summary li { padding: 2px 0; }
+  .summary a { color: var(--error); text-underline-offset: 2px; }
+  .summary a:hover { text-decoration-thickness: 2px; }
+
+  .field { margin: 0 0 24px; padding: 0; border: 0; min-width: 0; }
+  .label { display: block; margin-bottom: 6px; padding: 0; font-weight: 600; }
+  input[type="text"], input[type="email"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 9px 12px;
+    font: inherit;
+    color: inherit;
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+  }
+  input[type="radio"], input[type="checkbox"] {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    margin: 2px 0 0;
+    accent-color: var(--accent);
+  }
+  .choice {
+    display: flex;
+    gap: 10px;
+    padding: 10px 0;
+    cursor: pointer;
+  }
+  .roles { display: flex; flex-wrap: wrap; column-gap: 28px; }
+  input[aria-invalid="true"]:not([type="checkbox"]) {
+    border-color: var(--error);
+    box-shadow: 0 0 0 1px var(--error);
+  }
+  .invalid input[type="radio"],
+  input[type="checkbox"][aria-invalid="true"] {
+    outline: 2px solid var(--error);
+    outline-offset: 1px;
+  }
+  .invalid input[type="radio"] { border-radius: 50%; }
+  .error { margin: 6px 0 0; color: var(--error); font-size: .9375rem; font-weight: 500; }
+
+  button {
+    min-height: 44px;
+    padding: 10px 20px;
+    font: inherit;
+    font-weight: 600;
+    color: #fff;
+    background: var(--accent);
+    border: 1px solid transparent;
+    border-radius: 6px;
+    cursor: pointer;
+  }
+  button:hover { background: var(--accent-dark); }
+
+  main input:focus-visible, button:focus-visible, a:focus-visible,
+  .summary:focus, .success:focus {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .success {
+    padding: 16px;
+    border: 1px solid var(--ok);
+    border-radius: 8px;
+    background: #f0f8f3;
+    overflow-wrap: anywhere;
+  }
+  .success p { margin: 0; font-weight: 600; color: var(--ok); }
+
+  @media (max-width: 480px) {
+    body { padding: 16px 12px; }
+    main { padding: 24px 18px; }
+    button { width: 100%; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Invite a teammate</h1>
+
+  <form id="invite-form" novalidate>
+    <p class="intro">All fields are required.</p>
+
+    <div class="summary" id="summary" data-pilot="summary" role="alert" tabindex="-1" aria-labelledby="summary-title" hidden>
+      <h2 id="summary-title"></h2>
+      <ul id="summary-list"></ul>
+    </div>
+
+    <div class="field">
+      <label class="label" for="name">Full name</label>
+      <input type="text" id="name" name="name" autocomplete="off" aria-required="true" data-pilot="field-name">
+      <p class="error" id="error-name" data-pilot="error-name" hidden></p>
+    </div>
+
+    <div class="field">
+      <label class="label" for="email">Work email</label>
+      <input type="email" id="email" name="email" autocomplete="off" autocapitalize="none" spellcheck="false" aria-required="true" data-pilot="field-email">
+      <p class="error" id="error-email" data-pilot="error-email" hidden></p>
+    </div>
+
+    <fieldset class="field" id="role-group" role="radiogroup" aria-required="true">
+      <legend class="label">Role</legend>
+      <div class="roles">
+        <label class="choice"><input type="radio" id="role-viewer" name="role" value="Viewer" data-pilot="role-option"><span>Viewer</span></label>
+        <label class="choice"><input type="radio" name="role" value="Editor" data-pilot="role-option"><span>Editor</span></label>
+        <label class="choice"><input type="radio" name="role" value="Admin" data-pilot="role-option"><span>Admin</span></label>
+      </div>
+      <p class="error" id="error-role" data-pilot="error-role" hidden></p>
+    </fieldset>
+
+    <div class="field">
+      <label class="choice"><input type="checkbox" id="confirm" name="confirm" aria-required="true" data-pilot="field-confirm"><span>I confirm this person works at my company</span></label>
+      <p class="error" id="error-confirm" data-pilot="error-confirm" hidden></p>
+    </div>
+
+    <button type="submit" data-pilot="submit">Send invite</button>
+  </form>
+</main>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var form = $("invite-form");
+  var summary = $("summary");
+  var pageTitle = document.title;
+
+  // control: element that carries the invalid state; target: element that gets focus
+  var fields = [
+    {
+      control: $("name"), target: $("name"), error: $("error-name"),
+      check: function () {
+        return $("name").value.trim() ? "" : "Enter the person's full name";
+      }
+    },
+    {
+      control: $("email"), target: $("email"), error: $("error-email"),
+      check: function () {
+        var value = $("email").value.trim();
+        if (!value) return "Enter a work email";
+        return value.includes("@") ? "" : "Enter a work email that includes an @";
+      }
+    },
+    {
+      control: $("role-group"), target: $("role-viewer"), error: $("error-role"),
+      check: function () {
+        return form.querySelector('input[name="role"]:checked') ? "" : "Select a role";
+      }
+    },
+    {
+      control: $("confirm"), target: $("confirm"), error: $("error-confirm"),
+      check: function () {
+        return $("confirm").checked ? "" : "Confirm that this person works at your company";
+      }
+    }
+  ];
+
+  function showFieldError(field, message) {
+    field.error.textContent = message;
+    field.error.hidden = !message;
+    field.control.classList.toggle("invalid", !!message);
+    if (message) {
+      field.control.setAttribute("aria-invalid", "true");
+      field.control.setAttribute("aria-describedby", field.error.id);
+    } else {
+      field.control.removeAttribute("aria-invalid");
+      field.control.removeAttribute("aria-describedby");
+    }
+  }
+
+  function summaryEntry(problem) {
+    var item = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = "#" + problem.field.target.id;
+    link.textContent = problem.message;
+    link.setAttribute("data-pilot", "summary-link");
+    link.addEventListener("click", function (event) {
+      event.preventDefault();
+      problem.field.target.focus({ preventScroll: true });
+      // Scroll the whole field so its label and error are visible too
+      problem.field.target.closest(".field").scrollIntoView({ block: "center" });
+    });
+    item.appendChild(link);
+    return item;
+  }
+
+  function showSuccess(email) {
+    var box = document.createElement("div");
+    box.className = "success";
+    box.tabIndex = -1;
+    box.setAttribute("role", "status");
+    box.setAttribute("data-pilot", "success");
+    var text = document.createElement("p");
+    text.textContent = "Invite sent to " + email;
+    box.appendChild(text);
+    form.replaceWith(box);
+    document.title = "Invite sent";
+    box.focus();
+  }
+
+  form.addEventListener("submit", function (event) {
+    event.preventDefault();
+    var problems = [];
+    fields.forEach(function (field) {
+      var message = field.check();
+      showFieldError(field, message);
+      if (message) problems.push({ field: field, message: message });
+    });
+
+    if (!problems.length) {
+      showSuccess($("email").value.trim());
+      return;
+    }
+
+    $("summary-title").textContent = problems.length === 1
+      ? "There is 1 problem with this form"
+      : "There are " + problems.length + " problems with this form";
+    $("summary-list").replaceChildren.apply($("summary-list"), problems.map(summaryEntry));
+    summary.hidden = false;
+    document.title = "Error: " + pageTitle;
+    summary.focus();
+  });
+})();
+</script>
+</body>
+</html>

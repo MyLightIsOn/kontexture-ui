@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="en" class="sl-theme-light">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Documents</title>
+<link rel="stylesheet" href="/shoelace/themes/light.css" />
+<script type="module" src="/shoelace/shoelace-autoloader.js"></script>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  :not(:defined) { visibility: hidden; }
+
+  body {
+    margin: 0;
+    background: var(--sl-color-neutral-50);
+    color: var(--sl-color-neutral-900);
+    font-family: var(--sl-font-sans);
+    font-size: var(--sl-font-size-medium);
+    line-height: var(--sl-line-height-normal);
+  }
+
+  main {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: var(--sl-spacing-2x-large) var(--sl-spacing-medium);
+  }
+
+  h1 {
+    margin: 0 0 var(--sl-spacing-large);
+    font-size: var(--sl-font-size-2x-large);
+    font-weight: var(--sl-font-weight-semibold);
+    line-height: var(--sl-line-height-dense);
+  }
+
+  ul { list-style: none; margin: 0; padding: 0; }
+
+  .filters {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 12rem;
+    gap: var(--sl-spacing-medium);
+    margin-bottom: var(--sl-spacing-large);
+  }
+
+  fieldset {
+    grid-column: 1 / -1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  legend {
+    padding: 0;
+    margin-bottom: var(--sl-spacing-2x-small);
+    font-size: var(--sl-input-label-font-size-medium);
+  }
+
+  .options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--sl-spacing-x-small) var(--sl-spacing-large);
+  }
+
+  .active-filters,
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--sl-spacing-x-small);
+  }
+
+  .active-filters { margin-bottom: var(--sl-spacing-small); }
+  .chips li { display: flex; }
+
+  .chips sl-icon-button {
+    margin-inline: var(--sl-spacing-2x-small) calc(-1 * var(--sl-spacing-2x-small));
+    font-size: var(--sl-font-size-small);
+  }
+
+  .chips sl-icon-button::part(base) {
+    padding: var(--sl-spacing-2x-small);
+    color: inherit;
+  }
+
+  .count {
+    margin: 0 0 var(--sl-spacing-x-small);
+    color: var(--sl-color-neutral-700);
+    font-size: var(--sl-font-size-small);
+  }
+
+  .documents,
+  .empty {
+    background: var(--sl-color-neutral-0);
+    border: 1px solid var(--sl-color-neutral-200);
+    border-radius: var(--sl-border-radius-medium);
+  }
+
+  .documents li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 6rem 6rem;
+    align-items: center;
+    gap: var(--sl-spacing-2x-small) var(--sl-spacing-medium);
+    padding: var(--sl-spacing-small) var(--sl-spacing-medium);
+  }
+
+  .documents li + li { border-top: 1px solid var(--sl-color-neutral-200); }
+
+  .title {
+    font-weight: var(--sl-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  .type {
+    color: var(--sl-color-neutral-700);
+    font-size: var(--sl-font-size-small);
+  }
+
+  .empty {
+    margin: 0;
+    padding: var(--sl-spacing-3x-large) var(--sl-spacing-medium);
+    color: var(--sl-color-neutral-700);
+    text-align: center;
+  }
+
+  @media (max-width: 36rem) {
+    main { padding-top: var(--sl-spacing-large); }
+    .filters { grid-template-columns: minmax(0, 1fr); }
+    .documents li { grid-template-columns: minmax(0, 1fr) auto; }
+    .documents .title { grid-column: 1 / -1; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>Documents</h1>
+
+  <section class="filters" aria-label="Filters">
+    <sl-input id="search" data-pilot="search" type="search" label="Search by title" autocomplete="off" clearable></sl-input>
+
+    <sl-select id="type" data-pilot="type-select" label="Type" value="all">
+      <sl-option value="all">All types</sl-option>
+      <sl-option value="Report">Report</sl-option>
+      <sl-option value="Invoice">Invoice</sl-option>
+      <sl-option value="Contract">Contract</sl-option>
+    </sl-select>
+
+    <fieldset>
+      <legend>Status</legend>
+      <div class="options">
+        <sl-checkbox data-pilot="status-option" data-status="Draft">Draft</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" data-status="In review">In review</sl-checkbox>
+        <sl-checkbox data-pilot="status-option" data-status="Published">Published</sl-checkbox>
+      </div>
+    </fieldset>
+  </section>
+
+  <section aria-label="Results">
+    <div class="active-filters" id="active-filters" hidden>
+      <ul class="chips" id="chips" role="list" aria-label="Active filters"></ul>
+      <sl-button id="clear-all" data-pilot="clear-all" size="small" variant="text">Clear all</sl-button>
+    </div>
+    <p class="count" id="count" data-pilot="result-count" role="status"></p>
+    <ul class="documents" id="documents" role="list" aria-label="Documents"></ul>
+    <p class="empty" id="empty" hidden>No documents match these filters</p>
+  </section>
+</main>
+
+<script>
+  const STATUSES = ['Draft', 'In review', 'Published'];
+  const STATUS_VARIANTS = { 'Draft': 'neutral', 'In review': 'warning', 'Published': 'success' };
+
+  const documents = [
+    ['Annual report 2025', 'Report', 'Published'],
+    ['Vendor contract: Northwind', 'Contract', 'In review'],
+    ['Invoice 1042', 'Invoice', 'Published'],
+    ['Q3 revenue report', 'Report', 'Draft'],
+    ['Office lease renewal', 'Contract', 'Draft'],
+    ['Invoice 1043', 'Invoice', 'In review'],
+    ['Security audit report', 'Report', 'In review'],
+    ['Invoice 1044', 'Invoice', 'Draft'],
+    ['Consulting contract: Lumen', 'Contract', 'Published'],
+    ['Churn analysis report', 'Report', 'Published'],
+    ['Invoice 1045', 'Invoice', 'Published'],
+    ['Reseller contract: Peak', 'Contract', 'In review']
+  ].map(([title, type, status]) => ({ title, type, status, row: createRow(title, type, status) }));
+
+  const state = { query: '', statuses: new Set(), type: 'all' };
+
+  const byId = id => document.getElementById(id);
+  const search = byId('search');
+  const typeSelect = byId('type');
+  const checkboxes = [...document.querySelectorAll('sl-checkbox')];
+  const chipList = byId('chips');
+  const chipCache = new Map();
+
+  function createRow(title, type, status) {
+    const row = document.createElement('li');
+    row.dataset.pilot = 'result';
+
+    const titleEl = document.createElement('span');
+    titleEl.className = 'title';
+    titleEl.textContent = title;
+
+    const typeEl = document.createElement('span');
+    typeEl.className = 'type';
+    typeEl.textContent = type;
+
+    const statusEl = document.createElement('span');
+    const tag = document.createElement('sl-tag');
+    tag.setAttribute('size', 'small');
+    tag.setAttribute('variant', STATUS_VARIANTS[status]);
+    tag.textContent = status;
+    statusEl.append(tag);
+
+    row.append(titleEl, ' ', typeEl, ' ', statusEl);
+    return row;
+  }
+
+  // Chips are kept and reused so they are ready to take focus when a neighbour is removed.
+  function getChip(label, turnOff) {
+    if (!chipCache.has(label)) {
+      const item = document.createElement('li');
+      const chip = document.createElement('sl-tag');
+      chip.dataset.pilot = 'chip';
+      chip.setAttribute('pill', '');
+      chip.setAttribute('variant', 'primary');
+
+      const remove = document.createElement('sl-icon-button');
+      remove.dataset.pilot = 'chip-remove';
+      remove.setAttribute('library', 'system');
+      remove.setAttribute('name', 'x-lg');
+      remove.setAttribute('label', `Remove filter ${label}`);
+      remove.addEventListener('click', () => {
+        const index = [...chipList.children].indexOf(item);
+        turnOff();
+        render();
+        const next = chipList.children[Math.min(index, chipList.children.length - 1)];
+        (next ? next.querySelector('sl-icon-button') : search).focus();
+      });
+
+      chip.append(label, remove);
+      item.append(chip);
+      chipCache.set(label, item);
+    }
+    return chipCache.get(label);
+  }
+
+  function setStatus(status, on) {
+    if (on) state.statuses.add(status);
+    else state.statuses.delete(status);
+    checkboxes.find(box => box.dataset.status === status).checked = on;
+  }
+
+  function resetType() {
+    state.type = 'all';
+    typeSelect.value = 'all';
+  }
+
+  function renderChips() {
+    const chips = STATUSES
+      .filter(status => state.statuses.has(status))
+      .map(status => getChip(`Status: ${status}`, () => setStatus(status, false)));
+    if (state.type !== 'all') chips.push(getChip(`Type: ${state.type}`, resetType));
+
+    chipList.replaceChildren(...chips);
+    byId('active-filters').hidden = chips.length === 0;
+  }
+
+  function renderResults() {
+    const query = state.query.trim().toLowerCase();
+    const shown = documents.filter(doc =>
+      doc.title.toLowerCase().includes(query) &&
+      (state.statuses.size === 0 || state.statuses.has(doc.status)) &&
+      (state.type === 'all' || doc.type === state.type)
+    );
+
+    byId('documents').replaceChildren(...shown.map(doc => doc.row));
+    byId('documents').hidden = shown.length === 0;
+    byId('empty').hidden = shown.length > 0;
+    byId('count').textContent = `${shown.length} ${shown.length === 1 ? 'document' : 'documents'}`;
+  }
+
+  function render() {
+    renderChips();
+    renderResults();
+  }
+
+  search.addEventListener('sl-input', () => {
+    state.query = search.value;
+    renderResults();
+  });
+
+  typeSelect.addEventListener('sl-change', () => {
+    state.type = typeSelect.value || 'all';
+    render();
+  });
+
+  checkboxes.forEach(box => box.addEventListener('sl-change', () => {
+    setStatus(box.dataset.status, box.checked);
+    render();
+  }));
+
+  byId('clear-all').addEventListener('click', () => {
+    STATUSES.forEach(status => setStatus(status, false));
+    resetType();
+    state.query = '';
+    search.value = '';
+    render();
+    search.focus();
+  });
+
+  render();
+</script>
+</body>
+</html>
