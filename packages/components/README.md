@@ -25,11 +25,14 @@ import "@kontexture/components/button/define";
 
 Unlike a native button, `type` defaults to `button`, so nothing submits by accident.
 
+Name an icon-only button with `aria-label`, `aria-labelledby`, an outside `<label>` or `title`.
+
 ### Known limits
 
 - Pressing Enter in a text field does not treat `kx-button` as the form's submit button.
 - In extension overlays, Button clicks but does not submit or reset.
-- An outside label's text is read on connect and on focus.
+- A label added some time after the button is picked up only when the button next takes focus.
+- A submit carries no submitter, so the button's `name` and `value` are not sent.
 
 ## Tests
 

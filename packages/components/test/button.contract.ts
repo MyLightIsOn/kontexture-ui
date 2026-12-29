@@ -242,6 +242,68 @@ export function describeButton(tag: string) {
       expect(inner(root.querySelector(tag)!).ariaLabel).toBe("Remove");
     });
 
+    const named = (name: string) => page.getByRole("button", { name, exact: true });
+
+    it("is named by title only when it has nothing else", async () => {
+      button('title="Close panel"', "");
+      await expect.element(named("Close panel")).toBeInTheDocument();
+      button('title="Tip"', "Save");
+      await expect.element(named("Save")).toBeInTheDocument();
+    });
+
+    it("is named by aria-labelledby, over aria-label and an outside label", async () => {
+      mount(
+        `<div><span id="t1">Delete</span><span id="t2">row 3</span><label for="lb">Label</label>` +
+          `<${tag} id="lb" aria-labelledby="t1 t2" aria-label="Remove">x</${tag}></div>`,
+      );
+      await expect.element(named("Delete row 3")).toBeInTheDocument();
+    });
+
+    it("picks up a label that appears just after it", async () => {
+      const element = button('id="late"', "x");
+      element.insertAdjacentHTML("beforebegin", '<label for="late">Late name</label>');
+      await expect.poll(() => inner(element).ariaLabel).toBe("Late name");
+    });
+
+    it("follows changes to its label, and its removal, without focus", async () => {
+      const root = mount<HTMLElement>(
+        `<div><label for="live">Before</label><${tag} id="live">x</${tag}></div>`,
+      );
+      const label = root.querySelector("label")!;
+      const element = root.querySelector(tag)!;
+      label.firstChild!.textContent = "After";
+      await expect.poll(() => inner(element).ariaLabel).toBe("After");
+      label.remove();
+      await expect.poll(() => inner(element).ariaLabel).toBeNull();
+    });
+
+    it("reads a label added much later when it takes focus", async () => {
+      const element = button('id="later"', "x");
+      await settled();
+      element.insertAdjacentHTML("beforebegin", '<label for="later">Much later</label>');
+      await settled();
+      expect(inner(element).ariaLabel).toBeNull();
+      await userEvent.tab();
+      expect(inner(element).ariaLabel).toBe("Much later");
+    });
+
+    it("fills a layout that stretches it", () => {
+      const root = mount<HTMLElement>(
+        `<div style="display: flex; height: 80px; width: 300px">` +
+          `<${tag} style="flex: 1">Save</${tag}></div>`,
+      );
+      const box = inner(root.querySelector(tag)!).getBoundingClientRect();
+      expect([box.width, box.height]).toEqual([300, 80]);
+    });
+
+    it("removes the attribute when a property is set to undefined", () => {
+      const element = button('variant="danger" size="lg" type="submit"');
+      Object.assign(element, { variant: undefined, size: undefined, type: undefined });
+      for (const name of ["variant", "size", "type"]) {
+        expect(element.hasAttribute(name)).toBe(false);
+      }
+    });
+
     it("still clicks where attachInternals throws", async () => {
       const bare = `${tag}-bare`;
       const Base = customElements.get(tag)!;

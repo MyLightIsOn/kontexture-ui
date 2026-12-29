@@ -1,7 +1,8 @@
 // Secondary is the unqualified rule, so an unknown variant falls back to it.
 export const styles = `
+  /* A grid, so the button fills the host when a layout stretches it. */
   :host {
-    display: inline-block;
+    display: inline-grid;
   }
 
   :host([hidden]) {
@@ -13,6 +14,7 @@ export const styles = `
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    place-self: stretch;
     gap: var(--kx-space-control-gap);
     width: 100%;
     min-width: var(--kx-size-target-min);
