@@ -7,6 +7,10 @@
   "scripts": {
     "typecheck": "tsc -p tsconfig.json"
   },
+  "exports": {
+    ".": "./src/index.ts",
+    "./button/define": "./src/button/define.ts"
+  },
   "devDependencies": {
     "@kontexture/tokens": "workspace:*",
     "axe-core": "4.14.1",
