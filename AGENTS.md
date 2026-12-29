@@ -24,11 +24,6 @@ matters most: components read semantic `--kx-` tokens, never primitives or liter
 component is built, read the [shadow-root spike](docs/spikes/2026-12-26-shadow-root-spike.md):
 overlays have no form association and no reliable `rem`.
 
-## Commits and pull requests
-
-Follow the commit and branch rules in [CONTRIBUTING.md](CONTRIBUTING.md). Leave tool attribution
-footers and session links out of commits and pull requests.
-
 Planning documents stay local: `docs/superpowers/` is ignored by git.
 
 ## Decisions
