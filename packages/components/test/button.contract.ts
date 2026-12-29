@@ -140,6 +140,128 @@ export function describeButton(tag: string) {
       expect(styles).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(|hsl|oklch|--kx-primitive-/i);
     });
 
+    /** One task later, so a submit or reset that the button defers has happened. */
+    const settled = () => new Promise((resolve) => setTimeout(resolve));
+
+    function inForm(attributes = "", fields = "") {
+      const form = mount<HTMLFormElement>(
+        `<form>${fields}<${tag} ${attributes}>Send</${tag}></form>`,
+      );
+      return { form, element: form.querySelector<KxButton>(tag)!, submits: countSubmits(form) };
+    }
+
+    function countSubmits(form: HTMLFormElement) {
+      const count = { value: 0 };
+      form.addEventListener("submit", (event) => {
+        event.preventDefault();
+        count.value++;
+      });
+      return count;
+    }
+
+    it("submits its form on click, Enter and Space", async () => {
+      const { element, submits } = inForm('type="submit"');
+      await userEvent.click(element);
+      await settled();
+      await userEvent.keyboard("{Enter}");
+      await settled();
+      await userEvent.keyboard(" ");
+      await settled();
+      expect(submits.value).toBe(3);
+    });
+
+    it("leaves validation to the form", async () => {
+      const { element, submits } = inForm('type="submit"', "<input required />");
+      await userEvent.click(element);
+      await settled();
+      expect(submits.value).toBe(0);
+    });
+
+    it("resets its form", async () => {
+      const { form, element } = inForm('type="reset"', '<input value="before" />');
+      const input = form.querySelector("input")!;
+      input.value = "after";
+      await userEvent.click(element);
+      await settled();
+      expect(input.value).toBe("before");
+    });
+
+    it("does not submit without a type", async () => {
+      const { element, submits } = inForm();
+      await userEvent.click(element);
+      await settled();
+      expect(submits.value).toBe(0);
+    });
+
+    it("submits the form named by its form attribute", async () => {
+      const root = mount<HTMLElement>(
+        `<div><form id="far"></form><${tag} type="submit" form="far">Send</${tag}></div>`,
+      );
+      const submits = countSubmits(root.querySelector("form")!);
+      await userEvent.click(root.querySelector(tag)!);
+      await settled();
+      expect(submits.value).toBe(1);
+    });
+
+    it("lets a listener on an ancestor cancel the submit", async () => {
+      const { form, element, submits } = inForm('type="submit"');
+      form.parentElement!.addEventListener("click", (event) => event.preventDefault());
+      await userEvent.click(element);
+      await settled();
+      expect(submits.value).toBe(0);
+    });
+
+    it("follows a disabled fieldset", () => {
+      const fieldset = mount<HTMLFieldSetElement>(
+        `<fieldset disabled><${tag}>Save</${tag}></fieldset>`,
+      );
+      const element = fieldset.querySelector<KxButton>(tag)!;
+      expect(inner(element).disabled).toBe(true);
+      expect(element.disabled).toBe(false);
+      fieldset.disabled = false;
+      expect(inner(element).disabled).toBe(false);
+    });
+
+    it("ignores click() while disabled", async () => {
+      const { element, submits } = inForm('type="submit" disabled');
+      const clicks = countClicks(element);
+      element.click();
+      await settled();
+      expect([clicks.value, submits.value]).toEqual([0, 0]);
+    });
+
+    it("takes its name from an outside label", async () => {
+      mount(`<div><label for="named">Delete row</label><${tag} id="named">x</${tag}></div>`);
+      await expect.element(page.getByRole("button", { name: "Delete row" })).toBeInTheDocument();
+    });
+
+    it("prefers aria-label to an outside label", () => {
+      const root = mount<HTMLElement>(
+        `<div><label for="both">Delete row</label><${tag} id="both" aria-label="Remove">x</${tag}></div>`,
+      );
+      expect(inner(root.querySelector(tag)!).ariaLabel).toBe("Remove");
+    });
+
+    it("still clicks where attachInternals throws", async () => {
+      const bare = `${tag}-bare`;
+      const Base = customElements.get(tag)!;
+      customElements.define(
+        bare,
+        class extends Base {
+          attachInternals(): ElementInternals {
+            throw new Error("not supported");
+          }
+        },
+      );
+      const form = mount<HTMLFormElement>(`<form><${bare} type="submit">Send</${bare}></form>`);
+      const element = form.querySelector(bare)!;
+      const submits = countSubmits(form);
+      const clicks = countClicks(element);
+      await userEvent.click(element);
+      await settled();
+      expect([clicks.value, submits.value]).toEqual([1, 0]);
+    });
+
     it("has no axe violations in either theme", async () => {
       const markup = variants.flatMap((variant) => [
         ...sizes.map((size) => `<${tag} variant="${variant}" size="${size}">Save</${tag}>`),
