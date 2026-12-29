@@ -364,6 +364,48 @@ export function describeButton(tag: string, styles: string) {
       expect(clicks.value).toBe(0);
     });
 
+    it("works again when the disabled property is cleared", async () => {
+      const { element, submits } = await inForm('type="submit" disabled');
+      element.disabled = false;
+      await rendered(element);
+      expect(inner(element).disabled).toBe(false);
+      await userEvent.click(element);
+      await settled();
+      expect(submits.value).toBe(1);
+    });
+
+    it("clicks in the same tick it is enabled", async () => {
+      const element = await button("disabled");
+      const clicks = countClicks(element);
+      element.disabled = false;
+      element.click();
+      expect(clicks.value).toBe(1);
+    });
+
+    it("ends enabled when disabled and then un-marked at once", async () => {
+      const element = await button();
+      element.disabled = true;
+      element.removeAttribute("disabled");
+      await rendered(element);
+      expect(inner(element).disabled).toBe(false);
+    });
+
+    it("takes focus() straight after it is inserted", async () => {
+      const root = await mount<HTMLElement>("<div></div>");
+      const element = document.createElement(tag);
+      element.textContent = "Save";
+      root.append(element);
+      element.focus();
+      expect(document.activeElement).toBe(element);
+    });
+
+    it("takes focus() straight after it is enabled", async () => {
+      const element = await button("disabled");
+      element.removeAttribute("disabled");
+      element.focus();
+      expect(document.activeElement).toBe(element);
+    });
+
     /** A token's colour as the browser computes it. */
     async function token(name: string) {
       const probe = await mount<HTMLElement>(

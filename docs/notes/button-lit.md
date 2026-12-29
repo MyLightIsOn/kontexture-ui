@@ -6,7 +6,7 @@ Compared with [the vanilla build](button-vanilla.md). Both pass the same tests.
 
 | | Vanilla | Lit |
 | --- | --- | --- |
-| `button.ts`, lines without blanks and comments | 126 | 130 |
+| `button.ts`, lines without blanks and comments | 126 | 134 |
 | Bundle, minified and gzipped | 1.8 kB | 7.5 kB |
 
 The Lit bundle includes Lit itself, which later components share. Sizes are from esbuild and include
@@ -29,7 +29,10 @@ Vanilla changes the inner button as soon as something changes. Lit marks the ele
 update and renders once, a moment later. Several changes cost one render, but the inner button and
 the reflected attributes are behind until `updateComplete` resolves. So after
 `button.variant = "danger"`, the attribute is not there yet, and the styles that select on it have
-not applied.
+not applied. `disabled` is the exception: its setter writes the attribute at once.
+
+Before the first render there is no inner button, so the element measures 0 by 0. A property set
+before the element was defined is not readable until then.
 
 The shared tests had to wait for `updateComplete` to run against both.
 
@@ -45,6 +48,18 @@ The shared tests had to wait for `updateComplete` to run against both.
 - **Attributes that are already native properties.** `title` and `aria-label` are added to
   `observedAttributes` by hand so that a change causes a render.
 - **State Lit cannot see.** Label changes and a disabled fieldset need `requestUpdate()`.
+
+Two of these were bugs that the first version of the shared tests did not catch:
+
+- **Reflecting `disabled`.** The browser reports the host's own `disabled` attribute through
+  `formDisabledCallback`. Lit reflects in the middle of an update, so that report arrived too late
+  to render, and `button.disabled = false` left the button disabled. `disabled` is no longer
+  reflected by Lit.
+- **`focus()` before a render.** There was nothing to focus yet. `focus()` now renders first if a
+  change is waiting.
+
+Before an element is connected, Lit has not reflected anything, so `cloneNode()` of a new element
+drops properties set on it. Vanilla keeps them.
 
 ## The vanilla version
 

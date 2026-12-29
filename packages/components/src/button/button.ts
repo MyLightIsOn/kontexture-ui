@@ -32,7 +32,9 @@ export class KxButton extends LitElement {
     _variant: { attribute: "variant", reflect: true },
     _size: { attribute: "size", reflect: true },
     _type: { attribute: "type", reflect: true },
-    _disabled: { attribute: "disabled", reflect: true, type: Boolean },
+    // Not reflected: the setter writes the attribute at once. A late write reaches the browser in the
+    // middle of a render, and the button stays disabled.
+    _disabled: { attribute: "disabled", type: Boolean },
     variant: replayed,
     size: replayed,
     type: replayed,
@@ -93,6 +95,12 @@ export class KxButton extends LitElement {
     if (!this.#isDisabled()) super.click();
   }
 
+  // Renders first if a change is waiting, so there is an enabled button to take the focus.
+  override focus(options?: FocusOptions) {
+    if (this.isConnected && this.isUpdatePending) this.performUpdate();
+    super.focus(options);
+  }
+
   get variant(): ButtonVariant {
     return oneOf(this._variant, variants, "secondary");
   }
@@ -122,7 +130,7 @@ export class KxButton extends LitElement {
   }
 
   set disabled(value: boolean) {
-    this._disabled = Boolean(value);
+    this.toggleAttribute("disabled", Boolean(value));
   }
 
   override render() {

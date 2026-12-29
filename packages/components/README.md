@@ -28,7 +28,7 @@ Unlike a native button, `type` defaults to `button`, so nothing submits by accid
 Name an icon-only button with `aria-label`, `aria-labelledby`, an outside `<label>` or `title`.
 
 Lit renders a moment after a change. Await `button.updateComplete` before reading the inner button or
-a reflected attribute.
+a reflected attribute, or measuring the button after inserting it.
 
 ### Known limits
 
