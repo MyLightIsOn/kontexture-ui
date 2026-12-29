@@ -9,7 +9,7 @@ tokens. Work in progress. See the [decision record](docs/decision-record.md).
 
 v0.1 is still being built. Today the repo holds the design tokens, a build that turns them into CSS,
 and checks that include color contrast in light and dark.
-There are no components yet and nothing is published to npm.
+There is one component so far, a Button built without Lit, and nothing is published to npm.
 
 v0.1 is meant to be:
 
@@ -50,7 +50,7 @@ CI runs the install, typecheck, lint, format check, tests, build and the fixture
 
 ## Packages
 
-`packages/tokens` holds the token files and their checks. `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). The other packages are empty shells. The tests run from the root with `pnpm test`.
+`packages/tokens` holds the token files and their checks. `packages/components` holds the [components](packages/components/README.md). `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). The two apps are empty shells. The tests run from the root with `pnpm test`.
 
 | Path                  | Will hold                                  | Run                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------- |
