@@ -482,6 +482,19 @@ export function describeButton(tag: string, styles: string) {
       expect(element.getAttribute("type")).toBe("reset");
     });
 
+    it("writes attributes at once, so a clone of a new element keeps them", () => {
+      const element = document.createElement(tag) as KxButton;
+      Object.assign(element, { variant: "danger", size: "lg", type: "submit" });
+      const copy = element.cloneNode(true) as Element;
+      for (const [name, value] of Object.entries({
+        variant: "danger",
+        size: "lg",
+        type: "submit",
+      })) {
+        expect(copy.getAttribute(name)).toBe(value);
+      }
+    });
+
     /** A token's colour as the browser computes it. */
     async function token(name: string) {
       const probe = await mount<HTMLElement>(
