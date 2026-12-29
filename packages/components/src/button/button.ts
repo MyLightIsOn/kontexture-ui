@@ -26,31 +26,27 @@ export class KxButton extends LitElement {
   static override shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
   static override styles = styles;
 
+  // The attributes hold the state. The setters write them at once, as a native element does, so a
+  // clone keeps them and nothing waits for a render. Lit is only told to render again.
   static override properties = {
-    // What was asked for, which Lit keeps in step with the attribute. The public getters turn an
-    // unknown or missing value into the default without writing it back to the element.
-    _variant: { attribute: "variant", reflect: true },
-    _size: { attribute: "size", reflect: true },
-    _type: { attribute: "type", reflect: true },
-    // Not reflected: the setter writes the attribute at once. A late write reaches the browser in the
-    // middle of a render, and the button stays disabled.
-    _disabled: { attribute: "disabled", type: Boolean },
     variant: replayed,
     size: replayed,
     type: replayed,
     disabled: replayed,
   };
 
-  // These change the name but are native properties already, so they are only watched.
   static override get observedAttributes() {
-    return [...super.observedAttributes, "aria-label", "aria-labelledby", "title"];
+    return [
+      ...super.observedAttributes,
+      "variant",
+      "size",
+      "type",
+      "disabled",
+      "aria-label",
+      "aria-labelledby",
+      "title",
+    ];
   }
-
-  // `declare`, because a class field would hide the accessor Lit creates.
-  declare private _variant: string | null | undefined;
-  declare private _size: string | null | undefined;
-  declare private _type: string | null | undefined;
-  declare private _disabled: boolean | undefined;
 
   #internals: ElementInternals | undefined;
   #disabledByForm = false;
@@ -105,35 +101,41 @@ export class KxButton extends LitElement {
   }
 
   get variant(): ButtonVariant {
-    return oneOf(this._variant, variants, "secondary");
+    return oneOf(this.getAttribute("variant"), variants, "secondary");
   }
 
   set variant(value: ButtonVariant) {
-    this._variant = value;
+    this.#write("variant", value);
   }
 
   get size(): ButtonSize {
-    return oneOf(this._size, sizes, "md");
+    return oneOf(this.getAttribute("size"), sizes, "md");
   }
 
   set size(value: ButtonSize) {
-    this._size = value;
+    this.#write("size", value);
   }
 
   get type(): ButtonType {
-    return oneOf(this._type, types, "button");
+    return oneOf(this.getAttribute("type"), types, "button");
   }
 
   set type(value: ButtonType) {
-    this._type = value;
+    this.#write("type", value);
   }
 
   get disabled(): boolean {
-    return Boolean(this._disabled);
+    return this.hasAttribute("disabled");
   }
 
   set disabled(value: boolean) {
     this.toggleAttribute("disabled", Boolean(value));
+  }
+
+  // Frameworks set undefined to mean "not given".
+  #write(name: string, value: string | null | undefined) {
+    if (value == null) this.removeAttribute(name);
+    else this.setAttribute(name, value);
   }
 
   override render() {
