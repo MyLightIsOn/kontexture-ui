@@ -262,6 +262,44 @@ export function describeButton(tag: string) {
       expect([clicks.value, submits.value]).toEqual([1, 0]);
     });
 
+    /** A token's colour as the browser computes it. */
+    function token(name: string) {
+      const probe = mount<HTMLElement>(`<i style="color: var(--kx-color-action-${name})"></i>`);
+      return getComputedStyle(probe).color;
+    }
+
+    it.each(variants)("has the %s colours at rest, hovered and pressed", async (variant) => {
+      const root = mount<HTMLElement>(
+        `<div><${tag} variant="${variant}">Save</${tag}><p style="margin-top: 100px">Away</p></div>`,
+      );
+      const element = root.querySelector(tag)!;
+      const background = () => getComputedStyle(inner(element)).backgroundColor;
+      const expected = (state: string) => token(`${variant}-background-${state}`);
+
+      await userEvent.hover(root.querySelector("p")!);
+      await expect.poll(background).toBe(expected("default"));
+      expect(getComputedStyle(inner(element)).color).toBe(token(`${variant}-foreground-default`));
+      await userEvent.hover(element);
+      await expect.poll(background).toBe(expected("hover"));
+      await userEvent.unhover(element);
+      await userEvent.hover(root.querySelector("p")!);
+      inner(element).focus();
+      await userEvent.keyboard("[Space>]");
+      await expect.poll(background).toBe(expected("pressed"));
+      await userEvent.keyboard("[/Space]");
+    });
+
+    it.each(variants)("has the %s disabled colours", (variant) => {
+      const style = getComputedStyle(inner(button(`variant="${variant}" disabled`)));
+      expect(style.backgroundColor).toBe(token(`${variant}-background-disabled`));
+      expect(style.color).toBe(token(`${variant}-foreground-disabled`));
+    });
+
+    it("looks like the default with an unknown variant", () => {
+      const style = getComputedStyle(inner(button('variant="x"')));
+      expect(style.backgroundColor).toBe(token("secondary-background-default"));
+    });
+
     it("has no axe violations in either theme", async () => {
       const markup = variants.flatMap((variant) => [
         ...sizes.map((size) => `<${tag} variant="${variant}" size="${size}">Save</${tag}>`),

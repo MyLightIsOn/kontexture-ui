@@ -28,6 +28,14 @@ describe("accessibility helper", () => {
     expect(found.map((v) => [v.theme, v.rule])).toEqual([["dark", "color-contrast"]]);
   });
 
+  it("reports text the same colour as its background", async () => {
+    const found = await findViolations('<p style="color: #777; background: #777">Text</p>');
+    expect(found.map((v) => [v.theme, v.rule])).toEqual([
+      ["light", "color-contrast"],
+      ["dark", "color-contrast"],
+    ]);
+  });
+
   it("throws with the theme, rule and element", async () => {
     await expect(expectNoViolations("<button></button>")).rejects.toThrow(
       /light button-name button/,

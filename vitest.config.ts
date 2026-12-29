@@ -12,10 +12,12 @@ export default defineConfig({
       },
       {
         // Bundled up front, so Vite does not reload a test part way through a first run.
+        // Rooted in the package, where axe-core is installed, so the name below resolves.
+        root: "packages/components",
         optimizeDeps: { include: ["axe-core"] },
         test: {
           name: "browser",
-          include: ["packages/components/test/**/*.browser.test.ts"],
+          include: ["test/**/*.browser.test.ts"],
           browser: {
             enabled: true,
             headless: true,
