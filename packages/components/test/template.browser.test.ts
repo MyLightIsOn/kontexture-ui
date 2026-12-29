@@ -1,7 +1,7 @@
 import { afterEach, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import "../src/template/define";
-import type { KxTemplate } from "../src/template/element";
+import type { KxTemplate } from "../src/template/template";
 import { styles } from "../src/template/styles";
 import { expectNoViolations } from "./a11y";
 

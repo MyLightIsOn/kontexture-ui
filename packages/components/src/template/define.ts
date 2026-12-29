@@ -1,4 +1,4 @@
-import { KxTemplate } from "./element";
+import { KxTemplate } from "./template";
 
 if (!customElements.get("kx-template")) customElements.define("kx-template", KxTemplate);
 
