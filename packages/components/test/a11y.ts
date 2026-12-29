@@ -1,0 +1,60 @@
+import "@kontexture/tokens/tokens.css";
+import axe from "axe-core";
+
+export type Theme = "light" | "dark";
+
+export interface Violation {
+  theme: Theme;
+  rule: string;
+  target: string;
+}
+
+// Contrast has to be judged on a real surface, so the page uses the tokens a real app would.
+document.body.style.background = "var(--kx-color-surface-canvas)";
+document.body.style.color = "var(--kx-color-text-primary)";
+
+function setTheme(theme: Theme | null) {
+  if (theme === "dark") document.documentElement.dataset.kxTheme = "dark";
+  else delete document.documentElement.dataset.kxTheme;
+}
+
+/** Renders the markup in each theme and returns what axe finds, through open shadow roots. */
+export async function findViolations(markup: string): Promise<Violation[]> {
+  const found: Violation[] = [];
+  const before = document.documentElement.dataset.kxTheme;
+  try {
+    for (const theme of ["light", "dark"] as const) {
+      // Set the theme before rendering, so no colour transition is caught half way.
+      setTheme(theme);
+      const container = document.createElement("div");
+      container.innerHTML = markup;
+      document.body.append(container);
+      try {
+        // Lit elements render after a microtask.
+        await Promise.all(
+          [...container.querySelectorAll("*")].map(
+            (element) => (element as { updateComplete?: Promise<unknown> }).updateComplete,
+          ),
+        );
+        const { violations } = await axe.run(container);
+        for (const violation of violations) {
+          for (const node of violation.nodes) {
+            found.push({ theme, rule: violation.id, target: node.target.flat().join(" ") });
+          }
+        }
+      } finally {
+        container.remove();
+      }
+    }
+  } finally {
+    setTheme(before === "dark" ? "dark" : null);
+  }
+  return found;
+}
+
+export async function expectNoViolations(markup: string): Promise<void> {
+  const found = await findViolations(markup);
+  if (found.length === 0) return;
+  const lines = found.map(({ theme, rule, target }) => `${theme} ${rule} ${target}`);
+  throw new Error(`axe found violations:\n${lines.join("\n")}`);
+}
