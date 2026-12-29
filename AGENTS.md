@@ -20,7 +20,8 @@ matters most: components read semantic `--kx-` tokens, never primitives or liter
 
 ## Components
 
-[The components README](packages/components/README.md) covers what exists. Before changing how a
+[The components README](packages/components/README.md) covers what exists. To write or change a
+component, follow [AUTHORING.md](packages/components/AUTHORING.md). Before changing how a
 component is built, read the [shadow-root spike](docs/spikes/2026-12-26-shadow-root-spike.md):
 overlays have no form association and no reliable `rem`.
 

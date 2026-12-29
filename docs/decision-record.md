@@ -244,13 +244,22 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 **Label forwarding accepted (Dec 26, 2026, #16).** A native label focuses a form-associated element and the element submits its value, but the label names the outer element, not the input inside its shadow root, so that input has no accessible name. The component copies the text from `internals.labels` to the input’s `aria-label`, and this counts as a native label working.
 
 - **Why.** The association itself is native and the gap is only the name, which the component can close in a few lines without giving up Shadow DOM or the composition rule. The alternative was reopening D18.
-- **Cost.** Every control labelled from outside must do this. The spike copies the text when the input first renders and when it takes focus, so a label changed in between is stale until the next focus. The authoring pattern (#21) and Field and Input (#26) need to carry it.
+- **Cost.** Every control labelled from outside must do this. The spike copied the text when the input first rendered and when it took focus. The authoring pattern (#21) also watches the labels, so a change shows at once; only a label added some time later waits for focus. Field and Input (#26) needs to carry it.
 
 ### Lit or vanilla
 
 - **Lit** is about 5 KB minified and compressed. It handles reactive properties, attribute reflection, batched updates and scoped styles, and its reactive controllers fit the controller plan. It is a dependency with its own model, decorators can cause configuration friction (static property declarations avoid them), and its server-rendering support still sits in experimental packages.
 - **Vanilla** has no dependency and shows every lifecycle callback. The cost is rebuilding what Lit provides. Naive innerHTML re-renders destroy focus and selection, which is a real bug class in an accessibility library.
 - **Exercise (Decided).** Build Button in vanilla first, then rebuild it in Lit. The comparison shows what Lit replaces and becomes a case-study section.
+
+### Component authoring pattern
+
+**Decided (Dec 29, 2026, #21).** The pattern is written down in the [authoring guide](../packages/components/AUTHORING.md), with a tested template.
+
+- **Shared base class.** Form association, disabled, focus and naming from outside live in one class that controls extend. Waiting for a second component would have shown more surely what is shared, but Input would have needed about half of Button again in the meantime.
+- **Attributes hold the state.** Setters write them at once, and Lit's `reflect` is not used. Reflection writes late: a cloned element lost its properties (#64), and a disabled button could not be re-enabled. Lit still handles rendering and styles.
+- **Events.** Native events where they exist. Otherwise `kx-` events that bubble, are composed, carry a `detail` object and fire only for user action.
+- **No submitter.** A custom element cannot be one, so `event.submitter` is null. Submitting through a hidden native button would send `name` and `value` but report the stand-in, so the limit is accepted until a form needs several submit buttons (#61).
 
 ### Token pipeline, styling, docs, monorepo
 
