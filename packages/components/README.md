@@ -1,7 +1,7 @@
 # @kontexture/components
 
-Web components for Kontexture UI. So far: Button, built without a framework (#19). The Lit rebuild
-is #20.
+Web components for Kontexture UI. So far: Button, built with Lit (#20). The first build, without a
+framework (#19), is kept in `src/button-vanilla` for comparison and is not exported.
 
 ## Button
 
@@ -27,6 +27,9 @@ Unlike a native button, `type` defaults to `button`, so nothing submits by accid
 
 Name an icon-only button with `aria-label`, `aria-labelledby`, an outside `<label>` or `title`.
 
+Lit renders a moment after a change. Await `button.updateComplete` before reading the inner button or
+a reflected attribute.
+
 ### Known limits
 
 - Pressing Enter in a text field does not treat `kx-button` as the form's submit button.
@@ -37,4 +40,4 @@ Name an icon-only button with `aria-label`, `aria-labelledby`, an outside `<labe
 ## Tests
 
 `pnpm test` runs them in Chromium. `test/a11y.ts` runs axe on any markup in light and dark, and
-`test/button.contract.ts` holds Button's tests, written against the tag name.
+`test/button.contract.ts` holds Button's tests, which run against both builds.
