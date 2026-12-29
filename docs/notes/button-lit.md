@@ -44,8 +44,7 @@ The shared tests had to wait for `updateComplete` to run against both.
   late. Both caused trouble, so it is no longer used.
 - **Properties set before definition.** Lit only replays properties it knows about, so the public
   accessors are listed too, with `noAccessor`.
-- **Class fields.** Reactive properties are declared with `declare`. A real class field would hide
-  Lit's accessor.
+- **Class fields.** A class field with the name of a reactive property would hide Lit's accessor.
 - **Attributes that are already native properties.** `title` and `aria-label` are added to
   `observedAttributes` by hand so that a change causes a render.
 - **State Lit cannot see.** Label changes and a disabled fieldset need `requestUpdate()`.

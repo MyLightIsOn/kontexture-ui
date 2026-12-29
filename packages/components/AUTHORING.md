@@ -8,12 +8,12 @@ component.
 
 For a component called `Thing`:
 
-| File                                 | Holds                                                 |
-| ------------------------------------ | ----------------------------------------------------- |
-| `src/thing/element.ts` or `thing.ts` | The class, `KxThing`                                  |
-| `src/thing/styles.ts`                | Its styles, as Lit's `css`                            |
-| `src/thing/define.ts`                | Registers `kx-thing`, unless it is already registered |
-| `test/thing.browser.test.ts`         | Its tests                                             |
+| File                         | Holds                                                 |
+| ---------------------------- | ----------------------------------------------------- |
+| `src/thing/thing.ts`         | The class, `KxThing`                                  |
+| `src/thing/styles.ts`        | Its styles, as Lit's `css`                            |
+| `src/thing/define.ts`        | Registers `kx-thing`, unless it is already registered |
+| `test/thing.browser.test.ts` | Its tests                                             |
 
 Export the class from `src/index.ts`, and add `./thing/define` to `exports` in `package.json`.
 Importing a class must not register anything.
