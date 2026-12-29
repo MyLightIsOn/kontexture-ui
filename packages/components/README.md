@@ -1,5 +1,40 @@
 # @kontexture/components
 
-Will hold the Lit web components, starting with Button in #19 and #20.
+Web components for Kontexture UI. So far: Button, built without a framework (#19). The Lit rebuild
+is #20.
 
-The package is an empty shell. The only thing to run today is `pnpm --filter @kontexture/components typecheck`.
+## Button
+
+Load the tokens once on the page, then register the element:
+
+```ts
+import "@kontexture/tokens/tokens.css";
+import "@kontexture/components/button/define";
+```
+
+```html
+<kx-button variant="primary">Save</kx-button>
+```
+
+| Attribute  | Values                                | Default     |
+| ---------- | ------------------------------------- | ----------- |
+| `variant`  | `primary`, `secondary`, `danger`      | `secondary` |
+| `size`     | `sm` (28px), `md` (32px), `lg` (40px) | `md`        |
+| `type`     | `button`, `submit`, `reset`           | `button`    |
+| `disabled` | present or absent                     | absent      |
+
+Unlike a native button, `type` defaults to `button`, so nothing submits by accident.
+
+Name an icon-only button with `aria-label`, `aria-labelledby`, an outside `<label>` or `title`.
+
+### Known limits
+
+- Pressing Enter in a text field does not treat `kx-button` as the form's submit button.
+- In extension overlays, Button clicks but does not submit or reset.
+- A label added some time after the button is picked up only when the button next takes focus.
+- A submit carries no submitter, so the button's `name` and `value` are not sent.
+
+## Tests
+
+`pnpm test` runs them in Chromium. `test/a11y.ts` runs axe on any markup in light and dark, and
+`test/button.contract.ts` holds Button's tests, written against the tag name.

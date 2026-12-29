@@ -7,7 +7,10 @@ You need Node 24 LTS. The pnpm version is pinned in `package.json`.
 ```sh
 nvm use
 pnpm install
+pnpm --filter @kontexture/components exec playwright install chromium
 ```
+
+`pnpm test` runs the component tests in that Chromium.
 
 Before you open a pull request, run what CI runs:
 
@@ -20,7 +23,7 @@ pnpm build
 pnpm fixture:check
 ```
 
-The last one needs a browser. The [fixture README](fixtures/extension/README.md) says how to install it.
+`pnpm test` and `pnpm fixture:check` need a browser. The [fixture README](fixtures/extension/README.md) covers the second.
 
 If you changed a color or a contrast pair, run `pnpm report` and commit the result.
 
