@@ -30,6 +30,7 @@ A control extends `FormElement` (`src/shared/form-element.ts`). It gives:
 
 - form association, and still works where `attachInternals` throws
 - `disabled`, from the attribute or a fieldset (`isDisabled`)
+- a `name` property that writes the attribute, which is what a form reads
 - `click()` that does nothing while disabled
 - `focus()` that works straight after insertion
 - rendering on connect, so the element has its size at once
@@ -64,9 +65,11 @@ A component that is not a control, such as Panel, extends `LitElement`.
 ## Forms
 
 - A value goes to `internals.setFormValue()` when the attribute changes, not on render.
-- `formResetCallback()` goes back to how the element started.
+- `formResetCallback()` goes back to how the element was when first connected.
 - A button inside a shadow root cannot submit a form outside it. Call `requestSubmit()` yourself, a
   task after the click, so a caller's `preventDefault()` still cancels it. See Button.
+- Do the same for any action a caller should be able to cancel. A toggle, like the template, acts at
+  once, as a checkbox shows its new state at once.
 
 ## Accepted limits
 
@@ -76,6 +79,8 @@ A component that is not a control, such as Panel, extends `LitElement`.
 - Overlays have no form association. See the
   [shadow-root spike](../../docs/spikes/2026-12-26-shadow-root-spike.md).
 - A label added some time after the element is picked up only when it next takes focus.
+- An element upgraded without being connected does not apply earlier properties until it is
+  (#65).
 
 ## Tests
 

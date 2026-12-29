@@ -53,10 +53,58 @@ it("says nothing when a caller sets the property", async () => {
   expect(changes).toEqual([]);
 });
 
-it("does nothing while disabled", () => {
-  const { element, changes } = mount("<kx-template disabled>Bold</kx-template>");
+it.each([
+  ["its own attribute", "<kx-template disabled><span>Bold</span></kx-template>"],
+  ["a fieldset", "<fieldset disabled><kx-template><span>Bold</span></kx-template></fieldset>"],
+])("does nothing while disabled by %s", (_, html) => {
+  const { element, changes } = mount(html);
+  const click = () => new MouseEvent("click", { bubbles: true, composed: true });
   element.click();
+  // These get past the click() override, so only the component's own check stops them.
+  element.dispatchEvent(click());
+  element.querySelector("span")!.dispatchEvent(click());
   expect([element.pressed, changes]).toEqual([false, []]);
+});
+
+it("is submitted under a name set as a property", () => {
+  const { container, element } = mount("<form><kx-template>Bold</kx-template></form>");
+  element.name = "style";
+  element.pressed = true;
+  expect(element.getAttribute("name")).toBe("style");
+  expect(data(container)).toEqual([["style", "on"]]);
+});
+
+it("keeps properties set before it is defined", () => {
+  const { container } = mount("<form><kx-template-later>Bold</kx-template-later></form>");
+  const element = container.querySelector("kx-template-later") as KxTemplate;
+  Object.assign(element, { pressed: true, name: "style", value: "bold" });
+  const Base = customElements.get("kx-template")!;
+  customElements.define("kx-template-later", class extends Base {});
+  expect(data(container)).toEqual([["style", "bold"]]);
+});
+
+it("keeps its attributes when cloned before it is connected", () => {
+  const element = document.createElement("kx-template");
+  Object.assign(element, { pressed: true, name: "style", value: "bold" });
+  const copy = element.cloneNode(true) as Element;
+  expect(["pressed", "name", "value"].map((name) => copy.getAttribute(name))).toEqual([
+    "",
+    "style",
+    "bold",
+  ]);
+});
+
+it("hides with the hidden attribute", () => {
+  const { element } = mount("<kx-template hidden>Bold</kx-template>");
+  expect(getComputedStyle(element).display).toBe("none");
+});
+
+it("toggles when its label is clicked", async () => {
+  const { container, element } = mount(
+    '<label for="l">Bold</label><kx-template id="l">B</kx-template>',
+  );
+  await userEvent.click(container.querySelector("label")!);
+  expect(element.pressed).toBe(true);
 });
 
 it("sends its value with the form only while pressed", () => {

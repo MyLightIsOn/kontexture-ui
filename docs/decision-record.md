@@ -244,7 +244,7 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 **Label forwarding accepted (Dec 26, 2026, #16).** A native label focuses a form-associated element and the element submits its value, but the label names the outer element, not the input inside its shadow root, so that input has no accessible name. The component copies the text from `internals.labels` to the input’s `aria-label`, and this counts as a native label working.
 
 - **Why.** The association itself is native and the gap is only the name, which the component can close in a few lines without giving up Shadow DOM or the composition rule. The alternative was reopening D18.
-- **Cost.** Every control labelled from outside must do this. The spike copied the text when the input first rendered and when it took focus. The authoring pattern (#21) also watches the labels, so a change shows at once; only a label added some time later waits for focus. Field and Input (#26) needs to carry it.
+- **Cost.** Every control labelled from outside must do this. The spike copied the text when the input first rendered and when it took focus. Button also watches the labels (#20, now in the authoring pattern), so a change shows at once; only a label added some time later waits for focus. Field and Input (#26) needs to carry it.
 
 ### Lit or vanilla
 
@@ -324,7 +324,7 @@ The index lists 26 decisions, 25 Decided and 1 Provisional, each with the sectio
 | D16 | Hybrid Figma workflow, repo as source of truth | Decided | Figma foundations |
 | D17 | Web components as the component technology | Decided | Stack decisions |
 | D18 | Shadow DOM with the composition rule | Decided | Stack decisions |
-| D19 | Lit, with Button built in vanilla first | Decided | Stack decisions |
+| D19 | Lit, with Button built in vanilla first, and one authoring pattern | Decided | Stack decisions |
 | D20 | Behavior as plain TypeScript controllers | Decided | Stack decisions |
 | D21 | Terrazzo for the token pipeline | Decided | Stack decisions |
 | D22 | Plain CSS through Lit, no utility framework | Decided | Stack decisions |

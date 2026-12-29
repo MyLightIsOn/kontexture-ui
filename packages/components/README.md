@@ -3,6 +3,9 @@
 Web components for Kontexture UI. So far: Button, built with Lit (#20). The first build, without a
 framework (#19), is kept in `src/button-vanilla` for comparison and is not exported.
 
+`src/shared` holds the base class for form controls, and `src/template` the toggle button that new
+components start from. Neither is exported.
+
 ## Button
 
 Load the tokens once on the page, then register the element:

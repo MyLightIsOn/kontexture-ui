@@ -24,7 +24,7 @@ export class FormElement extends LitElement {
   static override shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
 
   // A subclass lists its own accessors the same way. Lit merges the lists.
-  static override properties: PropertyDeclarations = { disabled: replayed };
+  static override properties: PropertyDeclarations = { disabled: replayed, name: replayed };
 
   // Lit is told to render when these change. A subclass adds its own to `super.observedAttributes`.
   static override get observedAttributes() {
@@ -88,6 +88,15 @@ export class FormElement extends LitElement {
   override focus(options?: FocusOptions) {
     if (this.isConnected && this.isUpdatePending) this.performUpdate();
     super.focus(options);
+  }
+
+  // The form reads the attribute, so a name set as a property has to reach it.
+  get name(): string {
+    return this.getAttribute("name") ?? "";
+  }
+
+  set name(value: string) {
+    this.write("name", value);
   }
 
   get disabled(): boolean {
