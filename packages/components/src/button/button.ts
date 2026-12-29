@@ -1,3 +1,4 @@
+import { html, LitElement, nothing } from "lit";
 import { styles } from "./styles";
 
 const variants = ["primary", "secondary", "danger"] as const;
@@ -8,37 +9,54 @@ export type ButtonVariant = (typeof variants)[number];
 export type ButtonSize = (typeof sizes)[number];
 export type ButtonType = (typeof types)[number];
 
-let sheet: CSSStyleSheet | undefined;
-
-function sharedSheet() {
-  if (!sheet) {
-    sheet = new CSSStyleSheet();
-    sheet.replaceSync(styles);
-  }
-  return sheet;
+function oneOf<T extends string>(value: unknown, allowed: readonly T[], fallback: T): T {
+  return allowed.find((item) => item === value) ?? fallback;
 }
 
 function textOf(elements: Element[]) {
   return elements.map((element) => element.textContent?.trim()).join(" ") || null;
 }
 
-export class KxButton extends HTMLElement {
-  static formAssociated = true;
-  static observedAttributes = ["disabled", "aria-label", "aria-labelledby", "title"];
+// Lists a public accessor without replacing it, so that Lit replays a value set before the element
+// was defined through its setter.
+const replayed = { attribute: false, noAccessor: true } as const;
 
-  #button: HTMLButtonElement;
+export class KxButton extends LitElement {
+  static formAssociated = true;
+  static override shadowRootOptions = { ...LitElement.shadowRootOptions, delegatesFocus: true };
+  static override styles = styles;
+
+  static override properties = {
+    // What was asked for, which Lit keeps in step with the attribute. The public getters turn an
+    // unknown or missing value into the default without writing it back to the element.
+    _variant: { attribute: "variant", reflect: true },
+    _size: { attribute: "size", reflect: true },
+    _type: { attribute: "type", reflect: true },
+    _disabled: { attribute: "disabled", reflect: true, type: Boolean },
+    variant: replayed,
+    size: replayed,
+    type: replayed,
+    disabled: replayed,
+  };
+
+  // These change the name but are native properties already, so they are only watched.
+  static override get observedAttributes() {
+    return [...super.observedAttributes, "aria-label", "aria-labelledby", "title"];
+  }
+
+  // `declare`, because a class field would hide the accessor Lit creates.
+  declare private _variant: string | null | undefined;
+  declare private _size: string | null | undefined;
+  declare private _type: string | null | undefined;
+  declare private _disabled: boolean | undefined;
+
   #internals: ElementInternals | undefined;
   #disabledByForm = false;
   // Watches the elements that name the button, which are outside its shadow root.
-  #nameSources = new MutationObserver(() => this.#sync());
+  #nameSources = new MutationObserver(() => this.requestUpdate());
 
   constructor() {
     super();
-    const root = this.attachShadow({ mode: "open", delegatesFocus: true });
-    root.adoptedStyleSheets = [sharedSheet()];
-    // Always type="button": a button in here cannot reach a form outside the shadow root.
-    root.innerHTML = `<button type="button" part="button"><slot></slot></button>`;
-    this.#button = root.querySelector("button")!;
     try {
       // The method exists under the custom elements polyfill too, and throws.
       this.#internals = this.attachInternals();
@@ -46,28 +64,29 @@ export class KxButton extends HTMLElement {
       this.#internals = undefined;
     }
     this.addEventListener("click", this.#act);
-    this.addEventListener("focus", () => this.#sync());
+    this.addEventListener("focus", () => this.requestUpdate());
   }
 
-  connectedCallback() {
-    for (const name of ["variant", "size", "type", "disabled"] as const) this.#upgrade(name);
-    // An outside label can only be read once the element is in the document.
-    this.#sync();
+  override connectedCallback() {
+    super.connectedCallback();
+    this.requestUpdate();
     // And once more, for a label or a labelling element that is added straight after it.
-    setTimeout(() => this.#sync());
+    setTimeout(() => this.requestUpdate());
   }
 
-  disconnectedCallback() {
+  override disconnectedCallback() {
+    super.disconnectedCallback();
     this.#nameSources.disconnect();
   }
 
-  attributeChangedCallback() {
-    this.#sync();
+  override attributeChangedCallback(name: string, old: string | null, value: string | null) {
+    super.attributeChangedCallback(name, old, value);
+    this.requestUpdate();
   }
 
   formDisabledCallback(disabled: boolean) {
     this.#disabledByForm = disabled;
-    this.#sync();
+    this.requestUpdate();
   }
 
   override click() {
@@ -75,64 +94,52 @@ export class KxButton extends HTMLElement {
   }
 
   get variant(): ButtonVariant {
-    return this.#oneOf("variant", variants, "secondary");
+    return oneOf(this._variant, variants, "secondary");
   }
 
   set variant(value: ButtonVariant) {
-    this.#reflect("variant", value);
+    this._variant = value;
   }
 
   get size(): ButtonSize {
-    return this.#oneOf("size", sizes, "md");
+    return oneOf(this._size, sizes, "md");
   }
 
   set size(value: ButtonSize) {
-    this.#reflect("size", value);
+    this._size = value;
   }
 
   get type(): ButtonType {
-    return this.#oneOf("type", types, "button");
+    return oneOf(this._type, types, "button");
   }
 
   set type(value: ButtonType) {
-    this.#reflect("type", value);
+    this._type = value;
   }
 
   get disabled(): boolean {
-    return this.hasAttribute("disabled");
+    return Boolean(this._disabled);
   }
 
   set disabled(value: boolean) {
-    this.toggleAttribute("disabled", value);
+    this._disabled = Boolean(value);
   }
 
-  // Frameworks set undefined to mean "not given".
-  #reflect(name: string, value: string | null | undefined) {
-    if (value == null) this.removeAttribute(name);
-    else this.setAttribute(name, value);
-  }
-
-  #oneOf<T extends string>(name: string, allowed: readonly T[], fallback: T): T {
-    const value = this.getAttribute(name);
-    return allowed.find((item) => item === value) ?? fallback;
-  }
-
-  // A property set before the element was defined sits on the instance and hides the accessor.
-  #upgrade<K extends "variant" | "size" | "type" | "disabled">(name: K) {
-    if (!Object.hasOwn(this, name)) return;
-    const value = this[name];
-    delete (this as Partial<this>)[name];
-    (this as KxButton)[name] = value;
+  override render() {
+    // Always type="button": a button in here cannot reach a form outside the shadow root.
+    return html`<button
+      type="button"
+      part="button"
+      ?disabled=${this.#isDisabled()}
+      title=${this.title || nothing}
+      aria-label=${this.#name() ?? nothing}
+    >
+      <slot></slot>
+    </button>`;
   }
 
   #isDisabled() {
     return this.disabled || this.#disabledByForm;
-  }
-
-  #sync() {
-    this.#button.disabled = this.#isDisabled();
-    this.#button.title = this.title;
-    this.#button.ariaLabel = this.#name();
   }
 
   // Labels and labelling elements point at this element, not the button inside it, so their text is

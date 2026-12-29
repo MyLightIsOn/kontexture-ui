@@ -257,6 +257,10 @@ importers:
         version: 1.66.1
 
   packages/components:
+    dependencies:
+      lit:
+        specifier: 3.3.3
+        version: 3.3.3
     devDependencies:
       '@kontexture/tokens':
         specifier: workspace:*
