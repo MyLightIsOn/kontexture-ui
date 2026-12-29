@@ -1,7 +1,16 @@
 import { afterEach, describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
-import type { KxButton } from "../src/button-vanilla/button";
+import type { KxButton } from "../src/button/button";
+import type { KxButton as VanillaButton } from "../src/button-vanilla/button";
 import { expectNoViolations } from "./a11y";
+
+// The two builds are meant to share one public interface. Each must be assignable to the other, so
+// typecheck fails if they drift.
+type Members = "variant" | "size" | "type" | "disabled";
+export const sameInterface = (
+  lit: Pick<KxButton, Members>,
+  vanilla: Pick<VanillaButton, Members>,
+): [Pick<KxButton, Members>, Pick<VanillaButton, Members>] => [vanilla, lit];
 
 const variants = ["primary", "secondary", "danger"] as const;
 const sizes = ["sm", "md", "lg"] as const;
@@ -404,6 +413,73 @@ export function describeButton(tag: string, styles: string) {
       element.removeAttribute("disabled");
       element.focus();
       expect(document.activeElement).toBe(element);
+    });
+
+    it("applies a property set before definition as soon as it is defined", async () => {
+      const early = `${tag}-early`;
+      const element = await mount<KxButton>(`<${early}>Save</${early}>`);
+      element.variant = "danger";
+      element.disabled = true;
+      const clicks = countClicks(element);
+      const Base = customElements.get(tag)!;
+      customElements.define(early, class extends Base {});
+      element.click();
+      expect([element.variant, element.disabled, clicks.value]).toEqual(["danger", true, 0]);
+      expect(inner(element).disabled).toBe(true);
+    });
+
+    it("has its size as soon as it is inserted", async () => {
+      const root = await mount<HTMLElement>("<div></div>");
+      const element = document.createElement(tag);
+      element.textContent = "Save";
+      root.append(element);
+      expect(height(element)).toBe(32);
+    });
+
+    it("goes back to the default when an attribute is removed", async () => {
+      const element = await button('variant="danger" size="lg" type="submit" disabled');
+      for (const name of ["variant", "size", "type", "disabled"]) element.removeAttribute(name);
+      await rendered(element);
+      expect([element.variant, element.size, element.type, element.disabled]).toEqual([
+        "secondary",
+        "md",
+        "button",
+        false,
+      ]);
+      expect(height(element)).toBe(32);
+      expect(inner(element).disabled).toBe(false);
+    });
+
+    it("works after being removed and put back", async () => {
+      const root = await mount<HTMLElement>(
+        `<div><label for="back">Delete row</label><${tag} id="back" variant="danger">x</${tag}></div>`,
+      );
+      const element = root.querySelector<KxButton>(tag)!;
+      // Let the delayed refresh from the first connect run, so it cannot stand in for this one.
+      await settled();
+      element.remove();
+      root.append(element);
+      // Label changes are followed again, before anything else causes a render.
+      root.querySelector("label")!.textContent = "Remove row";
+      await expect.poll(() => inner(element).ariaLabel).toBe("Remove row");
+      element.size = "lg";
+      await rendered(element);
+      const clicks = countClicks(element);
+      await userEvent.click(element);
+      expect(clicks.value).toBe(1);
+      expect(height(element)).toBe(40);
+    });
+
+    it("applies several properties set together", async () => {
+      const element = await button();
+      Object.assign(element, { variant: "primary", size: "sm", type: "reset", disabled: true });
+      await rendered(element);
+      expect(height(element)).toBe(28);
+      expect(inner(element).disabled).toBe(true);
+      expect(getComputedStyle(inner(element)).backgroundColor).toBe(
+        await token("primary-background-disabled"),
+      );
+      expect(element.getAttribute("type")).toBe("reset");
     });
 
     /** A token's colour as the browser computes it. */

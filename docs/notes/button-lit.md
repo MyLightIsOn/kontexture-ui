@@ -6,7 +6,7 @@ Compared with [the vanilla build](button-vanilla.md). Both pass the same tests.
 
 | | Vanilla | Lit |
 | --- | --- | --- |
-| `button.ts`, lines without blanks and comments | 126 | 134 |
+| `button.ts`, lines without blanks and comments | 126 | 135 |
 | Bundle, minified and gzipped | 1.8 kB | 7.5 kB |
 
 The Lit bundle includes Lit itself, which later components share. Sizes are from esbuild and include
@@ -31,8 +31,9 @@ the reflected attributes are behind until `updateComplete` resolves. So after
 `button.variant = "danger"`, the attribute is not there yet, and the styles that select on it have
 not applied. `disabled` is the exception: its setter writes the attribute at once.
 
-Before the first render there is no inner button, so the element measures 0 by 0. A property set
-before the element was defined is not readable until then.
+The first render is the other exception. Left to Lit, a newly inserted button measures 0 by 0, and a
+property set before the element was defined is not applied yet. Button renders as soon as it is
+connected, to avoid both.
 
 The shared tests had to wait for `updateComplete` to run against both.
 
@@ -59,7 +60,7 @@ Two of these were bugs that the first version of the shared tests did not catch:
   change is waiting.
 
 Before an element is connected, Lit has not reflected anything, so `cloneNode()` of a new element
-drops properties set on it. Vanilla keeps them.
+drops properties set on it. Vanilla keeps them (#64).
 
 ## The vanilla version
 

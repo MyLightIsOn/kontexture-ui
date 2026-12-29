@@ -71,7 +71,10 @@ export class KxButton extends LitElement {
 
   override connectedCallback() {
     super.connectedCallback();
+    // Render now, not a moment later, so the button has its size and any property set before it was
+    // defined as soon as it is in the page.
     this.requestUpdate();
+    this.performUpdate();
     // And once more, for a label or a labelling element that is added straight after it.
     setTimeout(() => this.requestUpdate());
   }
