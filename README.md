@@ -9,7 +9,7 @@ tokens. Work in progress. See the [decision record](docs/decision-record.md).
 
 v0.1 is still being built. Today the repo holds the design tokens, a build that turns them into CSS,
 and checks that include color contrast in light and dark.
-There is one component so far, a Button built without Lit, and nothing is published to npm.
+There is one component so far, a Button, and nothing is published to npm.
 
 v0.1 is meant to be:
 

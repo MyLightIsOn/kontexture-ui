@@ -1,5 +1,7 @@
+import { css, unsafeCSS } from "lit";
+
 // Secondary is the unqualified rule, so an unknown variant falls back to it.
-export const styles = `
+const base = css`
   /* A grid, so the button fills the host when a layout stretches it. */
   :host {
     display: inline-grid;
@@ -63,32 +65,34 @@ export const styles = `
   :host([size="lg"]) button {
     min-height: var(--kx-size-control-height-lg);
   }
-
-  ${["primary", "danger"].map(filled).join("")}
 `;
 
 /** Primary and danger have no border tokens, so their border is there but clear. */
-function filled(variant: string) {
-  const host = `:host([variant="${variant}"])`;
-  const token = `--kx-color-action-${variant}`;
-  return `
-  ${host} button {
-    color: var(${token}-foreground-default);
-    background: var(${token}-background-default);
-    border-color: transparent;
-  }
+function filled(variant: "primary" | "danger") {
+  const host = unsafeCSS(`:host([variant="${variant}"])`);
+  const color = (part: string) => unsafeCSS(`var(--kx-color-action-${variant}-${part})`);
+  return css`
+    ${host} button {
+      color: ${color("foreground-default")};
+      background: ${color("background-default")};
+      border-color: transparent;
+    }
 
-  ${host} button:enabled:hover {
-    background: var(${token}-background-hover);
-  }
+    ${host} button:enabled:hover {
+      background: ${color("background-hover")};
+    }
 
-  ${host} button:enabled:active {
-    background: var(${token}-background-pressed);
-  }
+    ${host} button:enabled:active {
+      background: ${color("background-pressed")};
+    }
 
-  ${host} button:disabled {
-    color: var(${token}-foreground-disabled);
-    background: var(${token}-background-disabled);
-  }
-`;
+    ${host} button:disabled {
+      color: ${color("foreground-disabled")};
+      background: ${color("background-disabled")};
+    }
+  `;
 }
+
+export const styles = css`
+  ${base} ${filled("primary")} ${filled("danger")}
+`;
