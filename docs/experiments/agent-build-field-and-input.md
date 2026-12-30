@@ -108,18 +108,22 @@ passed, as did its 296 tests.
 
 ## Hand checks after the second round
 
-The author repeated the screen reader check and it worked. 1Password showed no prompt to save a
-login.
+The author checked pages built from `535a286` and served over `http://localhost`: a login made with
+the components, and the same login with native inputs.
 
-Neither result is settled for the final code. The only hand-check page that had been handed over was
-built from the first round and has no password field, so 1Password would have had nothing to save
-there. Both need repeating on pages built from `535a286`, served over `http://localhost` rather than
-opened as files, with the native page as the comparison for 1Password.
+- **Screen reader:** everything read as expected. Focus did not move back to Email when its error
+  appeared. The test page does not move it; that is left to the form, which can call `focus()` on the
+  field.
+- **Saving the password:** Chrome offered to save it on both pages. The agent had warned that a
+  password manager might not, because the input inside is not in a form.
+
+1Password is not settled. It showed no prompt in an earlier try, but that was on the first round's
+page, which has no password field. Filling a saved password was not tried.
 
 Limits the agent reported:
 
 - A cloned input loses typed text, which a native clone keeps.
-- Password managers may not offer to fill or save the field. Not tested.
+- Password managers may not offer to fill or save the field. Chrome offered to save; see above.
 - In extension overlays, keys typed into a password field still reach the host page (#26, #27).
 
 ## What this does not show
