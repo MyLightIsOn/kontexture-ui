@@ -69,7 +69,7 @@ The look is panels on a quiet canvas, separated by borders, with color kept for 
 
 **Focus.** The focus ring is 2px wide with a 2px offset, drawn in blue (blue 600 in light, blue 400 in dark).
 
-**Contrast.** Fifty required pairs per mode pass: text at 4.5:1 or better (WCAG 1.4.3) and graphics at 3:1 or better (1.4.11). The tightest light-mode margin is control borders on the canvas at 3.21:1. Early accent candidates all gave buttons, links and focus rings at 6.2:1 or better.
+**Contrast.** Fifty-eight required pairs per mode pass: text at 4.5:1 or better (WCAG 1.4.3) and graphics at 3:1 or better (1.4.11). The tightest light-mode margin is control borders on the canvas at 3.21:1. Early accent candidates all gave buttons, links and focus rings at 6.2:1 or better.
 
 **Revisit condition.** Re-evaluate Ink against Cobalt after real components exist and have been used in a real app for a while.
 
@@ -162,7 +162,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 | primitive.scale.tokens.json | 45 tokens: space, size, radius, border width, duration, easing, font family, weight, size and line height |
 | semantic.base.tokens.json | 66 mode-independent roles |
 | semantic.light / semantic.dark.tokens.json | 52 color roles plus the floating shadow, in each mode |
-| contrast-pairs.json | 50 required pairs per mode, plus 4 informational disabled pairs |
+| contrast-pairs.json | 58 required pairs per mode, plus 4 informational disabled pairs |
 
 **Checks that must pass (Decided).**
 
@@ -172,7 +172,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 4. Every pair in the contrast manifest meets its minimum in both modes. CI enforces this (#7).
 5. Output is deterministic.
 
-The last run had 0 structural errors and 0 contrast failures across 100 results. The tightest margins were 0.21 for light-mode control borders on the canvas and 0.81 for dark-mode secondary text on the selected state. The validator also caught all five deliberately injected faults.
+The last run had 0 structural errors and 0 contrast failures across 116 results. The tightest margins were 0.21 for light-mode control borders on the canvas and 0.81 for dark-mode secondary text on the selected state. The validator also caught all five deliberately injected faults.
 
 **Provisional items.** Generated ramp values differ slightly from the early hand-picked ones; the light canvas is now #F4F0E8, not #F4F1EA. Slate carries a faint blue tint, and its chroma can be lowered. Primary-button hover and pressed states are untested in real components. The floating shadow uses literal off-scale sizes (blur 24 and 6, offset 8 and 2).
 
@@ -273,7 +273,7 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 
 ## Open questions and spike checklist
 
-Eight questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
+Nine questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
 
 **Open questions.**
 
@@ -282,6 +282,7 @@ Eight questions are open, and one spike is expected to close most of the technic
 - Whether to lower slate’s chroma so dark mode reads more neutral.
 - How token changes propagate to Figma after v0.1.
 - When a second density becomes necessary.
+- How Input takes a password. Attributes hold the state (D19), so a typed password would be readable by page CSS and scripts. Input has no `password` type until this is settled (#26).
 - When and how to absorb severity, status and AI tokens from consuming apps.
 - Whether Inter’s tabular numbers work in Figma.
 - The case-study draft still needs the revised typeface paragraph pasted in, the sentence about the AI-drafted first plan confirmed, and its repo-status line checked.

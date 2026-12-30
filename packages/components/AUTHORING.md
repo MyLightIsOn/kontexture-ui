@@ -36,6 +36,8 @@ A control extends `FormElement` (`src/shared/form-element.ts`). It gives:
 - rendering on connect, so the element has its size at once
 - `outsideName()`, the name from `aria-labelledby`, `aria-label` or `<label>`
 
+A text control extends `KxInput` (`src/input/input.ts`), as Field does, and renders `renderControl()`.
+
 A component that is not a control, such as Panel, extends `LitElement`.
 
 ## Properties
@@ -46,6 +48,8 @@ A component that is not a control, such as Panel, extends `LitElement`.
 - An unknown or missing value reads as the default (`oneOf()`). Do not write the default back.
 - List each accessor in `static properties` as `replayed`, so a value set before definition is kept.
 - List each attribute in `observedAttributes`, after `...super.observedAttributes`.
+- A value the user edits is written to the attribute too. That rules out secrets, so Input has no
+  `password` type.
 - No decorators, and no class fields for anything listed in `static properties`.
 
 ## Events
