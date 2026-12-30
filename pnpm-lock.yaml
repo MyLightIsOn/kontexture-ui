@@ -220,6 +220,18 @@ importers:
 
   apps/site: {}
 
+  experiments/agent-build-field-and-input:
+    devDependencies:
+      axe-core:
+        specifier: 4.14.1
+        version: 4.14.1
+      esbuild:
+        specifier: 0.28.2
+        version: 0.28.2
+      playwright:
+        specifier: 1.66.1
+        version: 1.66.1
+
   experiments/composition-pilot:
     devDependencies:
       '@anthropic-ai/sdk':

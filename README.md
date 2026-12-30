@@ -64,6 +64,9 @@ CI runs the install, typecheck, lint, format check, tests, build and the fixture
 whether accessibility survives when a model builds a screen from several components. It uses Shoelace
 and is not part of the library.
 
+`experiments/agent-build-field-and-input` scores the Field and Input that an agent built from the
+authoring guide. The [run is written up](docs/experiments/agent-build-field-and-input.md).
+
 ## Contributing
 
 See [CONTRIBUTING.md](CONTRIBUTING.md).
