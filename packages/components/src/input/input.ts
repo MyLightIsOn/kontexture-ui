@@ -3,11 +3,10 @@ import { live } from "lit/directives/live.js";
 import { FormElement, oneOf, replayed } from "../shared/form-element";
 import { styles } from "./styles";
 
-// No password: the value is held in an attribute, where page CSS and scripts can read it.
-const types = ["text", "email", "search", "tel", "url"] as const;
+const types = ["text", "email", "password", "search", "tel", "url"] as const;
 const sizes = ["sm", "md", "lg"] as const;
 // The native inputs that stop Enter submitting a form with no submit button, along with this one.
-const blocking = [...types, "password", "number", "date", "month", "week", "time"];
+const blocking = [...types, "number", "date", "month", "week", "time"];
 blocking.push("datetime-local");
 
 export type InputType = (typeof types)[number];
@@ -15,13 +14,14 @@ export type InputSize = (typeof sizes)[number];
 
 /**
  * A text input that is labelled from outside. It sends the native `input` event, and `change` when
- * the user commits a value.
+ * the user commits a value. As on a native input, the `value` attribute is only where it starts.
  */
 export class KxInput extends FormElement {
   static override styles: CSSResultGroup = styles;
 
   static override properties: PropertyDeclarations = {
     value: replayed,
+    defaultValue: replayed,
     type: replayed,
     size: replayed,
     required: replayed,
@@ -43,18 +43,30 @@ export class KxInput extends FormElement {
     ];
   }
 
-  // What a form reset goes back to.
-  #initialValue: string | undefined;
+  // What was typed, or set as a property. Undefined while the element still follows its attribute.
+  // It is never written to an attribute, where page CSS and scripts could read a password.
+  #edited: string | undefined;
 
   get value(): string {
     // Cleaned as a native input cleans it, so what is submitted is what is shown.
-    const value = (this.getAttribute("value") ?? "").replace(/[\r\n]/g, "");
+    const value = (this.#edited ?? this.defaultValue).replace(/[\r\n]/g, "");
     if (this.type !== "email" && this.type !== "url") return value;
     // ASCII spaces only. `trim()` also takes the wide and non-breaking ones that a user can type.
     return value.replace(/^[\t\f ]+|[\t\f ]+$/g, "");
   }
 
-  set value(value: string) {
+  // null empties it, as on a native input. undefined is a framework's "not given".
+  set value(value: string | null | undefined) {
+    this.#edited = value === undefined ? undefined : String(value ?? "");
+    this.#sync();
+    this.requestUpdate();
+  }
+
+  get defaultValue(): string {
+    return this.getAttribute("value") ?? "";
+  }
+
+  set defaultValue(value: string) {
     this.write("value", value);
   }
 
@@ -108,7 +120,6 @@ export class KxInput extends FormElement {
 
   override connectedCallback() {
     super.connectedCallback();
-    this.#initialValue ??= this.value;
     this.#sync();
   }
 
@@ -124,12 +135,12 @@ export class KxInput extends FormElement {
   }
 
   formResetCallback() {
-    this.value = this.#initialValue ?? "";
+    this.value = undefined;
   }
 
   // The browser hands back what was typed, after going back to the page.
-  formStateRestoreCallback(state: string) {
-    this.value = state;
+  formStateRestoreCallback(state: unknown) {
+    if (typeof state === "string") this.value = state;
   }
 
   override render() {
@@ -161,7 +172,8 @@ export class KxInput extends FormElement {
 
   // Gives the form the value, and the inner input's verdict on it.
   #sync() {
-    this.internals?.setFormValue(this.value);
+    // The second argument is what the browser may save and restore. A native password is not saved.
+    this.internals?.setFormValue(this.value, this.type === "password" ? null : this.value);
     const input = this.renderRoot?.querySelector("input");
     if (!input) return;
     // The next render does this too, but a form may ask before then.

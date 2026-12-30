@@ -257,7 +257,8 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 **Decided (Dec 29, 2026, #21).** The pattern is written down in the [authoring guide](../packages/components/AUTHORING.md), with a tested template.
 
 - **Shared base class.** Form association, disabled, focus and naming from outside live in one class that controls extend. Waiting for a second component would have shown more surely what is shared, but Input would have needed about half of Button again in the meantime.
-- **Attributes hold the state.** Setters write them at once, and Lit's `reflect` is not used. Reflection writes late: a cloned element lost its properties (#64), and a disabled button could not be re-enabled. Lit still handles rendering and styles.
+- **Attributes hold the state.** Setters write them at once, and Lit's `reflect` is not used. Reflection writes late: a cloned element lost its properties (#64), and a disabled button could not be re-enabled. Lit still handles rendering and styles. Typed text is the exception, below.
+- **Typed text is the exception (Dec 30, 2026, #26).** Input and Field work as a native input does. The `value` attribute is only the starting value, typing and setting the property do not write it, and a form reset goes back to it. Writing typed text to an attribute let page CSS and scripts read it through a selector, and made the markup differ from a native control. With that gone, Input takes the `password` type, and keeps it out of the state the browser saves. The cost is that a clone starts from the attribute, where a native input's clone keeps the typed text.
 - **Events.** Native events where they exist. Otherwise `kx-` events that bubble, are composed, carry a `detail` object and fire only for user action.
 - **No submitter.** A custom element cannot be one, so `event.submitter` is null. Submitting through a hidden native button would send `name` and `value` but report the stand-in, so the limit is accepted until a form needs several submit buttons (#61).
 
@@ -273,7 +274,7 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 
 ## Open questions and spike checklist
 
-Nine questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
+Eight questions are open, and one spike is expected to close most of the technical ones before any component work. The spike renders a Panel and a Menu inside a shadow root on a deliberately hostile host page, with the pieces below.
 
 **Open questions.**
 
@@ -282,7 +283,6 @@ Nine questions are open, and one spike is expected to close most of the technica
 - Whether to lower slate’s chroma so dark mode reads more neutral.
 - How token changes propagate to Figma after v0.1.
 - When a second density becomes necessary.
-- How Input takes a password. Attributes hold the state (D19), so a typed password would be readable by page CSS and scripts. Input has no `password` type until this is settled (#26).
 - When and how to absorb severity, status and AI tokens from consuming apps.
 - Whether Inter’s tabular numbers work in Figma.
 - The case-study draft still needs the revised typeface paragraph pasted in, the sentence about the AI-drafted first plan confirmed, and its repo-status line checked.

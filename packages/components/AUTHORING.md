@@ -48,8 +48,9 @@ A component that is not a control, such as Panel, extends `LitElement`.
 - An unknown or missing value reads as the default (`oneOf()`). Do not write the default back.
 - List each accessor in `static properties` as `replayed`, so a value set before definition is kept.
 - List each attribute in `observedAttributes`, after `...super.observedAttributes`.
-- A value the user edits is written to the attribute too. That rules out secrets, so Input has no
-  `password` type.
+- Text the user types is the exception, and works as on a native input. The `value` attribute, also
+  `defaultValue`, is only the starting value. `value` is the current text, held in a private field,
+  and neither typing nor setting it writes an attribute. See Input.
 - No decorators, and no class fields for anything listed in `static properties`.
 
 ## Events
@@ -68,8 +69,11 @@ A component that is not a control, such as Panel, extends `LitElement`.
 
 ## Forms
 
-- A value goes to `internals.setFormValue()` when the attribute changes, not on render.
-- `formResetCallback()` goes back to how the element was when first connected.
+- A value goes to `internals.setFormValue()` as soon as it changes, not on render.
+- `formResetCallback()` goes back to how the element was when first connected. A text control goes
+  back to its `value` attribute as it is now, as a native input does.
+- Pass `null` as the second argument of `setFormValue()` for a secret, so the browser does not save
+  it.
 - A button inside a shadow root cannot submit a form outside it. Call `requestSubmit()` yourself, a
   task after the click, so a caller's `preventDefault()` still cancels it. See Button.
 - Do the same for any action a caller should be able to cancel. A toggle, like the template, acts at

@@ -35,7 +35,7 @@ it("has defaults", async () => {
 });
 
 it("treats an unsupported type or size as the default", async () => {
-  const { element } = await mount('<kx-input type="password" size="x"></kx-input>');
+  const { element } = await mount('<kx-input type="number" size="x"></kx-input>');
   expect([element.type, element.size, inner(element).type]).toEqual(["text", "md", "text"]);
 });
 
@@ -62,7 +62,7 @@ it("passes its attributes to the inner input", async () => {
   ]);
 });
 
-it("keeps value as the user types, and says so with native events", async () => {
+it("has the typed value, and says so with native events", async () => {
   const { container, element } = await mount("<form><kx-input name=q></kx-input></form>");
   const seen: string[] = [];
   for (const type of ["input", "change"]) {
@@ -74,7 +74,7 @@ it("keeps value as the user types, and says so with native events", async () => 
   await userEvent.keyboard("ab");
   await userEvent.tab();
   expect(seen).toEqual(["input a", "input ab", "change ab"]);
-  expect(element.getAttribute("value")).toBe("ab");
+  expect(element.value).toBe("ab");
   expect(data(container)).toEqual([["q", "ab"]]);
 });
 
@@ -108,6 +108,115 @@ it("holds a value the way a native input of that type would", async () => {
   element.value = "  a@b.co\n";
   expect(element.value).toBe("a@b.co");
   expect(data(container)).toEqual([["q", "a@b.co"]]);
+});
+
+it("never writes what is typed, or set as a property, to the attribute", async () => {
+  const { element } = await mount('<kx-input value="start"></kx-input>');
+  await userEvent.fill(inner(element), "typed");
+  expect([element.value, element.getAttribute("value")]).toEqual(["typed", "start"]);
+  element.value = "set";
+  expect([element.value, element.getAttribute("value")]).toEqual(["set", "start"]);
+});
+
+it.each([
+  ["typed", async (element: KxInput) => userEvent.fill(inner(element), "mine")],
+  ["set", async (element: KxInput) => void (element.value = "mine")],
+])("follows the attribute until a value is %s", async (_, change) => {
+  const { container, element } = await mount('<form><kx-input name="q"></kx-input></form>');
+  element.setAttribute("value", "first");
+  expect([element.value, data(container)]).toEqual(["first", [["q", "first"]]]);
+  await element.updateComplete;
+  expect(inner(element).value).toBe("first");
+  await change(element);
+  element.setAttribute("value", "second");
+  await element.updateComplete;
+  expect([element.value, inner(element).value]).toEqual(["mine", "mine"]);
+  expect(data(container)).toEqual([["q", "mine"]]);
+});
+
+it("resets to the attribute as it is now, and follows it again", async () => {
+  const { container, element } = await mount(
+    '<form><kx-input name="q" value="start"></kx-input></form>',
+  );
+  element.value = "mine";
+  element.setAttribute("value", "newer");
+  container.querySelector("form")!.reset();
+  expect([element.value, data(container)]).toEqual(["newer", [["q", "newer"]]]);
+  await element.updateComplete;
+  expect(inner(element).value).toBe("newer");
+  element.setAttribute("value", "newest");
+  expect(element.value).toBe("newest");
+});
+
+it("sets and reads the starting value as defaultValue, as a native input does", async () => {
+  const { element } = await mount("<kx-input></kx-input>");
+  element.defaultValue = "start";
+  expect([element.getAttribute("value"), element.value]).toEqual(["start", "start"]);
+  element.value = "mine";
+  expect(element.defaultValue).toBe("start");
+});
+
+it("is emptied by null, and goes back to the attribute on undefined", async () => {
+  const { element } = await mount('<kx-input value="start"></kx-input>');
+  Object.assign(element, { value: null });
+  expect(element.value).toBe("");
+  Object.assign(element, { value: undefined });
+  expect(element.value).toBe("start");
+});
+
+// A native clone keeps what was typed. There is no way for a custom element to join in.
+it("gives a clone the starting value only", async () => {
+  const { element } = await mount('<kx-input value="start"></kx-input>');
+  element.value = "mine";
+  expect((element.cloneNode(true) as Element).getAttribute("value")).toBe("start");
+});
+
+describe("password", () => {
+  it("hides what is typed and keeps it out of the markup", async () => {
+    const { container, element } = await mount(
+      '<form><label for="p">Password</label><kx-input id="p" name="p" type="password"></kx-input></form>',
+    );
+    await userEvent.click(container.querySelector("label")!);
+    await userEvent.keyboard("hunter2");
+    await element.updateComplete;
+    expect([element.type, inner(element).type]).toEqual(["password", "password"]);
+    expect(element.value).toBe("hunter2");
+    expect(data(container)).toEqual([["p", "hunter2"]]);
+    expect(container.innerHTML + element.shadowRoot!.innerHTML).not.toContain("hunter2");
+  });
+
+  /** The second argument of `setFormValue` is what the browser may save and restore. */
+  async function saved(type: string) {
+    const tag = `kx-input-saved-${type}`;
+    const states: unknown[] = [];
+    const Base = customElements.get("kx-input")!;
+    customElements.define(
+      tag,
+      class extends Base {
+        attachInternals(): ElementInternals {
+          const internals = super.attachInternals();
+          const set = internals.setFormValue.bind(internals);
+          internals.setFormValue = (value, state) => {
+            states.push(state);
+            set(value, state);
+          };
+          return internals;
+        }
+      },
+    );
+    const container = document.createElement("div");
+    container.innerHTML = `<${tag} type="${type}"></${tag}>`;
+    document.body.append(container);
+    mounted.push(container);
+    const element = container.firstElementChild as KxInput;
+    element.value = "secret";
+    return states.at(-1);
+  }
+
+  it("is not saved by the browser, as other types are", async () => {
+    expect(await saved("password")).toBeNull();
+    expect(await saved("text")).toBe("secret");
+  });
 });
 
 it("keeps the spaces a native input keeps", async () => {
@@ -309,6 +418,7 @@ it("has no axe violations in either theme", async () => {
       .join("") +
       '<label for="a">Placeholder</label><kx-input id="a" placeholder="Hint"></kx-input>' +
       '<kx-input aria-label="Disabled" disabled value="Off"></kx-input>' +
-      '<kx-input aria-label="Read only" readonly value="Fixed"></kx-input>',
+      '<kx-input aria-label="Read only" readonly value="Fixed"></kx-input>' +
+      '<kx-input aria-label="Password" type="password" value="secret"></kx-input>',
   );
 });

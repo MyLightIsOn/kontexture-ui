@@ -128,6 +128,25 @@ it("takes part in a form", async () => {
   expect(form.checkValidity()).toBe(false);
 });
 
+it("leaves its attribute alone while the user types", async () => {
+  const { element } = await mount('<kx-field label="Selector" value="main"></kx-field>');
+  await userEvent.fill(inner(element), "nav");
+  expect([element.value, element.getAttribute("value")]).toEqual(["nav", "main"]);
+});
+
+it("keeps what was typed when its error changes", async () => {
+  const { element } = await mount('<kx-field label="Selector"></kx-field>');
+  await userEvent.fill(inner(element), "nav");
+  element.error = "No match";
+  await element.updateComplete;
+  expect([element.value, inner(element).value]).toEqual(["nav", "nav"]);
+});
+
+it("can be a password field", async () => {
+  const { element } = await mount('<kx-field label="Password" type="password"></kx-field>');
+  expect(inner(element).type).toBe("password");
+});
+
 it("sends one input event for each change the user makes", async () => {
   const { container, element } = await mount('<kx-field label="Selector"></kx-field>');
   const values: string[] = [];

@@ -62,29 +62,30 @@ component does not do either by itself. The message is announced when it appears
 
 Both take these:
 
-| Attribute      | Values                                  | Default |
-| -------------- | --------------------------------------- | ------- |
-| `value`        | text                                    | empty   |
-| `type`         | `text`, `email`, `search`, `tel`, `url` | `text`  |
-| `size`         | `sm` (28px), `md` (32px), `lg` (40px)   | `md`    |
-| `name`         | text                                    | empty   |
-| `placeholder`  | text                                    | empty   |
-| `autocomplete` | as on a native input                    | empty   |
-| `required`     | present or absent                       | absent  |
-| `readonly`     | present or absent                       | absent  |
-| `disabled`     | present or absent                       | absent  |
+| Attribute      | Values                                              | Default |
+| -------------- | --------------------------------------------------- | ------- |
+| `value`        | text                                                | empty   |
+| `type`         | `text`, `email`, `password`, `search`, `tel`, `url` | `text`  |
+| `size`         | `sm` (28px), `md` (32px), `lg` (40px)               | `md`    |
+| `name`         | text                                                | empty   |
+| `placeholder`  | text                                                | empty   |
+| `autocomplete` | as on a native input                                | empty   |
+| `required`     | present or absent                                   | absent  |
+| `readonly`     | present or absent                                   | absent  |
+| `disabled`     | present or absent                                   | absent  |
 
 `kx-field` adds `label`, `description` and `error`, all plain text.
 
-`value` follows what the user types, in the property and the attribute. A form reset goes back to the
-value the element had when it was first in the page. Listen for the native `input` and `change`
-events. Enter submits the form as it would from a native text field.
+`value` works as on a native input. The attribute, also the `defaultValue` property, is where the
+input starts, and typing never changes it. The `value` property is the current text, to read or set,
+and a form reset goes back to the attribute. Listen for the native `input` and `change` events.
+Enter submits the form as it would from a native text field.
 
 ### Known limits
 
-- There is no `password` type. The value is held in an attribute, where page CSS and scripts can read
-  it.
-- A clone takes the typed text as the value its form resets to. A native input keeps the original.
+- A clone starts from the `value` attribute. A native input's clone also keeps the typed text.
+- A password manager may not offer to fill or save a `password` input, because the input inside is
+  not in a form. This has not been tested.
 - A native form does not see the browser's own validation unless form association works, so not in
   extension overlays. There, pass values through `value` and `input`.
 - Keys typed in an overlay still reach the host page's listeners.
