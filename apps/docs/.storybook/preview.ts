@@ -1,5 +1,9 @@
 import "@kontexture/tokens/tokens.css";
 import type { Preview } from "@storybook/web-components-vite";
+import {
+  invisibleTextProblems,
+  storyProblems,
+} from "../../../packages/components/test/story-checks";
 
 const preview: Preview = {
   globalTypes: {
@@ -30,6 +34,14 @@ const preview: Preview = {
   ],
   // A violation fails the story's test.
   parameters: { a11y: { test: "error" } },
+  // What axe does not fail on. A story that shows nothing would otherwise pass.
+  afterEach: async ({ canvasElement }) => {
+    const problems = [
+      ...storyProblems(canvasElement),
+      ...(await invisibleTextProblems(canvasElement)),
+    ];
+    if (problems.length) throw new Error(problems.join("\n"));
+  },
 };
 
 export default preview;

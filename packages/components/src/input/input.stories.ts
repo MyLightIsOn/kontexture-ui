@@ -33,3 +33,22 @@ export const Password: StoryObj = {
     html`<label for="password">Password</label>
       <kx-input id="password" type="password" autocomplete="off"></kx-input>`,
 };
+
+export const Placeholder: StoryObj = {
+  render: () =>
+    html`<label for="placeholder">Name</label>
+      <kx-input id="placeholder" placeholder="Ada Lovelace"></kx-input>`,
+};
+
+export const Required: StoryObj = {
+  render: () =>
+    html`<label for="required">Name</label> <kx-input id="required" required></kx-input>`,
+};
+
+export const Types: StoryObj = {
+  render: () =>
+    html`<label for="email">Email</label> <kx-input id="email" type="email"></kx-input>
+      <label for="search">Search</label> <kx-input id="search" type="search" value="Ada"></kx-input>
+      <label for="tel">Telephone</label> <kx-input id="tel" type="tel"></kx-input>
+      <label for="url">Website</label> <kx-input id="url" type="url"></kx-input>`,
+};

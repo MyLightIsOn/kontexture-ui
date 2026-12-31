@@ -99,4 +99,8 @@ light and dark. Await `updateComplete` before reading the inner control after a 
 
 Add a story for every variant, size and state, with a `render` that returns `html` and an
 `import "./define"`. `pnpm test` runs each story in light and dark and fails on an axe violation.
-Stories show states; behaviour is tested in the test file.
+Stories show states; behaviour is tested in the test file. A story also fails if it renders nothing,
+uses an element that was never registered, or has text the same colour as its background.
+
+Hover, pressed and focus are not shown, so axe does not check them. If a test run fails with "Vite
+unexpectedly reloaded a test" after you add an import to a story, run it again.

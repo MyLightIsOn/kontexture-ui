@@ -45,3 +45,7 @@ export const Sizes: StoryObj = {
       <kx-field label="Medium" size="md"></kx-field>
       <kx-field label="Large" size="lg"></kx-field>`,
 };
+
+export const Placeholder: StoryObj = {
+  render: () => html`<kx-field label="Email" placeholder="ada@example.com"></kx-field>`,
+};
