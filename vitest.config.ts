@@ -1,5 +1,19 @@
+import { storybookTest } from "@storybook/addon-vitest/vitest-plugin";
 import { playwright } from "@vitest/browser-playwright";
 import { defineConfig } from "vitest/config";
+
+const chromium = () => ({
+  enabled: true,
+  headless: true,
+  provider: playwright(),
+  instances: [{ browser: "chromium" as const }],
+});
+
+// Every story runs as a test, with axe, once in each theme.
+const stories = (theme: "light" | "dark") => ({
+  plugins: [storybookTest({ configDir: "apps/docs/.storybook", initialGlobals: { theme } })],
+  test: { name: `stories-${theme}`, browser: chromium() },
+});
 
 export default defineConfig({
   test: {
@@ -18,14 +32,11 @@ export default defineConfig({
         test: {
           name: "browser",
           include: ["test/**/*.browser.test.ts"],
-          browser: {
-            enabled: true,
-            headless: true,
-            provider: playwright(),
-            instances: [{ browser: "chromium" }],
-          },
+          browser: chromium(),
         },
       },
+      stories("light"),
+      stories("dark"),
     ],
   },
 });
