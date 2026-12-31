@@ -13,6 +13,7 @@ For a component called `Thing`:
 | `src/thing/thing.ts`         | The class, `KxThing`                                  |
 | `src/thing/styles.ts`        | Its styles, as Lit's `css`                            |
 | `src/thing/define.ts`        | Registers `kx-thing`, unless it is already registered |
+| `src/thing/thing.stories.ts` | Its states, for Storybook and axe                     |
 | `test/thing.browser.test.ts` | Its tests                                             |
 
 Export the class from `src/index.ts`, and add `./thing/define` to `exports` in `package.json`.
@@ -95,3 +96,7 @@ A component that is not a control, such as Panel, extends `LitElement`.
 Test what a user or caller can observe: defaults, keyboard, focus, disabled, forms, events, the
 outside name, semantic tokens only, and `expectNoViolations()` (`test/a11y.ts`), which runs axe in
 light and dark. Await `updateComplete` before reading the inner control after a change.
+
+Add a story for every variant, size and state, with a `render` that returns `html` and an
+`import "./define"`. `pnpm test` runs each story in light and dark and fails on an axe violation.
+Stories show states; behaviour is tested in the test file.

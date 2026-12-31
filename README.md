@@ -42,7 +42,8 @@ Run these from the root.
 | `pnpm lint`          | Lints the repo with ESLint                   |
 | `pnpm format`        | Formats files with Prettier                  |
 | `pnpm format:check`  | Checks formatting without changing files     |
-| `pnpm test`          | Runs the tests with Vitest                   |
+| `pnpm test`          | Runs the tests and stories with Vitest       |
+| `pnpm storybook`     | Opens the component workbench                |
 | `pnpm fixture`       | Opens the hostile page with the extension    |
 | `pnpm fixture:check` | Checks the extension fixture headless        |
 
@@ -50,7 +51,7 @@ CI runs the install, typecheck, lint, format check, tests, build and the fixture
 
 ## Packages
 
-`packages/tokens` holds the token files and their checks. `packages/components` holds the [components](packages/components/README.md). `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). The two apps are empty shells. The tests run from the root with `pnpm test`.
+`packages/tokens` holds the token files and their checks. `packages/components` holds the [components](packages/components/README.md). `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). `apps/docs` holds the [Storybook workbench](apps/docs/README.md), and `apps/site` is an empty shell. The tests run from the root with `pnpm test`.
 
 | Path                  | Will hold                                  | Run                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------- |

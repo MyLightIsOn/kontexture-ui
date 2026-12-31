@@ -84,8 +84,8 @@ Enter submits the form as it would from a native text field.
 ### Known limits
 
 - A clone starts from the `value` attribute. A native input's clone also keeps the typed text.
-- A password manager may not offer to fill or save a `password` input, because the input inside is
-  not in a form. This has not been tested.
+- A `password` input is not inside a form, as far as a password manager can tell. Chrome offers to
+  save it. Filling it, and other password managers, have not been checked (#69).
 - A native form does not see the browser's own validation unless form association works, so not in
   extension overlays. There, pass values through `value` and `input`.
 - Keys typed in an overlay still reach the host page's listeners.
@@ -96,5 +96,7 @@ See [AUTHORING.md](AUTHORING.md).
 
 ## Tests
 
-`pnpm test` runs them in Chromium. `test/a11y.ts` runs axe on any markup in light and dark, and
+`pnpm storybook` shows every state of each component, from the `.stories.ts` file beside it.
+
+`pnpm test` runs the tests and the stories in Chromium. `test/a11y.ts` runs axe on any markup in light and dark, and
 `test/button.contract.ts` holds Button's tests, which run against both builds.
