@@ -2,7 +2,7 @@
 
 Structural checks: PASS
 
-Contrast pairs: 50 checked per mode, 0 failing.
+Contrast pairs: 58 checked per mode, 0 failing.
 
 ## Light mode
 
@@ -48,6 +48,14 @@ Contrast pairs: 50 checked per mode, 0 failing.
 | color.action.secondary.foreground.default | color.action.secondary.background.pressed | 4.5 (WCAG 1.4.3) | 13.35 | pass |
 | color.feedback.error.foreground | color.feedback.error.background | 4.5 (WCAG 1.4.3) | 9.92 | pass |
 | color.feedback.error.icon | color.feedback.error.background | 3.0 (WCAG 1.4.11) | 5.17 | pass |
+| color.feedback.error.foreground | color.surface.canvas | 4.5 (WCAG 1.4.3) | 9.45 | pass |
+| color.feedback.error.foreground | color.surface.panel | 4.5 (WCAG 1.4.3) | 10.71 | pass |
+| color.feedback.error.foreground | color.surface.raised | 4.5 (WCAG 1.4.3) | 10.71 | pass |
+| color.feedback.error.foreground | color.surface.sunken | 4.5 (WCAG 1.4.3) | 10.11 | pass |
+| color.feedback.error.icon | color.surface.canvas | 3.0 (WCAG 1.4.11) | 4.92 | pass |
+| color.feedback.error.icon | color.surface.panel | 3.0 (WCAG 1.4.11) | 5.57 | pass |
+| color.feedback.error.icon | color.surface.raised | 3.0 (WCAG 1.4.11) | 5.57 | pass |
+| color.feedback.error.icon | color.surface.sunken | 3.0 (WCAG 1.4.11) | 5.26 | pass |
 | color.feedback.warning.foreground | color.feedback.warning.background | 4.5 (WCAG 1.4.3) | 9.40 | pass |
 | color.feedback.warning.icon | color.feedback.warning.background | 3.0 (WCAG 1.4.11) | 6.71 | pass |
 | color.feedback.success.foreground | color.feedback.success.background | 4.5 (WCAG 1.4.3) | 9.00 | pass |
@@ -107,6 +115,14 @@ Contrast pairs: 50 checked per mode, 0 failing.
 | color.action.secondary.foreground.default | color.action.secondary.background.pressed | 4.5 (WCAG 1.4.3) | 11.20 | pass |
 | color.feedback.error.foreground | color.feedback.error.background | 4.5 (WCAG 1.4.3) | 12.07 | pass |
 | color.feedback.error.icon | color.feedback.error.background | 3.0 (WCAG 1.4.11) | 6.64 | pass |
+| color.feedback.error.foreground | color.surface.canvas | 4.5 (WCAG 1.4.3) | 13.40 | pass |
+| color.feedback.error.foreground | color.surface.panel | 4.5 (WCAG 1.4.3) | 12.46 | pass |
+| color.feedback.error.foreground | color.surface.raised | 4.5 (WCAG 1.4.3) | 11.20 | pass |
+| color.feedback.error.foreground | color.surface.sunken | 4.5 (WCAG 1.4.3) | 13.40 | pass |
+| color.feedback.error.icon | color.surface.canvas | 3.0 (WCAG 1.4.11) | 7.37 | pass |
+| color.feedback.error.icon | color.surface.panel | 3.0 (WCAG 1.4.11) | 6.85 | pass |
+| color.feedback.error.icon | color.surface.raised | 3.0 (WCAG 1.4.11) | 6.16 | pass |
+| color.feedback.error.icon | color.surface.sunken | 3.0 (WCAG 1.4.11) | 7.37 | pass |
 | color.feedback.warning.foreground | color.feedback.warning.background | 4.5 (WCAG 1.4.3) | 12.03 | pass |
 | color.feedback.warning.icon | color.feedback.warning.background | 3.0 (WCAG 1.4.11) | 6.91 | pass |
 | color.feedback.success.foreground | color.feedback.success.background | 4.5 (WCAG 1.4.3) | 12.27 | pass |

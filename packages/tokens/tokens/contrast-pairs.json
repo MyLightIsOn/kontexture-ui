@@ -322,6 +322,70 @@
       "kind": "graphic"
     },
     {
+      "id": "color.feedback.error.foreground__on__color.surface.canvas",
+      "foreground": "color.feedback.error.foreground",
+      "background": "color.surface.canvas",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.foreground__on__color.surface.panel",
+      "foreground": "color.feedback.error.foreground",
+      "background": "color.surface.panel",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.foreground__on__color.surface.raised",
+      "foreground": "color.feedback.error.foreground",
+      "background": "color.surface.raised",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.foreground__on__color.surface.sunken",
+      "foreground": "color.feedback.error.foreground",
+      "background": "color.surface.sunken",
+      "minRatio": 4.5,
+      "wcag": "1.4.3",
+      "kind": "text"
+    },
+    {
+      "id": "color.feedback.error.icon__on__color.surface.canvas",
+      "foreground": "color.feedback.error.icon",
+      "background": "color.surface.canvas",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.error.icon__on__color.surface.panel",
+      "foreground": "color.feedback.error.icon",
+      "background": "color.surface.panel",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.error.icon__on__color.surface.raised",
+      "foreground": "color.feedback.error.icon",
+      "background": "color.surface.raised",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
+      "id": "color.feedback.error.icon__on__color.surface.sunken",
+      "foreground": "color.feedback.error.icon",
+      "background": "color.surface.sunken",
+      "minRatio": 3.0,
+      "wcag": "1.4.11",
+      "kind": "graphic"
+    },
+    {
       "id": "color.feedback.warning.foreground__on__color.feedback.warning.background",
       "foreground": "color.feedback.warning.foreground",
       "background": "color.feedback.warning.background",

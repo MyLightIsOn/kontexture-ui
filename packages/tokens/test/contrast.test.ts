@@ -138,7 +138,7 @@ describe("the token colours", () => {
 
   it.each(["light", "dark"] as const)("meet every required ratio in %s", (mode) => {
     const { required, informational } = results[mode];
-    expect(required).toHaveLength(50);
+    expect(required).toHaveLength(58);
     expect(informational).toHaveLength(4);
     expect([...required, ...informational].filter((r) => r.error)).toEqual([]);
     expect(required.filter((r) => !r.passes)).toEqual([]);

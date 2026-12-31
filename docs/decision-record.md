@@ -69,7 +69,7 @@ The look is panels on a quiet canvas, separated by borders, with color kept for 
 
 **Focus.** The focus ring is 2px wide with a 2px offset, drawn in blue (blue 600 in light, blue 400 in dark).
 
-**Contrast.** Fifty required pairs per mode pass: text at 4.5:1 or better (WCAG 1.4.3) and graphics at 3:1 or better (1.4.11). The tightest light-mode margin is control borders on the canvas at 3.21:1. Early accent candidates all gave buttons, links and focus rings at 6.2:1 or better.
+**Contrast.** Fifty-eight required pairs per mode pass: text at 4.5:1 or better (WCAG 1.4.3) and graphics at 3:1 or better (1.4.11). The tightest light-mode margin is control borders on the canvas at 3.21:1. Early accent candidates all gave buttons, links and focus rings at 6.2:1 or better.
 
 **Revisit condition.** Re-evaluate Ink against Cobalt after real components exist and have been used in a real app for a while.
 
@@ -162,7 +162,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 | primitive.scale.tokens.json | 45 tokens: space, size, radius, border width, duration, easing, font family, weight, size and line height |
 | semantic.base.tokens.json | 66 mode-independent roles |
 | semantic.light / semantic.dark.tokens.json | 52 color roles plus the floating shadow, in each mode |
-| contrast-pairs.json | 50 required pairs per mode, plus 4 informational disabled pairs |
+| contrast-pairs.json | 58 required pairs per mode, plus 4 informational disabled pairs |
 
 **Checks that must pass (Decided).**
 
@@ -172,7 +172,7 @@ Tokens live in the repository as DTCG 2025.10 JSON and are the source of truth; 
 4. Every pair in the contrast manifest meets its minimum in both modes. CI enforces this (#7).
 5. Output is deterministic.
 
-The last run had 0 structural errors and 0 contrast failures across 100 results. The tightest margins were 0.21 for light-mode control borders on the canvas and 0.81 for dark-mode secondary text on the selected state. The validator also caught all five deliberately injected faults.
+The last run had 0 structural errors and 0 contrast failures across 116 results. The tightest margins were 0.21 for light-mode control borders on the canvas and 0.81 for dark-mode secondary text on the selected state. The validator also caught all five deliberately injected faults.
 
 **Provisional items.** Generated ramp values differ slightly from the early hand-picked ones; the light canvas is now #F4F0E8, not #F4F1EA. Slate carries a faint blue tint, and its chroma can be lowered. Primary-button hover and pressed states are untested in real components. The floating shadow uses literal off-scale sizes (blur 24 and 6, offset 8 and 2).
 
@@ -257,7 +257,8 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 **Decided (Dec 29, 2026, #21).** The pattern is written down in the [authoring guide](../packages/components/AUTHORING.md), with a tested template.
 
 - **Shared base class.** Form association, disabled, focus and naming from outside live in one class that controls extend. Waiting for a second component would have shown more surely what is shared, but Input would have needed about half of Button again in the meantime.
-- **Attributes hold the state.** Setters write them at once, and Lit's `reflect` is not used. Reflection writes late: a cloned element lost its properties (#64), and a disabled button could not be re-enabled. Lit still handles rendering and styles.
+- **Attributes hold the state.** Setters write them at once, and Lit's `reflect` is not used. Reflection writes late: a cloned element lost its properties (#64), and a disabled button could not be re-enabled. Lit still handles rendering and styles. Typed text is the exception, below.
+- **Typed text is the exception (Dec 30, 2026, #26).** Input and Field work as a native input does. The `value` attribute is only the starting value, typing and setting the property do not write it, and a form reset goes back to it. Writing typed text to an attribute let page CSS and scripts read it through a selector, and made the markup differ from a native control. With that gone, Input takes the `password` type, and keeps it out of the state the browser saves. The cost is that a clone starts from the attribute, where a native input's clone keeps the typed text.
 - **Events.** Native events where they exist. Otherwise `kx-` events that bubble, are composed, carry a `detail` object and fire only for user action.
 - **No submitter.** A custom element cannot be one, so `event.submitter` is null. Submitting through a hidden native button would send `name` and `value` but report the stand-in, so the limit is accepted until a form needs several submit buttons (#61).
 
