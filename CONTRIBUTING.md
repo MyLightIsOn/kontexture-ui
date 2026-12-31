@@ -10,7 +10,8 @@ pnpm install
 pnpm --filter @kontexture/components exec playwright install chromium
 ```
 
-`pnpm test` runs the component tests in that Chromium.
+`pnpm test` runs the component tests and the stories in that Chromium. `pnpm storybook` opens the
+components in a browser while you work on them.
 
 Before you open a pull request, run what CI runs:
 

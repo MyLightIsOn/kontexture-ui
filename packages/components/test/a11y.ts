@@ -1,5 +1,6 @@
 import "@kontexture/tokens/tokens.css";
 import axe from "axe-core";
+import { invisibleText } from "./axe-results";
 
 export type Theme = "light" | "dark";
 
@@ -16,15 +17,6 @@ document.body.style.color = "var(--kx-color-text-primary)";
 function setTheme(theme: Theme | null) {
   if (theme === "dark") document.documentElement.dataset.kxTheme = "dark";
   else delete document.documentElement.dataset.kxTheme;
-}
-
-// axe calls text the same colour as its background "incomplete", not a violation. It cannot be
-// read, so it fails here. Other incomplete results need a person, and are left out.
-function invisibleText(result: axe.Result): axe.Result {
-  const nodes = result.nodes.filter((node) =>
-    node.any.some((check) => check.data?.messageKey === "equalRatio"),
-  );
-  return { ...result, nodes };
 }
 
 /** Renders the markup in each theme and returns what axe finds, through open shadow roots. */

@@ -42,7 +42,8 @@ Run these from the root.
 | `pnpm lint`          | Lints the repo with ESLint                   |
 | `pnpm format`        | Formats files with Prettier                  |
 | `pnpm format:check`  | Checks formatting without changing files     |
-| `pnpm test`          | Runs the tests with Vitest                   |
+| `pnpm test`          | Runs the tests and stories with Vitest       |
+| `pnpm storybook`     | Opens the component workbench                |
 | `pnpm fixture`       | Opens the hostile page with the extension    |
 | `pnpm fixture:check` | Checks the extension fixture headless        |
 
@@ -50,13 +51,13 @@ CI runs the install, typecheck, lint, format check, tests, build and the fixture
 
 ## Packages
 
-`packages/tokens` holds the token files and their checks. `packages/components` holds the [components](packages/components/README.md). `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). The two apps are empty shells. The tests run from the root with `pnpm test`.
+`packages/tokens` holds the token files and their checks. `packages/components` holds the [components](packages/components/README.md). `fixtures/extension` holds the [extension fixture](fixtures/extension/README.md). `apps/docs` holds the [Storybook workbench](apps/docs/README.md), and `apps/site` is an empty shell. The tests run from the root with `pnpm test`.
 
-| Path                  | Will hold                                  | Run                                                     |
+| Path                  | Holds                                      | Run                                                     |
 | --------------------- | ------------------------------------------ | ------------------------------------------------------- |
 | `packages/tokens`     | [Design tokens](packages/tokens/README.md) | `pnpm --filter @kontexture/tokens typecheck`            |
 | `packages/components` | Web components                             | `pnpm --filter @kontexture/components typecheck`        |
-| `apps/docs`           | Storybook workbench                        | `pnpm --filter @kontexture/docs typecheck`              |
+| `apps/docs`           | Storybook workbench                        | `pnpm storybook`                                        |
 | `apps/site`           | Public site                                | `pnpm --filter @kontexture/site typecheck`              |
 | `fixtures/extension`  | Extension spike fixture                    | `pnpm --filter @kontexture/fixture-extension typecheck` |
 

@@ -15,6 +15,7 @@
   },
   "devDependencies": {
     "@kontexture/tokens": "workspace:*",
+    "@storybook/web-components-vite": "11.1.2",
     "axe-core": "4.14.1",
     "playwright": "1.66.1"
   },

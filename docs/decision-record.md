@@ -262,6 +262,8 @@ Each component uses Shadow DOM. Tokens still reach inside, because CSS custom pr
 - **Events.** Native events where they exist. Otherwise `kx-` events that bubble, are composed, carry a `detail` object and fire only for user action.
 - **No submitter.** A custom element cannot be one, so `event.submitter` is null. Submitting through a hidden native button would send `name` and `value` but report the stand-in, so the limit is accepted until a form needs several submit buttons (#61).
 
+**Stories (Decided, Dec 30, 2026).** Each component's stories sit beside it, and Storybook in `apps/docs` reads them (D23), so a component and its stories change in one folder. The other choice was to keep stories in `apps/docs`, which leaves the components package free of Storybook but makes stories easier to forget. `pnpm test` runs every story with axe in light and dark, and fails on a violation (#22).
+
 ### Token pipeline, styling, docs, monorepo
 
 - **Pipeline.** Terrazzo’s parser claims full DTCG 2025.10 support including resolvers, plus Figma import. Style Dictionary v5 appears to support the 2025.10 spec, but its handling of modes was not checked. Custom code is kept for the checks only: contrast pairs, mode parity and alias validation. Compared on the real tokens on Dec 23, 2026 (#8): both produced the same CSS, and Terrazzo built both modes from a resolver file, which Style Dictionary could not. See the [comparison](spikes/2026-12-23-terrazzo-vs-style-dictionary.md).
