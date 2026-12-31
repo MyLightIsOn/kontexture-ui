@@ -6,11 +6,11 @@ A draft for the case study (#31). The working notes it comes from are
 ## Why build it twice
 
 The components had to be web components, because some of them run inside a browser extension, on
-top of other people's pages. That left one question: write them with no framework, or use
-[Lit](https://lit.dev)?
+top of other people's pages. We planned to write them with [Lit](https://lit.dev). Before relying on
+it, we wanted to know what it would be doing for us.
 
-Arguing it in the abstract would have gone nowhere. So we built Button with no framework, wrote its
-tests, then built it again in Lit and ran the same tests against both.
+So we built Button with no framework, wrote its tests, then built it again in Lit and ran the same
+tests against both.
 
 ## The numbers
 
@@ -64,7 +64,7 @@ Most of Button is work that has nothing to do with drawing it: taking part in a 
 from a `<label>` outside, letting a listener cancel a submit and respecting a disabled fieldset. Lit
 does none of that, and it was the hard part of both builds.
 
-## Why we still chose Lit
+## Why we are using Lit anyway
 
 Button has one element to draw, which is the worst case for a templating library. The expectation
 was that components with changing content would gain more, and that Lit's size would be paid once.
@@ -76,7 +76,7 @@ The second half can now be measured. Lit on its own is 5.9 kB gzipped. Today's b
 | Button                       | 7.6 kB |
 | Button, Input and Field      | 9.7 kB |
 
-Two more components added 2.1 kB. There is no vanilla Input or Field, so this shows what Lit costs
+Two more components added about 2 kB. There is no vanilla Input or Field, so this shows what Lit costs
 as the library grows, not what vanilla would have cost.
 
 Button's own file has since shrunk from 135 lines to 56. Lit is not the reason. The form, focus and
