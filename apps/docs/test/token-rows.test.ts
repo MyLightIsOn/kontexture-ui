@@ -89,6 +89,11 @@ describe("token rows", () => {
       "TEXT-PRIMARY",
       "--kx-color-text-primary",
       " var(--kx-color-text-primary); ",
+      "--kx-color-text-primary:",
+      "var(--kx-color-text-primary, #000)",
+      "color: var(--kx-color-text-primary);",
+      "`--kx-color-text-primary`",
+      "'--KX-color-text-primary'",
     ];
     for (const query of queries) expect(matches(row, query), query).toBe(true);
     expect(matches(row, "surface")).toBe(false);

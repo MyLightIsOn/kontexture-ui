@@ -166,12 +166,9 @@ export const scales = (sources: Source[]) => ({
   elevation: modeRows(sources, "shadow."),
 });
 
-/** A name, a CSS variable, or a whole `var(--kx-…)` pasted from code. */
+/** A name, a CSS variable, or a line of code with a `--kx-…` variable somewhere in it. */
 export function matches(item: { path: string; cssVar: string }, query: string): boolean {
-  const wanted = query
-    .trim()
-    .toLowerCase()
-    .replace(/^var\(|\)?;?$/g, "")
-    .trim();
+  const typed = query.trim().toLowerCase();
+  const wanted = /--kx-[a-z0-9-]+/.exec(typed)?.[0] ?? typed;
   return item.path.includes(wanted) || item.cssVar.includes(wanted);
 }
