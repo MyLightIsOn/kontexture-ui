@@ -52,8 +52,9 @@ Lit has its own timing, and that is where the trouble came from.
 - Lit draws after your code finishes, not as you change things. Code that added a button and focused
   it on the next line found nothing inside to focus, and the call was silently lost. The button also
   measured 0 by 0 until it was drawn.
-- Lit can copy a property back to an attribute for you. It does this late. With `disabled`, that
-  meant `button.disabled = false` left the button disabled.
+- Lit can copy a property to an attribute for you, but only during its next redraw. With
+  `disabled`, the browser reacted to that copy in the middle of the redraw, too late to be drawn.
+  `button.disabled = false` left the button disabled.
 
 The first version of the tests passed with both faults in place. Review found them. We fixed the
 timing by drawing as soon as the element is added, and later stopped using the attribute copying
