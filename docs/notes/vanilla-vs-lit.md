@@ -49,8 +49,9 @@ instances and picked up properties set early.
 
 Lit has its own timing, and that is where the trouble came from.
 
-- Lit draws a moment after a change, not at once. A newly added button measured 0 by 0, and calling
-  `focus()` on it did nothing.
+- Lit draws after your code finishes, not as you change things. Code that added a button and focused
+  it on the next line found nothing inside to focus, and the call was silently lost. The button also
+  measured 0 by 0 until it was drawn.
 - Lit can copy a property back to an attribute for you. It does this late. With `disabled`, that
   meant `button.disabled = false` left the button disabled.
 
