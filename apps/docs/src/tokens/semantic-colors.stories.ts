@@ -70,3 +70,12 @@ export const Modes: StoryObj = {
     await expect(swatch("dark")).not.toBe("rgb(255, 255, 255)");
   },
 };
+
+// Hidden text that escapes a table's scrolling frame widens the whole page on a narrow screen.
+export const HiddenText: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    const hidden = canvasElement.querySelector<HTMLElement>("button .hidden")!;
+    await expect(hidden.offsetParent).toBe(hidden.closest(".scroll"));
+  },
+};

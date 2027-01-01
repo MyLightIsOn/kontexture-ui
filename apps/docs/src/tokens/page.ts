@@ -2,7 +2,7 @@
 import { html, render, type TemplateResult } from "lit";
 import { repeat } from "lit/directives/repeat.js";
 import "./mode-sample";
-import { matches, type Group, type ModeRow } from "./rows";
+import { matches, type Group, type ModeRow, type Row } from "./rows";
 
 const styles = html`<style>
   .tk {
@@ -34,6 +34,8 @@ const styles = html`<style>
     outline-offset: var(--kx-focus-ring-offset);
   }
   .tk .scroll {
+    /* Keeps the hidden text inside, so it cannot widen the page. */
+    position: relative;
     overflow-x: auto;
   }
   .tk table {
@@ -55,6 +57,31 @@ const styles = html`<style>
   .tk .var {
     display: block;
     color: var(--kx-color-text-secondary);
+  }
+  .tk .swatch {
+    display: block;
+    width: var(--kx-size-control-height-lg);
+    height: var(--kx-size-control-height-lg);
+    border: var(--kx-border-width-default) solid var(--kx-color-border-subtle);
+  }
+  .tk .bar {
+    display: block;
+    height: var(--kx-size-icon-sm);
+    background: var(--kx-color-text-secondary);
+  }
+  .tk .box {
+    display: block;
+    width: var(--kx-size-control-height-lg);
+    height: var(--kx-size-control-height-lg);
+    border: var(--kx-border-width-default) solid var(--kx-color-text-secondary);
+  }
+  .tk .property {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--kx-space-inline-default);
+    padding-block: var(--kx-space-inline-tight);
   }
   .tk .hidden,
   .tk .status {
@@ -110,6 +137,28 @@ export const tableFrame = (label: string, head: string[], body: unknown) =>
     </table>
   </div>`;
 
+/** A colored square. It says nothing the value beside it does not. */
+export const swatch = (style: string) =>
+  html`<span class="swatch" aria-hidden="true" style=${style}></span>`;
+
+/** Name, value and copy, with a sample column if there is something to draw. */
+export const plainTable = (group: Group, sample?: (row: Row) => TemplateResult) =>
+  tableFrame(
+    group.name,
+    ["Token", ...(sample ? ["Sample"] : []), "Value", "CSS"],
+    repeat(
+      group.rows,
+      (row) => row.path,
+      (row) =>
+        html`<tr data-path=${row.path}>
+          <td>${tokenName(row)}</td>
+          ${sample ? html`<td>${sample(row)}</td>` : ""}
+          <td>${row.text}${row.alias ? html`<code class="var">${row.alias}</code>` : ""}</td>
+          <td>${copyButton(row.cssVar)}</td>
+        </tr>`,
+    ),
+  );
+
 export const modeTable = (group: Group<ModeRow>, kind: "color" | "shadow") =>
   tableFrame(
     group.name,
@@ -140,12 +189,13 @@ export const modeTable = (group: Group<ModeRow>, kind: "color" | "shadow") =>
 export function filterable<T extends { path: string; cssVar: string }>(
   groups: Group<T>[],
   table: (group: Group<T>) => TemplateResult,
+  keeps: (row: T, query: string) => boolean = matches,
 ): HTMLElement {
   const page = document.createElement("div");
   page.className = "tk";
   const draw = (query: string) => {
     const shown = groups
-      .map((group) => ({ ...group, rows: group.rows.filter((row) => matches(row, query)) }))
+      .map((group) => ({ ...group, rows: group.rows.filter((row) => keeps(row, query)) }))
       .filter((group) => group.rows.length);
     render(
       html`${styles}
