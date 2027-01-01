@@ -9,11 +9,14 @@ export default meta;
 
 export const All: StoryObj = {
   render: () =>
-    filterable(primitiveRamps(sources), (group) =>
-      plainTable(group, (row) => swatch(`background: var(${row.cssVar})`)),
+    filterable(
+      primitiveRamps(sources),
+      (group) => plainTable(group, (row) => swatch(`background: var(${row.cssVar})`)),
+      { note: "Components use semantic tokens, not these." },
     ),
   play: async ({ canvasElement }) => {
     const row = canvasElement.querySelector('[data-path="primitive.color.sand.100"]');
     await expect(row).toHaveTextContent("#F4F0E8");
+    await expect(canvasElement).toHaveTextContent("Components use semantic tokens, not these.");
   },
 };

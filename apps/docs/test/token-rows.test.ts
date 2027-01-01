@@ -81,6 +81,29 @@ describe("token rows", () => {
     ]);
   });
 
+  const colorFile = (mode: string, data: object) => ({
+    file: `semantic.${mode}.tokens.json`,
+    data: { color: { $type: "color", ...data } },
+  });
+  const white = { $value: { hex: "#FFFFFF" } };
+
+  it("names the mode a color is missing from", () => {
+    const both = { a: { b: white } };
+    for (const [has, lacks] of [
+      ["light", "dark"],
+      ["dark", "light"],
+    ]) {
+      const files = [colorFile(has, both), colorFile(lacks, {})];
+      expect(() => semanticColors(files)).toThrow(`color.a.b is missing in ${lacks} mode`);
+    }
+  });
+
+  it("refuses a kind of value it cannot write", () => {
+    const border = { $type: "border", $value: { width: "1px" } };
+    const file = { file: "semantic.base.tokens.json", data: { space: { edge: border } } };
+    expect(() => scales([file])).toThrow('Cannot write a "border" value');
+  });
+
   it("matches a name, a variable or a var() pasted whole", () => {
     const row = { path: "color.text.primary", cssVar: "--kx-color-text-primary" };
     const queries = [

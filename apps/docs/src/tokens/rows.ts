@@ -87,6 +87,8 @@ function format(tokens: Map<string, Token>, type: string, raw: unknown): string 
         })
         .join(", ");
     default:
+      // A composite this does not know would print as [object Object].
+      if (isObject(value)) throw new Error(`Cannot write a "${type}" value`);
       return String(value);
   }
 }
@@ -107,14 +109,20 @@ const row = (tokens: Map<string, Token>, path: string): Row => ({
 function modeRows(sources: Source[], prefix: string): ModeRow[] {
   const light = tokensOf(sources, "light");
   const dark = tokensOf(sources, "dark");
-  return [...light.keys()]
+  const paths = new Set([...light.keys(), ...dark.keys()]);
+  return [...paths]
     .filter((path) => path.startsWith(prefix))
-    .map((path) => ({
-      path,
-      cssVar: cssName(path),
-      light: valueOf(light, path),
-      dark: valueOf(dark, path),
-    }));
+    .map((path) => {
+      for (const [mode, tokens] of Object.entries({ light, dark })) {
+        if (!tokens.has(path)) throw new Error(`${path} is missing in ${mode} mode`);
+      }
+      return {
+        path,
+        cssVar: cssName(path),
+        light: valueOf(light, path),
+        dark: valueOf(dark, path),
+      };
+    });
 }
 
 /** Groups in the order their first row appears. */

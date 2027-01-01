@@ -93,6 +93,9 @@ const styles = html`<style>
   }
 </style>`;
 
+/** The pending reset of each button, so a second click gets its full two seconds. */
+const resets = new WeakMap<HTMLButtonElement, ReturnType<typeof setTimeout>>();
+
 async function copy(button: HTMLButtonElement, cssVar: string) {
   const text = `var(${cssVar})`;
   let result = "Copied";
@@ -106,7 +109,15 @@ async function copy(button: HTMLButtonElement, cssVar: string) {
   word.textContent = result;
   const status = button.closest(".tk")?.querySelector(".status");
   if (status) status.textContent = `${result}: ${text}`;
-  setTimeout(() => (word.textContent = "Copy"), 2000);
+  clearTimeout(resets.get(button));
+  resets.set(
+    button,
+    setTimeout(() => {
+      word.textContent = "Copy";
+      // Emptied, so the same copy is announced again next time.
+      if (status) status.textContent = "";
+    }, 2000),
+  );
 }
 
 // The variable is read out but not shown, so the name holds the visible word (an axe rule).
@@ -122,9 +133,12 @@ export const copyButton = (cssVar: string) =>
 export const tokenName = (row: { path: string; cssVar: string }) =>
   html`<code>${row.path}</code><code class="var">${row.cssVar}</code>`;
 
+/** A group's name as a heading: "line-height" reads "Line height". */
+const title = (name: string) => name.charAt(0).toUpperCase() + name.slice(1).replaceAll("-", " ");
+
 /** A wide table scrolls on its own, and can be reached by keyboard to do it. */
 export const tableFrame = (label: string, head: string[], body: unknown) =>
-  html`<div class="scroll" role="region" aria-label="${label} tokens" tabindex="0">
+  html`<div class="scroll" role="region" aria-label="${title(label)} tokens" tabindex="0">
     <table>
       <thead>
         <tr>
@@ -189,7 +203,7 @@ export const modeTable = (group: Group<ModeRow>, kind: "color" | "shadow") =>
 export function filterable<T extends { path: string; cssVar: string }>(
   groups: Group<T>[],
   table: (group: Group<T>) => TemplateResult,
-  keeps: (row: T, query: string) => boolean = matches,
+  { keeps = matches, note }: { keeps?: (row: T, query: string) => boolean; note?: string } = {},
 ): HTMLElement {
   const page = document.createElement("div");
   page.className = "tk";
@@ -198,7 +212,7 @@ export function filterable<T extends { path: string; cssVar: string }>(
       .map((group) => ({ ...group, rows: group.rows.filter((row) => keeps(row, query)) }))
       .filter((group) => group.rows.length);
     render(
-      html`${styles}
+      html`${styles} ${note ? html`<p>${note}</p>` : ""}
         <label>
           Filter by name
           <input
@@ -211,10 +225,10 @@ export function filterable<T extends { path: string; cssVar: string }>(
           shown,
           (group) => group.name,
           (group) =>
-            html`<h2>${group.name}</h2>
+            html`<h2>${title(group.name)}</h2>
               ${table(group)}`,
         )}
-        ${shown.length ? "" : html`<p>No token matches "${query}".</p>`}`,
+        <p role="status">${shown.length ? "" : `No token on this page matches "${query}".`}</p>`,
       page,
     );
   };

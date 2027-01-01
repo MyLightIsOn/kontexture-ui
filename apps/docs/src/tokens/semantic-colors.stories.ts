@@ -25,7 +25,10 @@ export const Filters: StoryObj = {
 
     await userEvent.clear(filter);
     await userEvent.type(filter, "zzz");
-    await expect(canvasElement).toHaveTextContent('No token matches "zzz".');
+    // Announced, and clear that only this page was searched.
+    await expect(
+      within(canvasElement).getByText('No token on this page matches "zzz".'),
+    ).toHaveAttribute("role", "status");
     await expect(canvasElement.querySelectorAll("table")).toHaveLength(0);
   },
 };
@@ -54,6 +57,33 @@ export const CopyRefused: StoryObj = {
     spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
     const button = await copyCanvas(canvasElement);
     await waitFor(() => expect(button).toHaveTextContent("Copy failed"));
+  },
+};
+
+const pause = (ms: number) => new Promise((done) => setTimeout(done, ms));
+
+export const CopiesTwice: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+    const button = await copyCanvas(canvasElement);
+    await pause(1200);
+    await userEvent.click(button);
+    // Past the first click's two seconds, inside the second's.
+    await pause(1200);
+    await expect(button).toHaveTextContent("Copied");
+    // Then both reset, so the next copy is announced again.
+    await waitFor(() => expect(button).not.toHaveTextContent("Copied"), { timeout: 2000 });
+    await expect(canvasElement.querySelector(".tk .status")).toBeEmptyDOMElement();
+  },
+};
+
+export const Headings: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    await expect(canvas.getByRole("heading", { name: "Surface" })).toBeInTheDocument();
+    await expect(canvas.getByRole("region", { name: "Surface tokens" })).toBeInTheDocument();
   },
 };
 

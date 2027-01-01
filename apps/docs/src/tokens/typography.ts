@@ -60,7 +60,9 @@ export function typographyPage(): HTMLElement {
   return filterable<Entry>(
     [all, ...fonts],
     (group) => (group.rows.every(isRole) ? roleTable(group.rows) : plainTable(group as Group<Row>)),
-    (entry, query) =>
-      isRole(entry) ? entry.properties.some((row) => matches(row, query)) : matches(entry, query),
+    {
+      keeps: (entry, query) =>
+        isRole(entry) ? entry.properties.some((row) => matches(row, query)) : matches(entry, query),
+    },
   );
 }
