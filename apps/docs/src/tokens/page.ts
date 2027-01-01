@@ -1,0 +1,173 @@
+// What the token pages share: the filter, the copy button and the tables.
+import { html, render, type TemplateResult } from "lit";
+import { repeat } from "lit/directives/repeat.js";
+import "./mode-sample";
+import { matches, type Group, type ModeRow } from "./rows";
+
+const styles = html`<style>
+  .tk {
+    font-family: var(--kx-typography-body-font-family);
+    font-size: var(--kx-typography-body-font-size);
+    line-height: var(--kx-typography-body-line-height);
+    color: var(--kx-color-text-primary);
+  }
+  .tk h2 {
+    font-size: var(--kx-typography-heading-font-size);
+    line-height: var(--kx-typography-heading-line-height);
+    margin-block: var(--kx-space-stack-loose) var(--kx-space-stack-tight);
+  }
+  .tk input,
+  .tk button {
+    font: inherit;
+    color: inherit;
+    background: var(--kx-color-surface-panel);
+    border: var(--kx-border-width-default) solid var(--kx-color-border-control);
+    border-radius: var(--kx-radius-control);
+    min-height: var(--kx-size-control-height-md);
+    padding-inline: var(--kx-space-control-inset-inline);
+  }
+  .tk input {
+    display: block;
+  }
+  .tk :focus-visible {
+    outline: var(--kx-focus-ring-width) solid var(--kx-color-border-focus);
+    outline-offset: var(--kx-focus-ring-offset);
+  }
+  .tk .scroll {
+    overflow-x: auto;
+  }
+  .tk table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .tk th,
+  .tk td {
+    text-align: start;
+    vertical-align: middle;
+    padding: var(--kx-space-control-gap);
+    border-block-end: var(--kx-border-width-default) solid var(--kx-color-border-subtle);
+  }
+  .tk code {
+    font-family: var(--kx-typography-code-font-family);
+    font-size: var(--kx-typography-code-font-size);
+    font-variant-ligatures: none;
+  }
+  .tk .var {
+    display: block;
+    color: var(--kx-color-text-secondary);
+  }
+  .tk .hidden,
+  .tk .status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+</style>`;
+
+async function copy(button: HTMLButtonElement, cssVar: string) {
+  const text = `var(${cssVar})`;
+  let result = "Copied";
+  try {
+    // Missing outside a secure page, and refused without permission.
+    await navigator.clipboard.writeText(text);
+  } catch {
+    result = "Copy failed";
+  }
+  const word = button.querySelector("span")!;
+  word.textContent = result;
+  const status = button.closest(".tk")?.querySelector(".status");
+  if (status) status.textContent = `${result}: ${text}`;
+  setTimeout(() => (word.textContent = "Copy"), 2000);
+}
+
+// The variable is read out but not shown, so the name holds the visible word (an axe rule).
+export const copyButton = (cssVar: string) =>
+  html`<button
+    type="button"
+    @click=${(event: Event) => copy(event.currentTarget as HTMLButtonElement, cssVar)}
+  >
+    <span>Copy</span>
+    <span class="hidden">var(${cssVar})</span>
+  </button>`;
+
+export const tokenName = (row: { path: string; cssVar: string }) =>
+  html`<code>${row.path}</code><code class="var">${row.cssVar}</code>`;
+
+/** A wide table scrolls on its own, and can be reached by keyboard to do it. */
+export const tableFrame = (label: string, head: string[], body: unknown) =>
+  html`<div class="scroll" role="region" aria-label="${label} tokens" tabindex="0">
+    <table>
+      <thead>
+        <tr>
+          ${head.map((title) => html`<th scope="col">${title}</th>`)}
+        </tr>
+      </thead>
+      <tbody>
+        ${body}
+      </tbody>
+    </table>
+  </div>`;
+
+export const modeTable = (group: Group<ModeRow>, kind: "color" | "shadow") =>
+  tableFrame(
+    group.name,
+    ["Token", "Light", "Dark", "CSS"],
+    repeat(
+      group.rows,
+      (row) => row.path,
+      (row) =>
+        html`<tr data-path=${row.path}>
+          <td>${tokenName(row)}</td>
+          ${(["light", "dark"] as const).map(
+            (mode) =>
+              html`<td>
+                <docs-mode-sample
+                  mode=${mode}
+                  kind=${kind}
+                  .cssVar=${row.cssVar}
+                  .value=${row[mode]}
+                ></docs-mode-sample>
+              </td>`,
+          )}
+          <td>${copyButton(row.cssVar)}</td>
+        </tr>`,
+    ),
+  );
+
+/** The groups under a filter by name. A group with no match is left out. */
+export function filterable<T extends { path: string; cssVar: string }>(
+  groups: Group<T>[],
+  table: (group: Group<T>) => TemplateResult,
+): HTMLElement {
+  const page = document.createElement("div");
+  page.className = "tk";
+  const draw = (query: string) => {
+    const shown = groups
+      .map((group) => ({ ...group, rows: group.rows.filter((row) => matches(row, query)) }))
+      .filter((group) => group.rows.length);
+    render(
+      html`${styles}
+        <label>
+          Filter by name
+          <input
+            type="search"
+            @input=${(event: Event) => draw((event.currentTarget as HTMLInputElement).value)}
+          />
+        </label>
+        <p class="status" role="status"></p>
+        ${repeat(
+          shown,
+          (group) => group.name,
+          (group) =>
+            html`<h2>${group.name}</h2>
+              ${table(group)}`,
+        )}
+        ${shown.length ? "" : html`<p>No token matches "${query}".</p>`}`,
+      page,
+    );
+  };
+  draw("");
+  return page;
+}

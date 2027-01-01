@@ -1,0 +1,72 @@
+import type { Meta, StoryObj } from "@storybook/web-components-vite";
+import { expect, spyOn, userEvent, waitFor, within } from "storybook/test";
+import { filterable, modeTable } from "./page";
+import { semanticColors } from "./rows";
+import { sources } from "./sources";
+
+const meta: Meta = { title: "Tokens/Semantic colors" };
+export default meta;
+
+const render = () => filterable(semanticColors(sources), (group) => modeTable(group, "color"));
+
+export const All: StoryObj = { render };
+
+// The rest are tests. "!dev" keeps them out of the sidebar.
+const test = { render, tags: ["!dev"] };
+
+export const Filters: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    const filter = within(canvasElement).getByLabelText("Filter by name");
+    const rows = () => canvasElement.querySelectorAll("tbody tr");
+
+    await userEvent.type(filter, "var(--kx-color-text-primary)");
+    await expect(rows()).toHaveLength(1);
+
+    await userEvent.clear(filter);
+    await userEvent.type(filter, "zzz");
+    await expect(canvasElement).toHaveTextContent('No token matches "zzz".');
+    await expect(canvasElement.querySelectorAll("table")).toHaveLength(0);
+  },
+};
+
+const copyCanvas = async (canvasElement: HTMLElement) => {
+  const button = within(canvasElement).getByRole("button", {
+    name: "Copy var(--kx-color-surface-canvas)",
+  });
+  await userEvent.click(button);
+  return button;
+};
+
+export const Copies: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    const write = spyOn(navigator.clipboard, "writeText").mockResolvedValue();
+    const button = await copyCanvas(canvasElement);
+    await expect(write).toHaveBeenCalledWith("var(--kx-color-surface-canvas)");
+    await waitFor(() => expect(button).toHaveTextContent("Copied"));
+  },
+};
+
+export const CopyRefused: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
+    const button = await copyCanvas(canvasElement);
+    await waitFor(() => expect(button).toHaveTextContent("Copy failed"));
+  },
+};
+
+export const Modes: StoryObj = {
+  ...test,
+  play: async ({ canvasElement }) => {
+    const row = canvasElement.querySelector('tr[data-path="color.surface.panel"]')!;
+    const swatch = (mode: string) => {
+      const sample = row.querySelector(`docs-mode-sample[mode="${mode}"]`)!;
+      return getComputedStyle(sample.shadowRoot!.querySelector(".swatch")!).backgroundColor;
+    };
+    // Each column keeps its own mode, whichever theme the toolbar is on.
+    await waitFor(() => expect(swatch("light")).toBe("rgb(255, 255, 255)"));
+    await expect(swatch("dark")).not.toBe("rgb(255, 255, 255)");
+  },
+};
