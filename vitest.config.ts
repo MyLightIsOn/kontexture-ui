@@ -31,7 +31,11 @@ export default defineConfig({
       {
         test: {
           name: "node",
-          include: ["test/**/*.test.ts", "packages/tokens/test/**/*.test.ts"],
+          include: [
+            "test/**/*.test.ts",
+            "packages/tokens/test/**/*.test.ts",
+            "apps/docs/test/**/*.test.ts",
+          ],
         },
       },
       {
